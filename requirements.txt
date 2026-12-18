@@ -1,0 +1,6 @@
+# Python 3.12 — sürümler sabitlenmiştir (tekrarlanabilirlik)
+pandas==2.2.3
+numpy==2.5.5
+openpyxl==3.1.5
+xlrd==2.0.2
+pytest==9.0.2

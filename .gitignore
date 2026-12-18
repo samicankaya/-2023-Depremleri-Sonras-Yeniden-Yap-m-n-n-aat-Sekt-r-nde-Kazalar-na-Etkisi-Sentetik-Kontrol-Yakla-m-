@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Ham veri büyük ve üçüncü taraf lisanslı: depoya girmez; bütünlüğü data/raw/MANIFEST.sha256 ile izlenir
+data/raw/**/*.xlsx
+data/raw/**/*.xls
+data/raw/**/*.pdf
+data/raw/**/*.json
+data/processed/*.parquet
+data/interim/

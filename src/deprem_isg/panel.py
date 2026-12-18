@@ -1,0 +1,185 @@
+"""İl × yıl analiz paneli (81 il × 2016–2025 = 810 satır).
+
+Değişken sözlüğü `VARIABLES` tek doğruluk kaynağıdır: sütun sırası, veri sözlüğü belgesi
+(docs/veri_sozlugu.md) ve tip kontrolleri buradan üretilir.
+
+Tasarım kararları (gerekçeleri docs/veri_sozlugu.md'de):
+* Oranların ana paydası SGK 4/1-a zorunlu sigortalı sayısıdır (kaza verisiyle aynı kapsam).
+* Nüfus = yıl sonu (31 Aralık). Eurostat 1 Ocak değeri bir yıl geri kaydırılır; Eurostat'ta
+  bulunmayan son yıl için TÜİK ADNKS (iç göç tablosu) kullanılır.
+* Tedavi: 6 Şubat 2023 depremleri, OHAL ilan edilen 11 il; tedavi sonrası dönem 2023–2025.
+  2023 yılı kısmi tedavi yılıdır (deprem 37. günde) ve `kismi_tedavi` ile işaretlenir.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+
+from .external import load_eurostat, load_hasar, load_ic_goc, load_yapi_izni
+from .iller import load_iller
+from .sgk import ParseLog, parse_all
+
+DEPREM_YILI = 2023
+
+
+@dataclass(frozen=True)
+class Var:
+    ad: str
+    tanim: str
+    birim: str
+    kaynak: str
+    grup: str
+
+
+V = Var
+VARIABLES: list[Var] = [
+    # kimlik
+    V("plaka", "İl plaka kodu", "kod", "SGK / config/iller.csv", "kimlik"),
+    V("il", "İl adı", "metin", "SGK", "kimlik"),
+    V("nuts3", "NUTS3 bölge kodu (TR'de il = NUTS3)", "kod", "Eurostat", "kimlik"),
+    V("yil", "Takvim yılı (referans dönemi)", "yıl", "—", "kimlik"),
+    # tedavi
+    V("ohal", "6 Şubat 2023 depremleri OHAL kapsamındaki 11 ilden biri", "0/1", "Resmî Gazete (OHAL kararı)", "tedavi"),
+    V("sonrasi", "Deprem sonrası dönem (yil ≥ 2023)", "0/1", "türetilmiş", "tedavi"),
+    V("tedavi", "ohal × sonrasi", "0/1", "türetilmiş", "tedavi"),
+    V("kismi_tedavi", "2023 yılı ve OHAL ili (deprem 6 Şubat; yılın ~%90'ı tedavi sonrası)", "0/1", "türetilmiş", "tedavi"),
+    # SGK sonuç değişkenleri (sayımlar)
+    V("kaza", "İş kazası geçiren 4/1-a sigortalı sayısı", "kişi", "SGK Yıllık, il×cinsiyet iş kazası tablosu", "sgk_sayim"),
+    V("kaza_e", "İş kazası — erkek", "kişi", "aynı", "sgk_sayim"),
+    V("kaza_k", "İş kazası — kadın", "kişi", "aynı", "sgk_sayim"),
+    V("kaza_calisir", "Kaza günü işe devam eden (iş göremezlik yok)", "kişi", "aynı", "sgk_sayim"),
+    V("kaza_gun0", "Yalnız kaza günü iş göremez", "kişi", "aynı", "sgk_sayim"),
+    V("kaza_g2", "2 gün iş göremez", "kişi", "aynı", "sgk_sayim"),
+    V("kaza_g3", "3 gün iş göremez", "kişi", "aynı", "sgk_sayim"),
+    V("kaza_g4", "4 gün iş göremez", "kişi", "aynı", "sgk_sayim"),
+    V("kaza_g5p", "5+ gün iş göremez (ESAW 'ciddi kaza' tanımına en yakın kırılım)", "kişi", "aynı", "sgk_sayim"),
+    V("olum", "Yıl içinde iş kazası sonucu ölen", "kişi", "SGK Yıllık, il ölüm tablosu", "sgk_sayim"),
+    V("olum_e", "İş kazası ölümü — erkek", "kişi", "aynı", "sgk_sayim"),
+    V("olum_k", "İş kazası ölümü — kadın", "kişi", "aynı", "sgk_sayim"),
+    V("gig_gun", "İş kazası kaynaklı toplam geçici iş göremezlik süresi (ayakta+yatarak)", "gün", "SGK Yıllık, il geçici iş göremezlik tablosu", "sgk_sayim"),
+    V("gig_gun_yatarak", "Geçici iş göremezlik — hastanede yatarak", "gün", "aynı", "sgk_sayim"),
+    V("sig_ik", "Yıl içinde iş kazası nedeniyle sürekli iş göremezlik geliri bağlanan (kaza yılı fark etmeksizin)", "kişi", "SGK Yıllık, il sürekli iş göremezlik tablosu", "sgk_sayim"),
+    V("sig_ik_ayniyil", "…bunlardan kazası aynı yıl olanlar", "kişi", "aynı", "sgk_sayim"),
+    V("mh", "Meslek hastalığına tutulan (yalnız ile atanabilenler)", "kişi", "SGK Yıllık", "sgk_sayim"),
+    V("olum_mh", "Meslek hastalığı sonucu ölen", "kişi", "SGK Yıllık", "sgk_sayim"),
+    V("sig_mh", "Yıl içinde meslek hastalığı nedeniyle sürekli iş göremezlik geliri bağlanan", "kişi", "SGK Yıllık", "sgk_sayim"),
+    # SGK maruziyet
+    V("sigortali", "4/1-a zorunlu sigortalı sayısı (tüm faaliyetler + Ek-9)", "kişi", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),
+    V("isyeri", "4/1-a işyeri sayısı", "adet", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),
+    V("insaat_sigortali", "İnşaat (NACE 41+42+43) zorunlu sigortalı sayısı", "kişi", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),
+    V("insaat_isyeri", "İnşaat (NACE 41+42+43) işyeri sayısı", "adet", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),
+    # türetilmiş oranlar
+    V("kaza_100k", "İş kazası hızı: kaza / sigortali × 100.000", "100 bin sigortalı başına", "türetilmiş", "oran"),
+    V("kaza_g5p_100k", "Ciddi (5+ gün) iş kazası hızı", "100 bin sigortalı başına", "türetilmiş", "oran"),
+    V("olum_100k", "Ölümlü iş kazası hızı: olum / sigortali × 100.000", "100 bin sigortalı başına", "türetilmiş", "oran"),
+    V("sig_ik_100k", "Sürekli iş göremezlik geliri bağlanma hızı", "100 bin sigortalı başına", "türetilmiş", "oran"),
+    V("gig_gun_kaza", "Kaza başına ortalama geçici iş göremezlik günü", "gün/kaza", "türetilmiş", "oran"),
+    V("olum_kaza_1000", "Ölüm / kaza × 1000 (ağırlık ve eksik bildirim göstergesi)", "‰", "türetilmiş", "oran"),
+    V("insaat_payi", "İnşaat sigortalısının toplam sigortalı içindeki payı", "oran (0–1)", "türetilmiş", "oran"),
+    V("kaza_100k_nufus", "İş kazası / nüfus × 100.000 (alternatif payda)", "100 bin kişi başına", "türetilmiş", "oran"),
+    V("olum_100k_nufus", "İş kazası ölümü / nüfus × 100.000 (alternatif payda)", "100 bin kişi başına", "türetilmiş", "oran"),
+    V("sigortali_nufus", "Sigortalı / nüfus (kayıtlı istihdam yoğunluğu)", "oran (0–1)", "türetilmiş", "oran"),
+    # dış veriler
+    V("nufus", "Yıl sonu (31 Aralık) nüfus", "kişi", "Eurostat demo_r_pjanaggr3 (1 Ocak t+1); 2025: TÜİK ADNKS", "dis"),
+    V("gsyh_milyon_tl", "GSYH, cari fiyatlarla", "milyon TL", "Eurostat nama_10r_3gdp (MIO_NAC)", "dis"),
+    V("gsyh_kisi_pps", "Kişi başı GSYH, satın alma gücü standardı", "PPS (EU27_2020)", "Eurostat nama_10r_3gdp (PPS_EU27_2020_HAB)", "dis"),
+    V("ruhsat_daire", "Yapı ruhsatı verilen daire sayısı", "daire", "TÜİK Yapı İzin İstatistikleri", "dis"),
+    V("iskan_daire", "Yapı kullanma izin belgesi verilen daire sayısı", "daire", "TÜİK Yapı İzin İstatistikleri", "dis"),
+    V("ruhsat_daire_1000", "Ruhsatlı daire / nüfus × 1000", "1000 kişi başına", "türetilmiş", "dis"),
+    V("aldigi_goc", "İlin aldığı iç göç (2022–2025)", "kişi", "TÜİK İç Göç İstatistikleri", "dis"),
+    V("verdigi_goc", "İlin verdiği iç göç (2022–2025)", "kişi", "TÜİK İç Göç İstatistikleri", "dis"),
+    V("net_goc_hizi", "Net göç hızı (2022–2025)", "‰", "TÜİK İç Göç İstatistikleri", "dis"),
+    # deprem yoğunluğu (OHAL dışı iller 0)
+    V("hasar_konut_agir", "Acil yıkılacak + ağır hasarlı + yıkık konut (6 Mart 2023)", "konut", "SBB 2023 raporu, Tablo 20 (ÇŞİDB)", "deprem"),
+    V("hasar_konut_orta_ustu_2026", "Orta ve üstü hasarlı konut (26 Ocak 2026)", "konut", "SBB 2026 raporu, Tablo 7 (ÇŞİDB)", "deprem"),
+    V("kura_konut", "Kurası çekilen afet konutu (26 Ocak 2026, kümülatif)", "konut", "SBB 2026 raporu, Tablo 10 (AFAD, ÇŞİDB)", "deprem"),
+    V("hasar_agir_1000", "Ağır hasarlı konut / 2022 yıl sonu nüfusu × 1000", "1000 kişi başına", "türetilmiş", "deprem"),
+    V("kura_konut_1000", "Kurası çekilen afet konutu / 2022 yıl sonu nüfusu × 1000 (yeniden yapım dozu)", "1000 kişi başına", "türetilmiş", "deprem"),
+]
+COLUMNS = [v.ad for v in VARIABLES]
+
+
+def _safe_div(a, b, k=1.0):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        r = np.where(b > 0, a / b * k, np.nan)
+    return r
+
+
+def build_panel(log: ParseLog | None = None) -> tuple[pd.DataFrame, ParseLog]:
+    log = log or ParseLog()
+    sgk, log = parse_all(log=log)
+    il = load_iller()
+    df = sgk.merge(il[["plaka", "il", "nuts3", "ohal"]], on="plaka", how="left", validate="many_to_one")
+
+    es = load_eurostat(log)
+    goc = load_ic_goc(log)
+    df = df.merge(es[["plaka", "yil", "nufus_yilsonu_es", "gsyh_milyon_tl", "gsyh_kisi_pps"]],
+                  on=["plaka", "yil"], how="left", validate="one_to_one")
+    df = df.merge(goc, on=["plaka", "yil"], how="left", validate="one_to_one")
+    # Nüfus: Eurostat (kaydırılmış) öncelikli; yoksa TÜİK. Örtüşen yıllarda iki kaynak karşılaştırılır.
+    both = df.dropna(subset=["nufus_yilsonu_es", "nufus_yilsonu_tuik"])
+    diff = (both.nufus_yilsonu_es - both.nufus_yilsonu_tuik).abs()
+    log.add(0, "Nüfus", "Eurostat(1 Ocak t+1) = TÜİK ADNKS(31 Aralık t), örtüşen il-yıllar", bool((diff < 0.5).all()),
+            f"{len(both)} il-yıl; maks fark={diff.max():.0f}")
+    df["nufus"] = df.nufus_yilsonu_es.fillna(df.nufus_yilsonu_tuik)
+
+    df = df.merge(load_yapi_izni(log), on=["plaka", "yil"], how="left", validate="one_to_one")
+
+    h = load_hasar(log)
+    n22 = df.loc[df.yil == 2022, ["plaka", "nufus"]].rename(columns={"nufus": "n22"})
+    h = h.merge(n22, on="plaka", how="left")
+    h = h.assign(hasar_konut_agir=h.konut_acil_agir_yikik_2023, hasar_konut_orta_ustu_2026=h.konut_orta_ustu_2026,
+                 kura_konut=h.kura_konut_2026,
+                 hasar_agir_1000=_safe_div(h.konut_acil_agir_yikik_2023, h.n22, 1000),
+                 kura_konut_1000=_safe_div(h.kura_konut_2026, h.n22, 1000))
+    hcols = ["hasar_konut_agir", "hasar_konut_orta_ustu_2026", "kura_konut", "hasar_agir_1000", "kura_konut_1000"]
+    df = df.merge(h[["plaka"] + hcols], on="plaka", how="left", validate="many_to_one")
+    df[hcols] = df[hcols].fillna(0.0)
+
+    # tedavi göstergeleri
+    df["sonrasi"] = (df.yil >= DEPREM_YILI).astype(int)
+    df["tedavi"] = df.ohal * df.sonrasi
+    df["kismi_tedavi"] = ((df.yil == DEPREM_YILI) & (df.ohal == 1)).astype(int)
+
+    # oranlar
+    df["kaza_100k"] = _safe_div(df.kaza, df.sigortali, 1e5)
+    df["kaza_g5p_100k"] = _safe_div(df.kaza_g5p, df.sigortali, 1e5)
+    df["olum_100k"] = _safe_div(df.olum, df.sigortali, 1e5)
+    df["sig_ik_100k"] = _safe_div(df.sig_ik, df.sigortali, 1e5)
+    df["gig_gun_kaza"] = _safe_div(df.gig_gun, df.kaza)
+    df["olum_kaza_1000"] = _safe_div(df.olum, df.kaza, 1000)
+    df["insaat_payi"] = _safe_div(df.insaat_sigortali, df.sigortali)
+    df["kaza_100k_nufus"] = _safe_div(df.kaza, df.nufus, 1e5)
+    df["olum_100k_nufus"] = _safe_div(df.olum, df.nufus, 1e5)
+    df["sigortali_nufus"] = _safe_div(df.sigortali, df.nufus)
+    df["ruhsat_daire_1000"] = _safe_div(df.ruhsat_daire, df.nufus, 1000)
+
+    missing = [c for c in COLUMNS if c not in df.columns]
+    if missing:
+        raise KeyError(f"Sözlükte olup panelde olmayan sütunlar: {missing}")
+    df = df[COLUMNS].sort_values(["plaka", "yil"]).reset_index(drop=True)
+    return df, log
+
+
+def data_dictionary_md(df: pd.DataFrame) -> str:
+    """docs/veri_sozlugu.md içeriği — VARIABLES + gözlenen kapsam."""
+    lines = ["# Veri sözlüğü — `data/processed/panel_il_yil.csv`", "",
+             "Bu dosya `scripts/build_panel.py` tarafından otomatik üretilir; elle düzenlemeyin.", "",
+             f"Birim: il × yıl. Satır: {len(df)} ({df.plaka.nunique()} il × {df.yil.nunique()} yıl, "
+             f"{df.yil.min()}–{df.yil.max()}). Birincil anahtar: (plaka, yil).", ""]
+    grup_ad = {"kimlik": "Kimlik", "tedavi": "Tedavi göstergeleri", "sgk_sayim": "SGK sayımları (sonuç değişkenleri)",
+               "sgk_maruziyet": "SGK maruziyet (paydalar)", "oran": "Türetilmiş oranlar", "dis": "Dış veriler",
+               "deprem": "Deprem yoğunluğu (yalnız OHAL illeri; diğerleri 0)"}
+    for g, baslik in grup_ad.items():
+        lines += [f"## {baslik}", "", "| Değişken | Tanım | Birim | Kaynak | Dolu yıllar | Eksik |", "|---|---|---|---|---|---|"]
+        for v in [v for v in VARIABLES if v.grup == g]:
+            s = df[v.ad]
+            yrs = sorted(df.loc[s.notna(), "yil"].unique())
+            cov = f"{yrs[0]}–{yrs[-1]}" if yrs else "—"
+            lines.append(f"| `{v.ad}` | {v.tanim} | {v.birim} | {v.kaynak} | {cov} | {int(s.isna().sum())} |")
+        lines.append("")
+    return "\n".join(lines)
