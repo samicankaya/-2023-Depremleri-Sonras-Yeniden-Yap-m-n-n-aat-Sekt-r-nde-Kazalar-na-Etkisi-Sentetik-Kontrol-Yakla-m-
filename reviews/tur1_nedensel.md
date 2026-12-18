@@ -2,7 +2,7 @@
 
 Denetleyen: bağımsız istatistik hakemi (nedensel çıkarım / panel ekonometrisi) · Tarih: 2026-12-18
 Kapsam: `data/processed/panel_il_yil.csv` (810 × 55), `docs/veri_sozlugu.md`, `reports/veri_kalite_raporu.md`, `README.md`, `Desktop/deprem-isg-proje-plani.md`. Doğrulama için SGK 2019/2022/2023/2024/2025 yıllıklarındaki ham tablolardan (3.1.1, 3.1.2, 3.1.11, 3.1.13, 1.2, 1.10) salt okuma ile birkaç ulusal değer çekildi.
-Kod ya da veri değiştirilmedi. Bütün sayılar bu panelden ya da adı verilen ham tablodan hesaplandı. Geçici betikler: `C:\Users\samic\AppData\Local\Temp\claude\s\787286598575\scratchpad\review_nedensel\a1.py … a7.py` (çıktılar `a*.txt`; geçici klasör, kalıcı değil).
+Kod ya da veri değiştirilmedi. Bütün sayılar bu panelden ya da adı verilen ham tablodan hesaplandı. Geçici betikler: `<geçici-klasör>/review_nedensel\a1.py … a7.py` (çıktılar `a*.txt`; geçici klasör, kalıcı değil).
 
 Kısaltmalar: **Donör-60** = OHAL dışı 70 il eksi aşağıda tanımlanan 10 birinci halka komşu. **Ağır-4** = Hatay, Kahramanmaraş, Adıyaman, Malatya. **log-DiD** = log(OHAL hızı) − log(donör hızı) farkının referansa göre değişimi (iller havuzlanmış: Σsayı/Σpayda). **ES** = il ve yıl sabit etkili Poisson olay çalışması, il düzeyinde kümelenmiş SE.
 

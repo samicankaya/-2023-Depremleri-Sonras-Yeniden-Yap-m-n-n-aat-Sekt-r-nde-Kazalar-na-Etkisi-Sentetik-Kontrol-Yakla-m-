@@ -1,7 +1,7 @@
 # Tur 1 — Kod ve veri hattı denetimi (sessiz yanlış sonuç, kırılganlık, tekrarlanabilirlik)
 
 Denetlenen sürüm: `src/` içeriği `d1f66a9` = `301883b` (iki commit arasında `src/`, `scripts/`, `tests/` değişmedi; yalnız README, `.gitattributes`, `docs/proje_plani.md` eklendi).
-Tarih: 2026-12-18. Orijinal kod ve veri değiştirilmedi. Bütün deneyler projenin geçici bir kopyasında ve bellek içinde yapıldı. Deney betikleri: `C:/Users/samic/AppData/Local/Temp/claude/s/787286598575/scratchpad/review_kod/` (`mutate.py`, `golden.py`, `numscan.py`, `yearchk.py`, `codechk.py`, `nace.py`, `ek9.py`).
+Tarih: 2026-12-18. Orijinal kod ve veri değiştirilmedi. Bütün deneyler projenin geçici bir kopyasında ve bellek içinde yapıldı. Deney betikleri: `<geçici-klasör>/review_kod/` (`mutate.py`, `golden.py`, `numscan.py`, `yearchk.py`, `codechk.py`, `nace.py`, `ek9.py`).
 
 **Genel hüküm.** Hat bugünkü ham dosyalarla doğru sayıları okuyor: bağımsız okuduğum 22 SGK hücresinin ve 7 dış veri hücresinin hepsi eşleşti, 3240 il satırında il kodu ile il adı tutarlı. Hat aynı makinede deterministik. Ancak koddaki "düzen değişirse sessizce yanlış veri üretmez" iddiası **kısmen yanlış**: 21 sütun mutasyonundan 6'sı hiçbir kontrole takılmadan yanlış çıktı üretti. Yayımlanan CSV de bellekteki paneli **yuvarlayarak** yazıyor. Testler yalnız bellekteki paneli sınadığı için bunu görmüyor.
 

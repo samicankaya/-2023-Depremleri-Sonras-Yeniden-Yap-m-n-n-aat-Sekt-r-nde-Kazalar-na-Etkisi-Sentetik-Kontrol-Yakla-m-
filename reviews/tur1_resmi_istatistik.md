@@ -2,7 +2,7 @@
 
 **Denetlenen:** `data/processed/panel_il_yil.csv` (81 il × 2016–2025)
 **Denetim tarihi:** 2026-12-18
-**Yöntem:** Projenin ayrıştırıcısı (`src/deprem_isg/sgk.py`, `external.py`) kullanılmadı. Ham Excel, XLS, JSON ve PDF dosyaları ayrı yazılmış betiklerle okundu. Betikler `C:/Users/samic/AppData/Local/Temp/claude/s/787286598575/scratchpad/review_resmi/` klasöründe: `indep.py`, `cmp.py`, `t110.py`, `t111.py`, `pdf.py` ve diğerleri.
+**Yöntem:** Projenin ayrıştırıcısı (`src/deprem_isg/sgk.py`, `external.py`) kullanılmadı. Ham Excel, XLS, JSON ve PDF dosyaları ayrı yazılmış betiklerle okundu. Betikler `<geçici-klasör>/review_resmi/` klasöründe: `indep.py`, `cmp.py`, `t110.py`, `t111.py`, `pdf.py` ve diğerleri.
 **Kapsam:** Hiçbir kod ya da veri dosyası değiştirilmedi.
 
 Hücre referanslarındaki kısaltmalar:
@@ -148,7 +148,7 @@ Genel değerlendirme:
   - `nufus` için göreli fark 1e-6'dan küçük olmalı.
   - `net_goc_hizi` göreli toleransla karşılaştırıldı; en büyük göreli fark 4,4e-6.
 - **Sonuç:** 49/49 UYUŞTU.
-- Ham veri dosyası: `C:/Users/samic/AppData/Local/Temp/claude/s/787286598575/scratchpad/review_resmi/sample.csv`.
+- Ham veri dosyası: `<geçici-klasör>/review_resmi/sample.csv`.
 - Referans sütununda dosya adları kısaltıldı; tam adlar `data/raw/sgk/{yıl}/` altında.
 
 | # | değişken | yıl | il | panel | ham | sonuç | ham referans (dosya \| sayfa \| hücre) |
