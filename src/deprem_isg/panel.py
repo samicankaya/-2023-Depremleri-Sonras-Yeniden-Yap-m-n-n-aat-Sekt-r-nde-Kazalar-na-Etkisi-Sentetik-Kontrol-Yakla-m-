@@ -4,11 +4,15 @@ Değişken sözlüğü `VARIABLES` tek doğruluk kaynağıdır: sütun sırası,
 (docs/veri_sozlugu.md) ve tip kontrolleri buradan üretilir.
 
 Tasarım kararları (gerekçeleri docs/veri_sozlugu.md'de):
-* Oranların ana paydası SGK 4/1-a zorunlu sigortalı sayısıdır (kaza verisiyle aynı kapsam).
+* Oranların ana paydası SGK 4/1-a zorunlu sigortalı sayısıdır; seri güncel yıllığın revize
+  Tablo 1.10'undan gelir (2016 Tablo 1.11 değeri stajyer/kursiyer içerir; `sigortali_t111`).
 * Nüfus = yıl sonu (31 Aralık). Eurostat 1 Ocak değeri bir yıl geri kaydırılır; Eurostat'ta
   bulunmayan son yıl için TÜİK ADNKS (iç göç tablosu) kullanılır.
-* Tedavi: 6 Şubat 2023 depremleri, OHAL ilan edilen 11 il; tedavi sonrası dönem 2023–2025.
-  2023 yılı kısmi tedavi yılıdır (deprem 37. günde) ve `kismi_tedavi` ile işaretlenir.
+* Tedavi: 6 Şubat 2023 depremlerinden etkilenen 11 il (`deprem11`; kullanıcı kararı). Resmî OHAL
+  kararı (CK 6785) 10 il içerir, Elazığ yoktur (`ohal10`, sağlamlık). Sonrası 2023–2025; 2023 kısmi
+  tedavi yılıdır (deprem 37. günde) ve `kismi_tedavi` ile işaretlenir.
+* Bilinen kırılmalar sütunlarla işaretlenir: `siddet_kirilim` (2018 iş göremezlik süresi kırılımı),
+  `nace_rev_b1` (Tablo 1.11 sınıflaması; 2025 = Rev.2.1).
 """
 
 from __future__ import annotations
@@ -23,6 +27,7 @@ from .iller import load_iller
 from .sgk import ParseLog, parse_all
 
 DEPREM_YILI = 2023
+SIDDET_KIRILIM_YILI = 2018   # denetim tur 1, R-03
 
 
 @dataclass(frozen=True)
@@ -42,10 +47,14 @@ VARIABLES: list[Var] = [
     V("nuts3", "NUTS3 bölge kodu (TR'de il = NUTS3)", "kod", "Eurostat", "kimlik"),
     V("yil", "Takvim yılı (referans dönemi)", "yıl", "—", "kimlik"),
     # tedavi
-    V("ohal", "6 Şubat 2023 depremleri OHAL kapsamındaki 11 ilden biri", "0/1", "Resmî Gazete (OHAL kararı)", "tedavi"),
+    V("deprem11", "Tedavi grubu: 6 Şubat 2023 depremlerinden etkilenen 11 il (Adana, Adıyaman, Diyarbakır, Elazığ, Gaziantep, Hatay, Kahramanmaraş, Kilis, Malatya, Osmaniye, Şanlıurfa)", "0/1", "config/iller.csv (kullanıcı kararı 2026-12-18)", "tedavi"),
+    V("ohal10", "Resmî OHAL ili (CK 6785, RG 08.02.2023/32098; 10 il, Elazığ yok) — sağlamlık", "0/1", "Resmî Gazete 32098", "tedavi"),
+    V("komsu1", "Tedavi grubuna sınır komşusu, tedavi dışı il (10 il; donör havuzundan çıkarılması önerilir)", "0/1", "OSM il sınırları (scripts/make_iller.py)", "tedavi"),
     V("sonrasi", "Deprem sonrası dönem (yil ≥ 2023)", "0/1", "türetilmiş", "tedavi"),
-    V("tedavi", "ohal × sonrasi", "0/1", "türetilmiş", "tedavi"),
-    V("kismi_tedavi", "2023 yılı ve OHAL ili (deprem 6 Şubat; yılın ~%90'ı tedavi sonrası)", "0/1", "türetilmiş", "tedavi"),
+    V("tedavi", "deprem11 × sonrasi", "0/1", "türetilmiş", "tedavi"),
+    V("kismi_tedavi", "2023 yılı ve deprem11 ili (deprem 6 Şubat; yılın ~%90'ı tedavi sonrası)", "0/1", "türetilmiş", "tedavi"),
+    V("siddet_kirilim", "2018: SGK il tablosunda iş göremezlik süresi kırılımı tutarsız ('çalışır' payı %81, 5+ gün payı %13; diğer yıllar %51–61 / %22–35). kaza_g*, gig_gun* bu yılda karşılaştırılamaz", "0/1", "denetim tur 1 (R-03)", "tedavi"),
+    V("nace_rev_b1", "Tablo 1.11 sınıflaması: 2 = NACE Rev.2, 2.1 = Rev.2.1 (2025; 41.10 'yapı projelerinin geliştirilmesi' 68.12'ye taşındı, ulusal inşaatın ≈%0,9'u)", "sürüm", "SGK Yıllık Tablo 1.11; denetim tur 1 (K07/H-04)", "tedavi"),
     # SGK sonuç değişkenleri (sayımlar)
     V("kaza", "İş kazası geçiren 4/1-a sigortalı sayısı", "kişi", "SGK Yıllık, il×cinsiyet iş kazası tablosu", "sgk_sayim"),
     V("kaza_e", "İş kazası — erkek", "kişi", "aynı", "sgk_sayim"),
@@ -67,16 +76,17 @@ VARIABLES: list[Var] = [
     V("olum_mh", "Meslek hastalığı sonucu ölen", "kişi", "SGK Yıllık", "sgk_sayim"),
     V("sig_mh", "Yıl içinde meslek hastalığı nedeniyle sürekli iş göremezlik geliri bağlanan", "kişi", "SGK Yıllık", "sgk_sayim"),
     # SGK maruziyet
-    V("sigortali", "4/1-a zorunlu sigortalı sayısı (tüm faaliyetler + Ek-9)", "kişi", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),
+    V("sigortali", "4/1-a zorunlu sigortalı sayısı, Aralık (revize seri; ana payda)", "kişi", "SGK 2025 Yıllığı, Tablo 1.10 (2016–2025)", "sgk_maruziyet"),
+    V("sigortali_t111", "Aynı, o yılın yıllığı Tablo 1.11 toplamı (2016: stajyer/kursiyer dahil, +359.345; 2018: Bingöl/Bitlis ±2)", "kişi", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),
     V("isyeri", "4/1-a işyeri sayısı", "adet", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),
-    V("insaat_sigortali", "İnşaat (NACE 41+42+43) zorunlu sigortalı sayısı", "kişi", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),
+    V("insaat_sigortali", "İnşaat (NACE 41+42+43) zorunlu sigortalı sayısı (2016: stajyer dahil, revize yok; 2025: Rev.2.1)", "kişi", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),
     V("insaat_isyeri", "İnşaat (NACE 41+42+43) işyeri sayısı", "adet", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),
     # türetilmiş oranlar
     V("kaza_100k", "İş kazası hızı: kaza / sigortali × 100.000", "100 bin sigortalı başına", "türetilmiş", "oran"),
-    V("kaza_g5p_100k", "Ciddi (5+ gün) iş kazası hızı", "100 bin sigortalı başına", "türetilmiş", "oran"),
+    V("kaza_g5p_100k", "Ciddi (5+ gün) iş kazası hızı — BİRİNCİL SONUÇ (2018'de NA: siddet_kirilim)", "100 bin sigortalı başına", "türetilmiş", "oran"),
     V("olum_100k", "Ölümlü iş kazası hızı: olum / sigortali × 100.000", "100 bin sigortalı başına", "türetilmiş", "oran"),
     V("sig_ik_100k", "Sürekli iş göremezlik geliri bağlanma hızı", "100 bin sigortalı başına", "türetilmiş", "oran"),
-    V("gig_gun_kaza", "Kaza başına ortalama geçici iş göremezlik günü", "gün/kaza", "türetilmiş", "oran"),
+    V("gig_gun_kaza", "Kaza başına ortalama geçici iş göremezlik günü (2018'de NA)", "gün/kaza", "türetilmiş", "oran"),
     V("olum_kaza_1000", "Ölüm / kaza × 1000 (ağırlık ve eksik bildirim göstergesi)", "‰", "türetilmiş", "oran"),
     V("insaat_payi", "İnşaat sigortalısının toplam sigortalı içindeki payı", "oran (0–1)", "türetilmiş", "oran"),
     V("kaza_100k_nufus", "İş kazası / nüfus × 100.000 (alternatif payda)", "100 bin kişi başına", "türetilmiş", "oran"),
@@ -92,7 +102,8 @@ VARIABLES: list[Var] = [
     V("aldigi_goc", "İlin aldığı iç göç (2022–2025)", "kişi", "TÜİK İç Göç İstatistikleri", "dis"),
     V("verdigi_goc", "İlin verdiği iç göç (2022–2025)", "kişi", "TÜİK İç Göç İstatistikleri", "dis"),
     V("net_goc_hizi", "Net göç hızı (2022–2025)", "‰", "TÜİK İç Göç İstatistikleri", "dis"),
-    # deprem yoğunluğu (OHAL dışı iller 0)
+    # deprem yoğunluğu (zamanla sabit, kesitsel; her yıl satırında tekrarlanır — yıllar boyunca TOPLANMAZ)
+    # hasar: deprem11 dışı 0. kura: deprem11 + 4 komşu (Bingöl 89, Kayseri 288, Sivas 164, Tunceli 298), diğerleri 0
     V("hasar_konut_agir", "Acil yıkılacak + ağır hasarlı + yıkık konut (6 Mart 2023)", "konut", "SBB 2023 raporu, Tablo 20 (ÇŞİDB)", "deprem"),
     V("hasar_konut_orta_ustu_2026", "Orta ve üstü hasarlı konut (26 Ocak 2026)", "konut", "SBB 2026 raporu, Tablo 7 (ÇŞİDB)", "deprem"),
     V("kura_konut", "Kurası çekilen afet konutu (26 Ocak 2026, kümülatif)", "konut", "SBB 2026 raporu, Tablo 10 (AFAD, ÇŞİDB)", "deprem"),
@@ -117,7 +128,8 @@ def build_panel(log: ParseLog | None = None) -> tuple[pd.DataFrame, ParseLog]:
     log = log or ParseLog()
     sgk, log = parse_all(log=log)
     il = load_iller()
-    df = sgk.merge(il[["plaka", "il", "nuts3", "ohal"]], on="plaka", how="left", validate="many_to_one")
+    df = sgk.merge(il[["plaka", "il", "nuts3", "deprem11", "ohal10", "komsu1"]], on="plaka", how="left",
+                   validate="many_to_one")
 
     es = load_eurostat(log)
     goc = load_ic_goc(log)
@@ -143,23 +155,25 @@ def build_panel(log: ParseLog | None = None) -> tuple[pd.DataFrame, ParseLog]:
                  kura_konut_1000=_safe_div(h.kura_konut_2026, h.n22, 1000))
     hcols = ["hasar_konut_agir", "hasar_konut_orta_ustu_2026", "kura_konut", "hasar_agir_1000", "kura_konut_1000"]
     df = df.merge(h[["plaka"] + hcols], on="plaka", how="left", validate="many_to_one")
-    # OHAL dışı iller tanım gereği 0; OHAL ilinde eksik doz 0'a çevrilmez, hata verir.
-    out = df.ohal == 0
+    # deprem11 dışı iller tanım gereği 0; deprem11 ilinde eksik doz 0'a çevrilmez, hata verir.
+    out = df.deprem11 == 0
     df.loc[out, hcols] = df.loc[out, hcols].fillna(0.0)
     if df.loc[~out, hcols].isna().any().any() or not (df.loc[~out, "kura_konut"] > 0).all():
-        raise ValueError("OHAL ilinde eksik veya sıfır doz değişkeni")
+        raise ValueError("deprem11 ilinde eksik veya sıfır doz değişkeni")
 
     # tedavi göstergeleri
     df["sonrasi"] = (df.yil >= DEPREM_YILI).astype(int)
-    df["tedavi"] = df.ohal * df.sonrasi
-    df["kismi_tedavi"] = ((df.yil == DEPREM_YILI) & (df.ohal == 1)).astype(int)
+    df["tedavi"] = df.deprem11 * df.sonrasi
+    df["kismi_tedavi"] = ((df.yil == DEPREM_YILI) & (df.deprem11 == 1)).astype(int)
+    df["siddet_kirilim"] = (df.yil == SIDDET_KIRILIM_YILI).astype(int)
+    df["nace_rev_b1"] = np.where(df.yil >= 2025, 2.1, 2.0)
 
     # oranlar
     df["kaza_100k"] = _safe_div(df.kaza, df.sigortali, 1e5)
-    df["kaza_g5p_100k"] = _safe_div(df.kaza_g5p, df.sigortali, 1e5)
+    df["kaza_g5p_100k"] = np.where(df.siddet_kirilim == 1, np.nan, _safe_div(df.kaza_g5p, df.sigortali, 1e5))
     df["olum_100k"] = _safe_div(df.olum, df.sigortali, 1e5)
     df["sig_ik_100k"] = _safe_div(df.sig_ik, df.sigortali, 1e5)
-    df["gig_gun_kaza"] = _safe_div(df.gig_gun, df.kaza)
+    df["gig_gun_kaza"] = np.where(df.siddet_kirilim == 1, np.nan, _safe_div(df.gig_gun, df.kaza))
     df["olum_kaza_1000"] = _safe_div(df.olum, df.kaza, 1000)
     df["insaat_payi"] = _safe_div(df.insaat_sigortali, df.sigortali)
     df["kaza_100k_nufus"] = _safe_div(df.kaza, df.nufus, 1e5)

@@ -38,6 +38,7 @@ class ParseLog:
     """Ayrıştırma sırasında üretilen kontrol kayıtları (rapora gider)."""
 
     records: list[dict] = field(default_factory=list)
+    totals: dict = field(default_factory=dict)      # (yil, değişken) -> il tablosundaki SGK "Toplam"
 
     def add(self, yil: int, tablo: str, kontrol: str, sonuc: bool, detay: str = "") -> None:
         self.records.append({"yil": yil, "tablo": tablo, "sinif": "KONTROL", "kontrol": kontrol,
@@ -121,20 +122,25 @@ def fold(s: str) -> str:
     return WS.sub(" ", s).strip()
 
 
-def find_sheet(wb, pattern: str, yil: int) -> tuple[str, list[tuple]]:
-    """Katlanmış başlığı ASCII regex ile eşleşen TEK sayfayı bulur; (sayfa_adı, satırlar)."""
+def find_sheet(wb, pattern: str, yil: int, years: set[int] | None = None) -> tuple[str, list[tuple]]:
+    """Katlanmış başlığı ASCII regex ile eşleşen TEK sayfayı bulur; (sayfa_adı, satırlar).
+
+    İçindekiler sayfaları atlanır. Başlıktaki yıl(lar) `years` kümesine (varsayılan {yil}) eşit olmalı.
+    """
     rx = re.compile(pattern)
     hits = []
     for name in wb.sheetnames:
+        if "icindekiler" in fold(name):
+            continue
         ws = wb[name]
         if rx.search(fold(_sheet_title(ws))):
             hits.append(name)
     if len(hits) != 1:
         raise LookupError(f"{yil}: '{pattern}' için {len(hits)} sayfa eşleşti: {hits}")
     title = _sheet_title(wb[hits[0]])
-    years = set(re.findall(r"\b(20\d\d)\b", title))
-    if years != {str(yil)}:
-        raise ValueError(f"{yil}: '{hits[0]}' başlığındaki yıl {sorted(years)} — dosya yanlış yıl klasöründe olabilir")
+    found = set(re.findall(r"\b(20\d\d)\b", title))
+    if found != {str(y) for y in (years or {yil})}:
+        raise ValueError(f"{yil}: '{hits[0]}' başlığındaki yıl {sorted(found)} — dosya yanlış yıl klasöründe olabilir")
     rows = list(wb[hits[0]].iter_rows(values_only=True))
     return hits[0], rows
 
@@ -450,6 +456,7 @@ def _check_total(df, total, colmap: dict[str, int], yil, sheet, log: ParseLog, e
         return
     for col, j in colmap.items():
         t = _num(total[j], f"{yil} {sheet} Toplam sütun {j+1}", [0])
+        log.totals[(yil, col)] = t
         s = int(df[col].sum())
         x = sum(_num(r[j] if j < len(r) else None, "", [0]) for _, r in extra)
         detay = f"Σil={s} + ile atanmamış={x} ; toplam={t}"
@@ -457,6 +464,68 @@ def _check_total(df, total, colmap: dict[str, int], yil, sheet, log: ParseLog, e
         if x:
             log.info(yil, sheet, f"ile atanmamış hacim [{col}]",
                      f"{x} ({100*x/t:.2f}%) — " + "; ".join(lbl[:50] for lbl, _ in extra))
+
+
+PAT_ULUSAL_KAZA = r"sigortali sayilarinin ekonomik faaliyet"
+PAT_ULUSAL_OLUM = r"olenlerin ekonomik faaliyet"
+PAT_SIGORTALI_SERI = r"zorunlu sigortalilarin ve is yerlerinin ile gore dagilimi"
+
+
+def check_ulusal(wb, yil: int, log: ParseLog) -> None:
+    """Bağımsız çapraz kontrol: ekonomik faaliyet (NACE) tablosunun genel toplamı = il tablosunun
+    'Toplam' satırı (= Σ il + ile atanmamış). İki tablo SGK'da ayrı kırılımlardan üretilir."""
+    for pat, col, j, spec in ((PAT_ULUSAL_KAZA, "kaza", 17, {(1, 15): "Toplam", (0, 3): "göremezlik"}),
+                              (PAT_ULUSAL_OLUM, "olum", 5, {(0, 3): "İş kazası", (2, 5): "Toplam"})):
+        sheet, rows = find_sheet(wb, pat, yil)
+        h = next(i for i, r in enumerate(rows[:15]) if r and isinstance(r[0], str) and norm(r[0]).startswith("ekonomik"))
+        _assert_header(rows, h, spec, yil, sheet)
+        tots = [r for r in rows[h:] if r and isinstance(r[0], str) and norm(r[0]).startswith("toplam")]
+        if len(tots) != 1:
+            raise LookupError(f"{yil} {sheet}: {len(tots)} Toplam satırı")
+        nat = _num(tots[0][j], f"{yil} {sheet} Toplam", [0])
+        il_t = log.totals.get((yil, col))
+        log.add(yil, sheet, f"NACE tablosu genel toplamı = il tablosu Toplam [{col}]", nat == il_t,
+                f"NACE={nat} il tablosu={il_t}")
+
+
+def parse_sigortali_seri(log: ParseLog, kaynak_yil: int = 2025) -> pd.DataFrame:
+    """En güncel yıllığın Tablo 1.10'u: il × yıl zorunlu sigortalı ve işyeri, revize seri.
+
+    SGK 2016 Tablo 1.11 sigortalı sayısına stajyer/kursiyerleri de katmıştır (Σ fark 359.345 =
+    2016 stajyer-kursiyer sayısı); güncel yıllıklar 2016'yı revize ederek yayımlar. Panelin ana
+    `sigortali` serisi bu tablodan gelir (tur 1 denetimi R-01/H-01).
+    """
+    wb = openpyxl.load_workbook(yearbook_file(kaynak_yil, "1"), read_only=True, data_only=True)
+    try:
+        years = set(range(2016, kaynak_yil + 1))
+        sheet, rows = find_sheet(wb, PAT_SIGORTALI_SERI, kaynak_yil, years={2016, kaynak_yil})
+    finally:
+        wb.close()
+    h = _header_row(rows, kaynak_yil, sheet)
+    n = len(years)
+    _assert_header(rows, h, {(0, 2): "İş yeri", (0, 2 + n): "Zorunlu sigortalı"}, kaynak_yil, sheet)
+    ycols = {int(_cell(rows, h + 1, j)): j for j in range(2, 2 + 2 * n) if _cell(rows, h + 1, j).isdigit()}
+    if sorted(ycols) != sorted(years) or len(ycols) != n:
+        raise AssertionError(f"{sheet}: yıl sütunları {sorted(ycols)}")
+    y_isyeri = {int(_cell(rows, h + 1, j)): j for j in range(2, 2 + n)}
+    y_sig = {int(_cell(rows, h + 1, j)): j for j in range(2 + n, 2 + 2 * n)}
+    il_rows, total, extra = _il_and_total_rows(rows, h + 2, kaynak_yil, sheet)
+    nones, recs = [0], []
+    for p, r in il_rows.items():
+        for y in sorted(years):
+            recs.append({"plaka": p, "yil": y,
+                         "isyeri_t110": _num(r[y_isyeri[y]], f"{sheet} {p} {y}", nones),
+                         "sigortali_t110": _num(r[y_sig[y]], f"{sheet} {p} {y}", nones)})
+    df = pd.DataFrame(recs)
+    for y in sorted(years):
+        for col, cols in (("isyeri_t110", y_isyeri), ("sigortali_t110", y_sig)):
+            t = _num(total[cols[y]], f"{sheet} Toplam", [0])
+            x = sum(_num(r[cols[y]], "", [0]) for _, r in extra)
+            s = int(df.loc[df.yil == y, col].sum())
+            log.add(y, sheet + f" ({kaynak_yil} yıllığı)", f"Σ il + ile atanmamış = Toplam [{col}]", s + x == t,
+                    f"Σil={s} + ile atanmamış={x} ; toplam={t}")
+    _log_nones(log, kaynak_yil, sheet, nones)
+    return df
 
 
 # --------------------------------------------------------------------------- dış arayüz
@@ -467,6 +536,7 @@ def parse_year(yil: int, log: ParseLog) -> pd.DataFrame:
     try:
         parts = [parse_kaza(wb3, yil, log), parse_olum(wb3, yil, log), parse_gig(wb3, yil, log),
                  parse_sig(wb3, yil, log), parse_sigortali(wb1, yil, log)]
+        check_ulusal(wb3, yil, log)
     finally:
         wb3.close()
         wb1.close()
@@ -482,4 +552,23 @@ def parse_all(years=None, log: ParseLog | None = None) -> tuple[pd.DataFrame, Pa
     from .paths import SGK_YEARS
     log = log or ParseLog()
     frames = [parse_year(y, log) for y in (years or SGK_YEARS)]
-    return pd.concat(frames, ignore_index=True).sort_values(["plaka", "yil"]).reset_index(drop=True), log
+    df = pd.concat(frames, ignore_index=True)
+    # Ana sigortalı serisi: güncel yıllığın revize Tablo 1.10'u; yıllık Tablo 1.11 değeri ayrıca saklanır.
+    seri = parse_sigortali_seri(log)
+    df = df.rename(columns={"sigortali": "sigortali_t111"}).merge(seri, on=["plaka", "yil"], how="left",
+                                                                  validate="one_to_one")
+    for y, g in df.groupby("yil"):
+        d = g.sigortali_t110 - g.sigortali_t111
+        dif = g.loc[d != 0, ["plaka"]].assign(fark=d[d != 0])
+        detay = (f"{len(dif)} ilde fark; Σ fark={int(d.sum())}; en büyük: "
+                 + ", ".join(f"{int(r.plaka)}:{int(r.fark)}" for r in dif.reindex(dif.fark.abs().sort_values(ascending=False).index).head(5).itertuples())
+                 if len(dif) else "fark yok")
+        log.info(y, "Tablo 1.10 (revize) − Tablo 1.11 (yıllık)", "sigortalı revizyonu", detay)
+        di = g.isyeri_t110 - g.isyeri
+        log.info(y, "Tablo 1.10 (revize) − Tablo 1.11 (yıllık)", "işyeri revizyonu",
+                 f"{int((di != 0).sum())} ilde fark; Σ fark={int(di.sum())}; maks |fark|={int(di.abs().max())}")
+        if y >= 2019:   # 2016 (stajyer) ve 2018 (±2 sınıflama) dışında birebir beklenir
+            log.add(y, "Tablo 1.10 vs 1.11", "sigortalı iki tabloda aynı (2019+)", bool((d == 0).all()), "")
+    df["sigortali"] = df.sigortali_t110
+    df = df.drop(columns=["isyeri_t110", "sigortali_t110"])
+    return df.sort_values(["plaka", "yil"]).reset_index(drop=True), log

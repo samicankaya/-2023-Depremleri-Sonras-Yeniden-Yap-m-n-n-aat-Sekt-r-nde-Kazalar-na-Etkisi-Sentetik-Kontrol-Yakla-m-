@@ -1,3 +1,8 @@
+> **Güncelleme 2026-12-18 (denetim tur 1 sonrası kararlar):** tedavi grubu Deprem-11; birincil sonuç ciddi iş kazası
+> (`kaza_g5p`, 2018 hariç); yöntem Poisson olay çalışması + SDID (il bazlı klasik SCM yalnız betimsel); başlık
+> "…Ciddi İş Kazalarına Etkisi — Sentetik Fark-içinde-Farklar ve Poisson Olay Çalışması". Bağlayıcı analiz planı
+> `docs/on_analiz_plani.md`'dir; aşağıdaki §4 ve §6 ile çelişirse o geçerlidir.
+
 > Bu dosya projenin çalışma planıdır; ilerledikçe güncellenir. Veri hattının güncel durumu için `DURUM.md` ve `reports/veri_kalite_raporu.md`.
 
 # Proje Planı — 2023 Depremi Sonrası Yeniden Yapımın İş Güvenliği Maliyeti

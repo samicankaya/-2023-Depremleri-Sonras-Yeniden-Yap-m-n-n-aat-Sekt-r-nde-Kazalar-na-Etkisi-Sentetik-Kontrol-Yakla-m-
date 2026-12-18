@@ -28,7 +28,11 @@ ALIASES = {
 }
 
 # 6 Şubat 2023 depremleri: Olağanüstü Hal (OHAL) ilan edilen 11 il (plaka kodları)
-OHAL_ILLERI = (1, 2, 21, 23, 27, 31, 44, 46, 63, 79, 80)
+# Analizin tedavi grubu: 6 Şubat 2023 depremlerinden etkilenen 11 il (kullanıcı kararı, 2026-12-18).
+DEPREM11 = (1, 2, 21, 23, 27, 31, 44, 46, 63, 79, 80)
+# Resmî OHAL: Cumhurbaşkanı Kararı 6785, Resmî Gazete 08.02.2023 / 32098 — 10 il (Elazığ yok).
+OHAL10 = tuple(p for p in DEPREM11 if p != 23)
+OHAL_ILLERI = DEPREM11  # geriye uyumluluk
 
 
 def norm(name: object) -> str:
@@ -49,7 +53,7 @@ def norm(name: object) -> str:
 
 @lru_cache(maxsize=1)
 def load_iller() -> pd.DataFrame:
-    """config/iller.csv: plaka, il, il_norm, nuts3, ohal."""
+    """config/iller.csv: plaka, il, il_norm, nuts3, deprem11, ohal10, komsu1."""
     df = pd.read_csv(CONFIG / "iller.csv", dtype={"plaka": int, "nuts3": str})
     if len(df) != 81 or df["plaka"].nunique() != 81 or df["il_norm"].nunique() != 81:
         raise ValueError("config/iller.csv 81 benzersiz il içermiyor")

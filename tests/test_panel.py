@@ -30,7 +30,10 @@ def test_tedavi_gostergeleri(panel):
     assert df.loc[df.tedavi == 1, "plaka"].nunique() == 11
     assert set(df.loc[df.tedavi == 1, "yil"]) == {2023, 2024, 2025}
     assert df.kismi_tedavi.sum() == 11
-    assert (df.loc[df.ohal == 0, ["kura_konut", "hasar_konut_agir"]] == 0).all().all()
+    assert (df.loc[df.deprem11 == 0, "hasar_konut_agir"] == 0).all()
+    kura_disi = df.loc[(df.deprem11 == 0) & (df.kura_konut > 0) & (df.yil == 2023)]
+    assert dict(zip(kura_disi.plaka, kura_disi.kura_konut)) == {12: 89, 38: 288, 58: 164, 62: 298}
+    assert (kura_disi.komsu1 == 1).all()
 
 
 def test_oranlar(panel):
@@ -44,4 +47,22 @@ def test_hasar_toplamlari(panel):
     df, _ = panel
     h = df[df.yil == 2023]
     assert int(h.hasar_konut_agir.sum()) == 518009
-    assert int(h.kura_konut.sum()) == 432828          # 433.667 − 11 il dışı 839
+    assert int(h.kura_konut.sum()) == 433667          # SBB 2026 Tablo 10 toplamı (4 komşu il dahil)
+
+
+def test_sigortali_revize_seri(panel):
+    """2016 payda: güncel yıllığın Tablo 1.10'u (stajyer/kursiyer hariç). Denetim tur 1 R-01/H-01."""
+    df, _ = panel
+    assert int(df.loc[df.yil == 2016, "sigortali"].sum()) == 13415843
+    assert int(df.loc[df.yil == 2016, "sigortali_t111"].sum()) == 13775188
+    assert int(df.loc[df.yil == 2017, "sigortali"].sum()) == 14477817
+    assert cell(df, 1, 2016, "sigortali") == 291988
+    later = df[df.yil >= 2019]
+    assert (later.sigortali == later.sigortali_t111).all()
+
+
+def test_kirilma_isaretleri(panel):
+    df, _ = panel
+    assert set(df.loc[df.siddet_kirilim == 1, "yil"]) == {2018}
+    assert df.loc[df.yil == 2018, ["kaza_g5p_100k", "gig_gun_kaza"]].isna().all().all()
+    assert set(df.loc[df.nace_rev_b1 == 2.1, "yil"]) == {2025}

@@ -26,6 +26,8 @@ yil,tablo,sinif,kontrol,sonuc,detay
 2016,TABLO-1.11,KONTROL,il hücrelerinde boş (None) yok,GEÇTİ,
 2016,TABLO-1.11,BİLGİ,tablo dipnotları,BİLGİ,Not: Faaliyet gruplarının ingilizceleri ekte yer almaktadır.
 2016,TABLO-1.11,BİLGİ,NACE sınıflaması: 88 bölüm; inşaat satırları,BİLGİ,41 Bina İnşaatı | 42 Bina Dışı Yapıların İnşaatı | 43 Özel İnşaat Faaliyetleri
+2016,Tablo 3.1,KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [kaza],GEÇTİ,NACE=286068 il tablosu=286068
+2016,Tablo 3.18,KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [olum],GEÇTİ,NACE=1405 il tablosu=1405
 2017,Tablo 3.1.5 (4a),KONTROL,"il satırı iç tutarlılık (alt kırılım=E, E+K=T)",GEÇTİ,
 2017,Tablo 3.1.5 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_e],GEÇTİ,Σil=300769 + ile atanmamış=1 ; toplam=300770
 2017,Tablo 3.1.5 (4a),BİLGİ,ile atanmamış hacim [kaza_e],BİLGİ,1 (0.00%) — Bilinmeyen; Sigortalılığı sona erdikten sonra meslek hastalığı
@@ -56,6 +58,8 @@ yil,tablo,sinif,kontrol,sonuc,detay
 2017,TABLO-1.11,KONTROL,il hücrelerinde boş (None) yok,GEÇTİ,
 2017,TABLO-1.11,BİLGİ,tablo dipnotları,BİLGİ,Not: Faaliyet gruplarının ingilizceleri ekte yer almaktadır. || Note: See Appendix for the english name of branch of activities
 2017,TABLO-1.11,BİLGİ,NACE sınıflaması: 88 bölüm; inşaat satırları,BİLGİ,41 Bina İnşaatı | 42 Bina Dışı Yapıların İnşaatı | 43 Özel İnşaat Faaliyetleri
+2017,Tablo 3.1.1 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [kaza],GEÇTİ,NACE=359653 il tablosu=359653
+2017,Tablo 3.1.2 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [olum],GEÇTİ,NACE=1633 il tablosu=1633
 2018,Tablo 3.1.4 (4a),KONTROL,"il satırı iç tutarlılık (alt kırılım=E, E+K=T)",GEÇTİ,
 2018,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_e],GEÇTİ,Σil=354308 + ile atanmamış=0 ; toplam=354308
 2018,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_k],GEÇTİ,Σil=76677 + ile atanmamış=0 ; toplam=76677
@@ -83,6 +87,8 @@ yil,tablo,sinif,kontrol,sonuc,detay
 2018,TABLO-1.11,KONTROL,il hücrelerinde boş (None) yok,GEÇTİ,
 2018,TABLO-1.11,BİLGİ,tablo dipnotları,BİLGİ,Not: Faaliyet gruplarının ingilizceleri ekte yer almaktadır. || Note: See Appendix for the english name of branch of activities
 2018,TABLO-1.11,BİLGİ,NACE sınıflaması: 88 bölüm; inşaat satırları,BİLGİ,41 Bina İnşaatı | 42 Bina Dışı Yapıların İnşaatı | 43 Özel İnşaat Faaliyetleri
+2018,Tablo 3.1.1 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [kaza],GEÇTİ,NACE=430985 il tablosu=430985
+2018,Tablo 3.1.2 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [olum],GEÇTİ,NACE=1541 il tablosu=1541
 2019,Tablo 3.1.4 (4a),KONTROL,"il satırı iç tutarlılık (alt kırılım=E, E+K=T)",GEÇTİ,
 2019,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_e],GEÇTİ,Σil=337108 + ile atanmamış=0 ; toplam=337108
 2019,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_k],GEÇTİ,Σil=85355 + ile atanmamış=0 ; toplam=85355
@@ -110,6 +116,8 @@ yil,tablo,sinif,kontrol,sonuc,detay
 2019,TABLO-1.11,KONTROL,il hücrelerinde boş (None) yok,GEÇTİ,
 2019,TABLO-1.11,BİLGİ,tablo dipnotları,BİLGİ,Not: 1- Faaliyet gruplarının ingilizceleri ekte yer almaktadır. || Note: 1. See Appendix for the english name of branch of activities
 2019,TABLO-1.11,BİLGİ,NACE sınıflaması: 88 bölüm; inşaat satırları,BİLGİ,41 Bina İnşaatı | 42 Bina Dışı Yapıların İnşaatı | 43 Özel İnşaat Faaliyetleri
+2019,Tablo 3.1.1 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [kaza],GEÇTİ,NACE=422463 il tablosu=422463
+2019,Tablo 3.1.2 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [olum],GEÇTİ,NACE=1147 il tablosu=1147
 2020,Tablo 3.1.4 (4a),KONTROL,"il satırı iç tutarlılık (alt kırılım=E, E+K=T)",GEÇTİ,
 2020,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_e],GEÇTİ,Σil=314897 + ile atanmamış=0 ; toplam=314897
 2020,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_k],GEÇTİ,Σil=69365 + ile atanmamış=0 ; toplam=69365
@@ -137,6 +145,8 @@ yil,tablo,sinif,kontrol,sonuc,detay
 2020,TABLO-1.11,KONTROL,il hücrelerinde boş (None) yok,GEÇTİ,
 2020,TABLO-1.11,BİLGİ,tablo dipnotları,BİLGİ,Not: 1- Faaliyet gruplarının ingilizceleri ekte yer almaktadır. || Note: 1. See Appendix for the english name of branch of activities
 2020,TABLO-1.11,BİLGİ,NACE sınıflaması: 88 bölüm; inşaat satırları,BİLGİ,41 Bina İnşaatı | 42 Bina Dışı Yapıların İnşaatı | 43 Özel İnşaat Faaliyetleri
+2020,Tablo 3.1.1 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [kaza],GEÇTİ,NACE=384262 il tablosu=384262
+2020,Tablo 3.1.2 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [olum],GEÇTİ,NACE=1231 il tablosu=1231
 2021,Tablo 3.1.4 (4a),KONTROL,"il satırı iç tutarlılık (alt kırılım=E, E+K=T)",GEÇTİ,
 2021,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_e],GEÇTİ,Σil=417078 + ile atanmamış=0 ; toplam=417078
 2021,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_k],GEÇTİ,Σil=94006 + ile atanmamış=0 ; toplam=94006
@@ -164,6 +174,8 @@ yil,tablo,sinif,kontrol,sonuc,detay
 2021,TABLO-1.11,KONTROL,il hücrelerinde boş (None) yok,GEÇTİ,
 2021,TABLO-1.11,BİLGİ,tablo dipnotları,BİLGİ,Not: 1- Faaliyet gruplarının ingilizceleri ekte yer almaktadır. || Note: 1. See Appendix for the english name of branch of activities
 2021,TABLO-1.11,BİLGİ,NACE sınıflaması: 88 bölüm; inşaat satırları,BİLGİ,41 Bina İnşaatı | 42 Bina Dışı Yapıların İnşaatı | 43 Özel İnşaat Faaliyetleri
+2021,Tablo 3.1.1 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [kaza],GEÇTİ,NACE=511084 il tablosu=511084
+2021,Tablo 3.1.2 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [olum],GEÇTİ,NACE=1382 il tablosu=1382
 2022,Tablo 3.1.4 (4a),KONTROL,"il satırı iç tutarlılık (alt kırılım=E, E+K=T)",GEÇTİ,
 2022,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_e],GEÇTİ,Σil=465769 + ile atanmamış=0 ; toplam=465769
 2022,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_k],GEÇTİ,Σil=123054 + ile atanmamış=0 ; toplam=123054
@@ -191,6 +203,8 @@ yil,tablo,sinif,kontrol,sonuc,detay
 2022,TABLO-1.11,KONTROL,il hücrelerinde boş (None) yok,GEÇTİ,
 2022,TABLO-1.11,BİLGİ,tablo dipnotları,BİLGİ,Not: 1- Faaliyet gruplarının ingilizceleri ekte yer almaktadır. || Note: 1. See Appendix for the english name of branch of activities
 2022,TABLO-1.11,BİLGİ,NACE sınıflaması: 88 bölüm; inşaat satırları,BİLGİ,41 Bina İnşaatı | 42 Bina Dışı Yapıların İnşaatı | 43 Özel İnşaat Faaliyetleri
+2022,Tablo 3.1.1 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [kaza],GEÇTİ,NACE=588823 il tablosu=588823
+2022,Tablo 3.1.2 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [olum],GEÇTİ,NACE=1517 il tablosu=1517
 2023,Tablo 3.1.4 (4a),KONTROL,"il satırı iç tutarlılık (alt kırılım=E, E+K=T)",GEÇTİ,
 2023,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_e],GEÇTİ,Σil=529770 + ile atanmamış=0 ; toplam=529770
 2023,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_k],GEÇTİ,Σil=151631 + ile atanmamış=0 ; toplam=151631
@@ -218,6 +232,8 @@ yil,tablo,sinif,kontrol,sonuc,detay
 2023,TABLO-1.11,KONTROL,il hücrelerinde boş (None) yok,GEÇTİ,
 2023,TABLO-1.11,BİLGİ,tablo dipnotları,BİLGİ,Not: 1- Faaliyet gruplarının ingilizceleri ekte yer almaktadır. || Note: 1. See Appendix for the english name of branch of activities
 2023,TABLO-1.11,BİLGİ,NACE sınıflaması: 88 bölüm; inşaat satırları,BİLGİ,41 Bina inşaatı | 42 Bina dışı yapıların inşaatı | 43 Özel inşaat faaliyetleri
+2023,Tablo 3.1.1 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [kaza],GEÇTİ,NACE=681401 il tablosu=681401
+2023,Tablo 3.1.2 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [olum],GEÇTİ,NACE=1966 il tablosu=1966
 2024,Tablo 3.1.4 (4a),KONTROL,"il satırı iç tutarlılık (alt kırılım=E, E+K=T)",GEÇTİ,
 2024,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_e],GEÇTİ,Σil=556930 + ile atanmamış=0 ; toplam=556930
 2024,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_k],GEÇTİ,Σil=176716 + ile atanmamış=0 ; toplam=176716
@@ -245,6 +261,8 @@ yil,tablo,sinif,kontrol,sonuc,detay
 2024,TABLO-1.11,KONTROL,il hücrelerinde boş (None) yok,GEÇTİ,
 2024,TABLO-1.11,BİLGİ,tablo dipnotları,BİLGİ,Not: 1- Faaliyet gruplarının ingilizceleri ekte yer almaktadır. || Note: 1. See Appendix for the english name of branch of activities
 2024,TABLO-1.11,BİLGİ,NACE sınıflaması: 88 bölüm; inşaat satırları,BİLGİ,41 Bina inşaatı | 42 Bina dışı yapıların inşaatı | 43 Özel inşaat faaliyetleri
+2024,Tablo 3.1.1 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [kaza],GEÇTİ,NACE=733646 il tablosu=733646
+2024,Tablo 3.1.2 (4a) ,KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [olum],GEÇTİ,NACE=1897 il tablosu=1897
 2025,Tablo 3.1.4 (4a),KONTROL,"il satırı iç tutarlılık (alt kırılım=E, E+K=T)",GEÇTİ,
 2025,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_e],GEÇTİ,Σil=566278 + ile atanmamış=0 ; toplam=566278
 2025,Tablo 3.1.4 (4a),KONTROL,Σ il + ile atanmamış = Toplam [kaza_k],GEÇTİ,Σil=199761 + ile atanmamış=0 ; toplam=199761
@@ -272,6 +290,56 @@ yil,tablo,sinif,kontrol,sonuc,detay
 2025,TABLO-1.11,KONTROL,il hücrelerinde boş (None) yok,GEÇTİ,
 2025,TABLO-1.11,BİLGİ,tablo dipnotları,BİLGİ,Not: 1- Faaliyet gruplarının ingilizceleri ekte yer almaktadır. || Note: 1. See Appendix for the english name of branch of activities
 2025,TABLO-1.11,BİLGİ,NACE sınıflaması: 87 bölüm; inşaat satırları,BİLGİ,41 İkamet amaçlı olan ve ikamet amaçlı olmayan binaların inşaat | 42 Bina dışı yapıların inşaatı | 43 Özel inşaat faaliyetleri
+2025,Tablo 3.1.1 (4a),KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [kaza],GEÇTİ,NACE=766039 il tablosu=766039
+2025,Tablo 3.1.2 (4a) ,KONTROL,NACE tablosu genel toplamı = il tablosu Toplam [olum],GEÇTİ,NACE=1931 il tablosu=1931
+2016,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [isyeri_t110],GEÇTİ,Σil=1749240 + ile atanmamış=0 ; toplam=1749240
+2016,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [sigortali_t110],GEÇTİ,Σil=13415843 + ile atanmamış=0 ; toplam=13415843
+2017,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [isyeri_t110],GEÇTİ,Σil=1874682 + ile atanmamış=0 ; toplam=1874682
+2017,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [sigortali_t110],GEÇTİ,Σil=14477817 + ile atanmamış=0 ; toplam=14477817
+2018,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [isyeri_t110],GEÇTİ,Σil=1879771 + ile atanmamış=0 ; toplam=1879771
+2018,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [sigortali_t110],GEÇTİ,Σil=14229170 + ile atanmamış=0 ; toplam=14229170
+2019,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [isyeri_t110],GEÇTİ,Σil=1891512 + ile atanmamış=0 ; toplam=1891512
+2019,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [sigortali_t110],GEÇTİ,Σil=14314313 + ile atanmamış=0 ; toplam=14314313
+2020,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [isyeri_t110],GEÇTİ,Σil=1960911 + ile atanmamış=0 ; toplam=1960911
+2020,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [sigortali_t110],GEÇTİ,Σil=15203423 + ile atanmamış=0 ; toplam=15203423
+2021,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [isyeri_t110],GEÇTİ,Σil=2087692 + ile atanmamış=0 ; toplam=2087692
+2021,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [sigortali_t110],GEÇTİ,Σil=16169679 + ile atanmamış=0 ; toplam=16169679
+2022,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [isyeri_t110],GEÇTİ,Σil=2189841 + ile atanmamış=0 ; toplam=2189841
+2022,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [sigortali_t110],GEÇTİ,Σil=17332991 + ile atanmamış=0 ; toplam=17332991
+2023,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [isyeri_t110],GEÇTİ,Σil=2179123 + ile atanmamış=0 ; toplam=2179123
+2023,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [sigortali_t110],GEÇTİ,Σil=16406420 + ile atanmamış=0 ; toplam=16406420
+2024,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [isyeri_t110],GEÇTİ,Σil=2241896 + ile atanmamış=0 ; toplam=2241896
+2024,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [sigortali_t110],GEÇTİ,Σil=16602868 + ile atanmamış=0 ; toplam=16602868
+2025,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [isyeri_t110],GEÇTİ,Σil=2303874 + ile atanmamış=0 ; toplam=2303874
+2025,TABLO-1.10 (2025 yıllığı),KONTROL,Σ il + ile atanmamış = Toplam [sigortali_t110],GEÇTİ,Σil=16943851 + ile atanmamış=0 ; toplam=16943851
+2025,TABLO-1.10,KONTROL,il hücrelerinde boş (None) yok,GEÇTİ,
+2016,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,sigortalı revizyonu,BİLGİ,"81 ilde fark; Σ fark=-359345; en büyük: 6:-131277, 34:-72061, 35:-10525, 65:-7832, 63:-6624"
+2016,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,işyeri revizyonu,BİLGİ,0 ilde fark; Σ fark=0; maks |fark|=0
+2017,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,sigortalı revizyonu,BİLGİ,fark yok
+2017,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,işyeri revizyonu,BİLGİ,0 ilde fark; Σ fark=0; maks |fark|=0
+2018,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,sigortalı revizyonu,BİLGİ,"2 ilde fark; Σ fark=0; en büyük: 12:-2, 13:2"
+2018,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,işyeri revizyonu,BİLGİ,0 ilde fark; Σ fark=0; maks |fark|=0
+2019,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,sigortalı revizyonu,BİLGİ,fark yok
+2019,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,işyeri revizyonu,BİLGİ,0 ilde fark; Σ fark=0; maks |fark|=0
+2019,Tablo 1.10 vs 1.11,KONTROL,sigortalı iki tabloda aynı (2019+),GEÇTİ,
+2020,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,sigortalı revizyonu,BİLGİ,fark yok
+2020,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,işyeri revizyonu,BİLGİ,0 ilde fark; Σ fark=0; maks |fark|=0
+2020,Tablo 1.10 vs 1.11,KONTROL,sigortalı iki tabloda aynı (2019+),GEÇTİ,
+2021,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,sigortalı revizyonu,BİLGİ,fark yok
+2021,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,işyeri revizyonu,BİLGİ,0 ilde fark; Σ fark=0; maks |fark|=0
+2021,Tablo 1.10 vs 1.11,KONTROL,sigortalı iki tabloda aynı (2019+),GEÇTİ,
+2022,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,sigortalı revizyonu,BİLGİ,fark yok
+2022,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,işyeri revizyonu,BİLGİ,0 ilde fark; Σ fark=0; maks |fark|=0
+2022,Tablo 1.10 vs 1.11,KONTROL,sigortalı iki tabloda aynı (2019+),GEÇTİ,
+2023,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,sigortalı revizyonu,BİLGİ,fark yok
+2023,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,işyeri revizyonu,BİLGİ,31 ilde fark; Σ fark=0; maks |fark|=217
+2023,Tablo 1.10 vs 1.11,KONTROL,sigortalı iki tabloda aynı (2019+),GEÇTİ,
+2024,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,sigortalı revizyonu,BİLGİ,fark yok
+2024,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,işyeri revizyonu,BİLGİ,0 ilde fark; Σ fark=0; maks |fark|=0
+2024,Tablo 1.10 vs 1.11,KONTROL,sigortalı iki tabloda aynı (2019+),GEÇTİ,
+2025,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,sigortalı revizyonu,BİLGİ,fark yok
+2025,Tablo 1.10 (revize) − Tablo 1.11 (yıllık),BİLGİ,işyeri revizyonu,BİLGİ,0 ilde fark; Σ fark=0; maks |fark|=0
+2025,Tablo 1.10 vs 1.11,KONTROL,sigortalı iki tabloda aynı (2019+),GEÇTİ,
 0,Eurostat,KONTROL,kapsam [nufus_1ocak],GEÇTİ,81 il tam yıllar: 2001–2025
 0,Eurostat,KONTROL,kapsam [gsyh_milyon_tl],GEÇTİ,81 il tam yıllar: 2000–2024
 0,Eurostat,KONTROL,kapsam [gsyh_kisi_pps],GEÇTİ,81 il tam yıllar: 2000–2024
@@ -332,10 +400,12 @@ yil,tablo,sinif,kontrol,sonuc,detay
 2023,TÜİK yapı izni,KONTROL,Σ il = Toplam [iskan_daire],GEÇTİ,Σil=539136 toplam=539136
 2024,TÜİK yapı izni,KONTROL,Σ il = Toplam [iskan_daire],GEÇTİ,Σil=636001 toplam=636001
 2025,TÜİK yapı izni,KONTROL,Σ il = Toplam [iskan_daire],GEÇTİ,Σil=692333 toplam=692333
-0,SBB hasar,KONTROL,Σ 11 il = rapor bölge toplamı [konut_acil_agir_yikik_2023],GEÇTİ,Σ=518009 rapor=518009
-0,SBB hasar,KONTROL,Σ 11 il = rapor bölge toplamı [konut_orta_2023],GEÇTİ,Σ=131577 rapor=131577
-0,SBB hasar,KONTROL,Σ 11 il = rapor bölge toplamı [konut_az_2023],GEÇTİ,Σ=1279727 rapor=1279727
-0,SBB hasar,KONTROL,Σ 11 il = rapor bölge toplamı [toplam_bina_2023],GEÇTİ,Σ=2618697 rapor=2618697
-0,SBB hasar,KONTROL,Σ 11 il = rapor bölge toplamı [konut_orta_ustu_2026],GEÇTİ,Σ=632667 rapor=632667
-0,SBB hasar,KONTROL,Σ 11 il = rapor bölge toplamı [kura_konut_2026],GEÇTİ,Σ=432828 rapor=432828
-0,SBB hasar,KONTROL,il kümesi = OHAL 11 il,GEÇTİ,
+0,SBB hasar,KONTROL,Σ il = rapor toplamı [konut_acil_agir_yikik_2023],GEÇTİ,Σ=518009 rapor=518009
+0,SBB hasar,KONTROL,Σ il = rapor toplamı [konut_orta_2023],GEÇTİ,Σ=131577 rapor=131577
+0,SBB hasar,KONTROL,Σ il = rapor toplamı [konut_az_2023],GEÇTİ,Σ=1279727 rapor=1279727
+0,SBB hasar,KONTROL,Σ il = rapor toplamı [toplam_bina_2023],GEÇTİ,Σ=2618697 rapor=2618697
+0,SBB hasar,KONTROL,Σ il = rapor toplamı [konut_orta_ustu_2026],GEÇTİ,Σ=632667 rapor=632667
+0,SBB hasar,KONTROL,Σ il = rapor toplamı [kura_konut_2026],GEÇTİ,Σ=433667 rapor=433667
+0,SBB hasar,KONTROL,Σ il = rapor toplamı [kura_isyeri_2026],GEÇTİ,Σ=21690 rapor=21690
+0,SBB hasar,KONTROL,hasar sütunları tam olarak deprem11 illerinde dolu,GEÇTİ,
+0,SBB hasar,KONTROL,kura çekilen deprem11 dışı iller birinci halka komşu,GEÇTİ,"[12, 38, 58, 62]"

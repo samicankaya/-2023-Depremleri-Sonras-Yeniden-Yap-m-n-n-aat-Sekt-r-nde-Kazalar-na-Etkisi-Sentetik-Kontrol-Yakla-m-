@@ -34,7 +34,8 @@ ALTIN = [
     (1, 2018, "sig_ik", 105, "2018 Tablo 3.1.32 Adana"),
     (6, 2025, "sig_ik", 247, "2025 Tablo 3.1.32 Ankara"),
     # sigortalı / işyeri (Tablo 1.11)
-    (1, 2016, "sigortali", 296955, "2016 Tablo 1.11 Adana Toplam"),
+    (1, 2016, "sigortali_t111", 296955, "2016 Tablo 1.11 Adana Toplam (stajyer dahil)"),
+    (1, 2016, "sigortali", 291988, "2025 yıllığı Tablo 1.10 Adana 2016 (revize)"),
     (1, 2016, "isyeri", 39616, "2016 Tablo 1.11 Adana Toplam"),
     (1, 2016, "insaat_sigortali", 33272 + 6597 + 6818, "2016 Tablo 1.11 Adana NACE 41+42+43"),
     (1, 2020, "sigortali", 320564, "2020 Tablo 1.11 Adana Toplam"),

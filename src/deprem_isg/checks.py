@@ -47,13 +47,21 @@ def run_checks(df: pd.DataFrame, log: ParseLog) -> dict:
     add("ZORUNLU", "insaat_sigortali ≤ sigortali", bool((df.insaat_sigortali <= df.sigortali).all()))
     add("ZORUNLU", "0 < sigortali/nufus < 1", bool(df.sigortali_nufus.between(0, 1, inclusive="neither").all()),
         f"aralık {df.sigortali_nufus.min():.3f}–{df.sigortali_nufus.max():.3f}")
-    add("ZORUNLU", "OHAL ili sayısı = 11", df.loc[df.ohal == 1, "plaka"].nunique() == 11)
+    add("ZORUNLU", "deprem11 = 11 il; ohal10 = 10 il ⊂ deprem11 (Elazığ hariç); komsu1 = 10 il, tedavi dışı",
+        df.loc[df.deprem11 == 1, "plaka"].nunique() == 11 and df.loc[df.ohal10 == 1, "plaka"].nunique() == 10
+        and bool((df.deprem11 >= df.ohal10).all()) and df.loc[df.komsu1 == 1, "plaka"].nunique() == 10
+        and not ((df.komsu1 == 1) & (df.deprem11 == 1)).any())
     pk = log.frame()
     pk = pk[pk.sinif == "KONTROL"]
     add("ZORUNLU", "ayrıştırma kontrollerinin tamamı geçti", bool((pk.sonuc == "GEÇTİ").all()),
         f"{len(pk)} kontrol, {(pk.sonuc == 'KALDI').sum()} başarısız")
-    add("ZORUNLU", "OHAL illerinde doz değişkenleri pozitif",
-        bool((df.loc[df.ohal == 1, ["kura_konut", "hasar_konut_agir"]] > 0).all().all()))
+    add("ZORUNLU", "deprem11 illerinde doz değişkenleri pozitif",
+        bool((df.loc[df.deprem11 == 1, ["kura_konut", "hasar_konut_agir"]] > 0).all().all()))
+    add("ZORUNLU", "Σ kura_konut (2023 kesiti) = SBB toplamı 433.667",
+        int(df.loc[df.yil == 2023, "kura_konut"].sum()) == 433667)
+    add("ZORUNLU", "2018 şiddet kırılımı işaretli; birincil oran 2018'de NA",
+        bool(df.loc[df.yil == 2018, "siddet_kirilim"].eq(1).all() and df.loc[df.yil == 2018, "kaza_g5p_100k"].isna().all()
+             and df.loc[df.yil != 2018, "kaza_g5p_100k"].notna().all()))
     for c, yrs in (("nufus", range(2016, 2026)), ("ruhsat_daire", range(2016, 2026)),
                    ("gsyh_kisi_pps", range(2016, 2025)), ("net_goc_hizi", range(2022, 2026))):
         sub = df[df.yil.isin(list(yrs))][c]
@@ -76,10 +84,10 @@ def run_checks(df: pd.DataFrame, log: ParseLog) -> dict:
             outl.append({"degisken": col, "il": r.il, "plaka": int(r.plaka), "yil": int(r.yil),
                          "onceki": int(r.prev), "deger": int(r[col]),
                          "kat": round(float(r.kat), 2) if pd.notna(r.kat) else np.nan,
-                         "z": round(float(r.z), 1), "ohal": int(r.ohal)})
+                         "z": round(float(r.z), 1), "deprem11": int(r.deprem11)})
     outl = pd.DataFrame(outl)
     if len(outl):
-        outl = outl.sort_values(["degisken", "ohal", "z"], ascending=[True, False, False],
+        outl = outl.sort_values(["degisken", "deprem11", "z"], ascending=[True, False, False],
                                 key=lambda s: s.abs() if s.name == "z" else s).reset_index(drop=True)
     add("UYARI", "il düzeyi yıl-yıl ≥2× / ≤½ sıçramalar (insan incelemesi)", True,
         f"{len(outl)} işaret; " + ", ".join(f"{k}≥{v}" for k, v in OUTLIER_BASES.items()),
@@ -90,7 +98,9 @@ def run_checks(df: pd.DataFrame, log: ParseLog) -> dict:
     nat["kaza_100k"] = nat.kaza / nat.sigortali * 1e5
     nat["olum_100k"] = nat.olum / nat.sigortali * 1e5
     nat["insaat_payi_%"] = nat.insaat_sigortali / nat.sigortali * 100
-    grp = df.assign(grup=np.where(df.ohal == 1, "OHAL (11)", "Diğer (70)")).groupby(["grup", "yil"])[
+    nat["g5p_payi_%"] = nat.kaza_g5p / nat.kaza * 100      # 2018 kırılımı burada görünür
+    grp = df.assign(grup=np.select([df.deprem11 == 1, df.komsu1 == 1], ["Deprem-11", "Komşu-10"], "Donör-60"))
+    grp = grp.groupby(["grup", "yil"])[
         ["kaza", "olum", "kaza_g5p", "sigortali", "insaat_sigortali"]].sum()
     grp["kaza_100k"] = grp.kaza / grp.sigortali * 1e5
     grp["olum_100k"] = grp.olum / grp.sigortali * 1e5
@@ -110,7 +120,7 @@ def _md_table(df: pd.DataFrame, floatfmt: str = "{:,.1f}") -> str:
             return f"{x:,}"
         return str(x)
     cols = list(df.columns)
-    plain = {"yil", "plaka", "ohal"}  # kimlik sütunları binlik ayraçsız
+    plain = {"yil", "plaka", "deprem11"}  # kimlik sütunları binlik ayraçsız
     out = ["| " + " | ".join(map(str, cols)) + " |", "|" + "---|" * len(cols)]
     out += ["| " + " | ".join(str(v) if c in plain else f(v) for c, v in zip(cols, row)) + " |"
             for row in df.itertuples(index=False)]
@@ -139,7 +149,7 @@ def report_md(df: pd.DataFrame, log: ParseLog, chk: dict, meta: dict) -> str:
     ua = pf[pf.kontrol.str.startswith("ile atanmamış hacim")]
     L += [_md_table(ua[["yil", "tablo", "kontrol", "detay"]]) if len(ua) else "_Yok._", ""]
     L += ["## 4. Ulusal seriler (Σ 81 il)", "", _md_table(chk["ulusal"].reset_index()), ""]
-    L += ["## 5. OHAL illeri vs diğer iller", "", _md_table(chk["grup"].reset_index()), ""]
+    L += ["## 5. Gruplar: Deprem-11 (tedavi), Komşu-10 (birinci halka), Donör-60", "", _md_table(chk["grup"].reset_index()), ""]
     L += ["## 6. Aykırı yıl-yıl sıçramalar (≥2× veya ≤½; max(önceki, şimdiki) ≥ taban)", "",
           "Tabanlar: " + ", ".join(f"`{k}` ≥ {v}" for k, v in OUTLIER_BASES.items()) +
           ". Sıra: değişken, OHAL önce, |z| büyükten küçüğe. |z| < 2 olan ölüm sıçramaları büyük olasılıkla "

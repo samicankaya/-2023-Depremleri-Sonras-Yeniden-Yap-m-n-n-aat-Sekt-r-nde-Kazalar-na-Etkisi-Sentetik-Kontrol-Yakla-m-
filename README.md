@@ -1,12 +1,17 @@
-# Enkazdan Sonra — 6 Şubat 2023 depremleri sonrası yeniden yapımın iş güvenliğine etkisi
+# Enkazdan Sonra: 6 Şubat 2023 Depremleri Sonrası Yeniden Yapımın Ciddi İş Kazalarına Etkisi
 
-**Araştırma sorusu.** 2023 Kahramanmaraş merkezli depremlerden sonra OHAL ilan edilen 11 ilde iş kazası ve
-ölümlü iş kazası hızları, "deprem olmasaydı" karşı-olgusal senaryosuna göre ne kadar değişti? Etki,
-yeniden yapım yoğunluğuyla (kurası çekilen afet konutu) birlikte artıyor mu?
+*Sentetik Fark-içinde-Farklar ve Poisson Olay Çalışması*
 
-**Yöntem (plan).** Sentetik kontrol (SCM), sentetik fark-içinde-fark (SDID), olay çalışması (event-study)
-Poisson FE ve makine öğrenmesi tabanlı karşı-olgusal tahmin; placebo ve sağlamlık analizleriyle.
-Ayrıntılı plan: [`docs/proje_plani.md`](docs/proje_plani.md).
+**Araştırma sorusu.** 6 Şubat 2023 depremlerinden etkilenen 11 ilde (Deprem-11) 2024–2025 yıllarında ciddi iş
+kazası hızı (5+ gün iş göremezlik), "deprem olmasaydı" karşı-olgusal düzeyine göre ne kadar değişti? Değişimin ne
+kadarı sektör bileşiminden (inşaatın payının artması), ne kadarı sektör içi riskten geliyor?
+
+**Yöntem.** Poisson sabit etkiler olay çalışması, sentetik fark-içinde-farklar (SDID) ve randomizasyon çıkarımı;
+ön dönem eğilimine karşı önceden belirlenmiş yorum kuralı. Analiz planı: [`docs/on_analiz_plani.md`](docs/on_analiz_plani.md)
+(taslak; ilk tahminden önce dondurulacak). Genel çalışma planı: [`docs/proje_plani.md`](docs/proje_plani.md).
+
+**Denetim.** Her aşama bağımsız istatistik uzmanı ajanlar (resmî istatistik, nedensel çıkarım, kod) ve bir hakem
+tarafından denetlenir; raporlar [`reviews/`](reviews/) klasöründe.
 
 ## Hızlı başlangıç
 
@@ -39,7 +44,7 @@ config/iller.csv              81 il: plaka, ad, NUTS3, OHAL (scripts/make_iller.
 data/raw/<yıl>/               SGK İstatistik Yıllıkları 2016–2025 (depoya girmez)
 data/raw/external/            Eurostat, TÜİK, SBB, GeoJSON (+ KAYNAK.md dosyaları)
 data/raw/MANIFEST.sha256      ham dosyaların SHA-256 özetleri
-data/processed/               panel_il_yil.csv (810 × 55), kontrol_kaydi.csv
+data/processed/               panel_il_yil.csv (810 × 60), kontrol_kaydi.csv
 docs/veri_sozlugu.md          otomatik veri sözlüğü
 reports/veri_kalite_raporu.md otomatik kalite raporu
 src/deprem_isg/               iller, sgk (ayrıştırıcılar), external, panel, checks
@@ -63,7 +68,9 @@ reviews/                      bağımsız uzman denetim raporları
 2. **Nüfus hizalaması:** Eurostat 1 Ocak (t+1) = TÜİK yıl sonu (t); örtüşen il-yıllarda birebir doğrulandı.
 3. **Sayfa bulma:** SGK tablo numaraları yıla göre değiştiği için sayfalar başlık metniyle bulunur; sütun etiketleri her okumada doğrulanır.
 4. **Toplam bütünlüğü:** Σ il + ile atanmamış satırlar = SGK "Toplam" satırı (her tablo, her yıl).
-5. **Tedavi:** OHAL 11 il; sonrası 2023–2025; 2023 kısmi tedavi yılı olarak işaretli.
+5. **Tedavi:** Deprem-11 (`deprem11`); resmî OHAL-10 (CK 6785, Elazığ yok) sağlamlık. Sonrası 2023–2025; 2023 akut faz ayrı.
+6. **Payda serisi:** güncel yıllığın revize Tablo 1.10'u (2016 yıllık değeri stajyer/kursiyer içeriyordu).
+7. **Kırılmalar işaretli:** 2018 iş göremezlik süresi kırılımı (`siddet_kirilim`), 2025 NACE Rev.2.1 (`nace_rev_b1`).
 
 ## Bilinen sınırlılıklar (ayrıntı: reports/veri_kalite_raporu.md)
 

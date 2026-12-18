@@ -17,10 +17,14 @@ Birim: il × yıl. Satır: 810 (81 il × 10 yıl, 2016–2025). Birincil anahtar
 
 | Değişken | Tanım | Birim | Kaynak | Dolu yıllar | Eksik |
 |---|---|---|---|---|---|
-| `ohal` | 6 Şubat 2023 depremleri OHAL kapsamındaki 11 ilden biri | 0/1 | Resmî Gazete (OHAL kararı) | 2016–2025 | 0 |
+| `deprem11` | Tedavi grubu: 6 Şubat 2023 depremlerinden etkilenen 11 il (Adana, Adıyaman, Diyarbakır, Elazığ, Gaziantep, Hatay, Kahramanmaraş, Kilis, Malatya, Osmaniye, Şanlıurfa) | 0/1 | config/iller.csv (kullanıcı kararı 2026-12-18) | 2016–2025 | 0 |
+| `ohal10` | Resmî OHAL ili (CK 6785, RG 08.02.2023/32098; 10 il, Elazığ yok) — sağlamlık | 0/1 | Resmî Gazete 32098 | 2016–2025 | 0 |
+| `komsu1` | Tedavi grubuna sınır komşusu, tedavi dışı il (10 il; donör havuzundan çıkarılması önerilir) | 0/1 | OSM il sınırları (scripts/make_iller.py) | 2016–2025 | 0 |
 | `sonrasi` | Deprem sonrası dönem (yil ≥ 2023) | 0/1 | türetilmiş | 2016–2025 | 0 |
-| `tedavi` | ohal × sonrasi | 0/1 | türetilmiş | 2016–2025 | 0 |
-| `kismi_tedavi` | 2023 yılı ve OHAL ili (deprem 6 Şubat; yılın ~%90'ı tedavi sonrası) | 0/1 | türetilmiş | 2016–2025 | 0 |
+| `tedavi` | deprem11 × sonrasi | 0/1 | türetilmiş | 2016–2025 | 0 |
+| `kismi_tedavi` | 2023 yılı ve deprem11 ili (deprem 6 Şubat; yılın ~%90'ı tedavi sonrası) | 0/1 | türetilmiş | 2016–2025 | 0 |
+| `siddet_kirilim` | 2018: SGK il tablosunda iş göremezlik süresi kırılımı tutarsız ('çalışır' payı %81, 5+ gün payı %13; diğer yıllar %51–61 / %22–35). kaza_g*, gig_gun* bu yılda karşılaştırılamaz | 0/1 | denetim tur 1 (R-03) | 2016–2025 | 0 |
+| `nace_rev_b1` | Tablo 1.11 sınıflaması: 2 = NACE Rev.2, 2.1 = Rev.2.1 (2025; 41.10 'yapı projelerinin geliştirilmesi' 68.12'ye taşındı, ulusal inşaatın ≈%0,9'u) | sürüm | SGK Yıllık Tablo 1.11; denetim tur 1 (K07/H-04) | 2016–2025 | 0 |
 
 ## SGK sayımları (sonuç değişkenleri)
 
@@ -50,9 +54,10 @@ Birim: il × yıl. Satır: 810 (81 il × 10 yıl, 2016–2025). Birincil anahtar
 
 | Değişken | Tanım | Birim | Kaynak | Dolu yıllar | Eksik |
 |---|---|---|---|---|---|
-| `sigortali` | 4/1-a zorunlu sigortalı sayısı (tüm faaliyetler + Ek-9) | kişi | SGK Yıllık, Tablo 1.11 | 2016–2025 | 0 |
+| `sigortali` | 4/1-a zorunlu sigortalı sayısı, Aralık (revize seri; ana payda) | kişi | SGK 2025 Yıllığı, Tablo 1.10 (2016–2025) | 2016–2025 | 0 |
+| `sigortali_t111` | Aynı, o yılın yıllığı Tablo 1.11 toplamı (2016: stajyer/kursiyer dahil, +359.345; 2018: Bingöl/Bitlis ±2) | kişi | SGK Yıllık, Tablo 1.11 | 2016–2025 | 0 |
 | `isyeri` | 4/1-a işyeri sayısı | adet | SGK Yıllık, Tablo 1.11 | 2016–2025 | 0 |
-| `insaat_sigortali` | İnşaat (NACE 41+42+43) zorunlu sigortalı sayısı | kişi | SGK Yıllık, Tablo 1.11 | 2016–2025 | 0 |
+| `insaat_sigortali` | İnşaat (NACE 41+42+43) zorunlu sigortalı sayısı (2016: stajyer dahil, revize yok; 2025: Rev.2.1) | kişi | SGK Yıllık, Tablo 1.11 | 2016–2025 | 0 |
 | `insaat_isyeri` | İnşaat (NACE 41+42+43) işyeri sayısı | adet | SGK Yıllık, Tablo 1.11 | 2016–2025 | 0 |
 
 ## Türetilmiş oranlar
@@ -60,10 +65,10 @@ Birim: il × yıl. Satır: 810 (81 il × 10 yıl, 2016–2025). Birincil anahtar
 | Değişken | Tanım | Birim | Kaynak | Dolu yıllar | Eksik |
 |---|---|---|---|---|---|
 | `kaza_100k` | İş kazası hızı: kaza / sigortali × 100.000 | 100 bin sigortalı başına | türetilmiş | 2016–2025 | 0 |
-| `kaza_g5p_100k` | Ciddi (5+ gün) iş kazası hızı | 100 bin sigortalı başına | türetilmiş | 2016–2025 | 0 |
+| `kaza_g5p_100k` | Ciddi (5+ gün) iş kazası hızı — BİRİNCİL SONUÇ (2018'de NA: siddet_kirilim) | 100 bin sigortalı başına | türetilmiş | 2016–2025 | 81 |
 | `olum_100k` | Ölümlü iş kazası hızı: olum / sigortali × 100.000 | 100 bin sigortalı başına | türetilmiş | 2016–2025 | 0 |
 | `sig_ik_100k` | Sürekli iş göremezlik geliri bağlanma hızı | 100 bin sigortalı başına | türetilmiş | 2016–2025 | 0 |
-| `gig_gun_kaza` | Kaza başına ortalama geçici iş göremezlik günü | gün/kaza | türetilmiş | 2016–2025 | 0 |
+| `gig_gun_kaza` | Kaza başına ortalama geçici iş göremezlik günü (2018'de NA) | gün/kaza | türetilmiş | 2016–2025 | 81 |
 | `olum_kaza_1000` | Ölüm / kaza × 1000 (ağırlık ve eksik bildirim göstergesi) | ‰ | türetilmiş | 2016–2025 | 0 |
 | `insaat_payi` | İnşaat sigortalısının toplam sigortalı içindeki payı | oran (0–1) | türetilmiş | 2016–2025 | 0 |
 | `kaza_100k_nufus` | İş kazası / nüfus × 100.000 (alternatif payda) | 100 bin kişi başına | türetilmiş | 2016–2025 | 0 |

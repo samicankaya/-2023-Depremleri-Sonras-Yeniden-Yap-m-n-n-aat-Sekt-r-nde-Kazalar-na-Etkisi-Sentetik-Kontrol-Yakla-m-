@@ -127,16 +127,26 @@ def load_ic_goc(log: ParseLog) -> pd.DataFrame:
 
 # --------------------------------------------------------------------------- SBB (11 il, kesitsel)
 def load_hasar(log: ParseLog) -> pd.DataFrame:
-    """Deprem hasarı ve yeniden yapım (11 OHAL ili, kesitsel; elle aktarılmış SBB tabloları)."""
+    """Deprem hasarı ve yeniden yapım (kesitsel; elle aktarılmış SBB tabloları).
+
+    Hasar sütunları 11 il (deprem11); kura sütunları 11 il + kura çekilen 4 komşu il (Bingöl, Kayseri,
+    Sivas, Tunceli). Bölge toplamları rapordaki 'Toplam' satırlarıyla karşılaştırılır.
+    """
     df = pd.read_csv(RAW_EXTERNAL / "sbb" / "deprem_il_hasar.csv")
     df["plaka_chk"] = df["il"].map(require_plaka)
     if (df.plaka_chk != df.il_kodu).any():
         raise ValueError("Hasar tablosunda il kodu / ad uyuşmazlığı")
     expected = {"konut_acil_agir_yikik_2023": 518009, "konut_orta_2023": 131577, "konut_az_2023": 1279727,
-                "toplam_bina_2023": 2618697, "konut_orta_ustu_2026": 632667, "kura_konut_2026": 433667 - 839}
+                "toplam_bina_2023": 2618697, "konut_orta_ustu_2026": 632667, "kura_konut_2026": 433667,
+                "kura_isyeri_2026": 21690}
     for col, tot in expected.items():
-        log.add(0, "SBB hasar", f"Σ 11 il = rapor bölge toplamı [{col}]", int(df[col].sum()) == tot,
+        log.add(0, "SBB hasar", f"Σ il = rapor toplamı [{col}]", int(df[col].sum()) == tot,
                 f"Σ={int(df[col].sum())} rapor={tot}")
-    ohal = set(load_iller().query("ohal == 1").plaka)
-    log.add(0, "SBB hasar", "il kümesi = OHAL 11 il", set(df.il_kodu) == ohal, "")
+    il = load_iller()
+    d11 = set(il.query("deprem11 == 1").plaka)
+    hasar_iller = set(df.loc[df.konut_acil_agir_yikik_2023.notna(), "il_kodu"])
+    log.add(0, "SBB hasar", "hasar sütunları tam olarak deprem11 illerinde dolu", hasar_iller == d11, "")
+    disi = set(df.il_kodu) - d11
+    log.add(0, "SBB hasar", "kura çekilen deprem11 dışı iller birinci halka komşu",
+            disi <= set(il.query("komsu1 == 1").plaka), f"{sorted(disi)}")
     return df.drop(columns=["plaka_chk", "il"]).rename(columns={"il_kodu": "plaka"})
