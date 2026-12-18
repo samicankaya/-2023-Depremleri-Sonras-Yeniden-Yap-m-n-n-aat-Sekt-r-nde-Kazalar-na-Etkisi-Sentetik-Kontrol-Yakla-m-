@@ -91,7 +91,8 @@ def load_yapi_izni(log: ParseLog) -> pd.DataFrame:
                 log.add(int(y), "TÜİK yapı izni", f"Σ il = Toplam [{col}]", ok, f"Σil={vals.sum():.0f} toplam={tot:.0f}")
                 rows += [(p, int(y), col, val) for p, val in zip(iller, vals)]
     df = pd.DataFrame(rows, columns=["plaka", "yil", "degisken", "deger"])
-    return df.pivot_table(index=["plaka", "yil"], columns="degisken", values="deger").reset_index()
+    # pivot (pivot_table değil): aynı il-yıl iki kez gelirse sessizce ortalamak yerine hata verir
+    return df.pivot(index=["plaka", "yil"], columns="degisken", values="deger").reset_index()
 
 
 def load_ic_goc(log: ParseLog) -> pd.DataFrame:
@@ -104,9 +105,8 @@ def load_ic_goc(log: ParseLog) -> pd.DataFrame:
         log.add(yil, "TÜİK iç göç", "dosya yılı = dipnot yılı", str(yil) in src, src[:60])
         rows = v[v[0].map(lambda x: isinstance(x, str))].copy()
         top = rows[rows[0].str.contains("Toplam", na=False)].iloc[0]
-        d = rows[rows[0].map(lambda x: x.strip() not in ("",)).values]
         recs = []
-        for _, r in d.iterrows():
+        for _, r in rows.iterrows():
             try:
                 p = require_plaka(r[0])
             except KeyError:
@@ -116,7 +116,7 @@ def load_ic_goc(log: ParseLog) -> pd.DataFrame:
         g = pd.DataFrame(recs)
         if len(g) != 81 or g.plaka.nunique() != 81:
             raise ValueError(f"İç göç {yil}: {len(g)} il")
-        for col, j in (("nufus_yilsonu_tuik", 1), ("aldigi_goc", 2), ("net_goc", 4)):
+        for col, j in (("nufus_yilsonu_tuik", 1), ("aldigi_goc", 2), ("verdigi_goc", 3), ("net_goc", 4)):
             log.add(yil, "TÜİK iç göç", f"Σ il = Toplam [{col}]", abs(g[col].sum() - float(top[j])) < 0.5,
                     f"Σil={g[col].sum():.0f} toplam={float(top[j]):.0f}")
         bad = g[(g.aldigi_goc - g.verdigi_goc - g.net_goc).abs() > 0.5]

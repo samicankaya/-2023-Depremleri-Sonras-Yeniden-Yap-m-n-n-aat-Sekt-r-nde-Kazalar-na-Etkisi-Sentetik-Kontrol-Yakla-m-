@@ -4,11 +4,15 @@ Tasarım ilkeleri
 ----------------
 1. Tablo numarası yıla göre değiştiği için (ör. il×kaza tablosu 2016'da 3.2, 2017'de 3.1.5,
    2018+ 3.1.4) sayfalar **başlık metnine göre** bulunur; tam olarak bir eşleşme zorunludur.
-2. Sütunlar sabit indeksle okunur; ancak her okumadan önce başlık hücrelerindeki etiketler
-   doğrulanır (`_assert_label`). Düzen değişirse ayrıştırıcı sessizce yanlış veri üretmez, hata verir.
+2. Sütunlar sabit indeksle okunur; ancak okunan HER sütunun başlık etiketi önceden doğrulanır
+   (`_assert_header`, kısa sayısal etiketlerde tam eşitlik). Başlık düzeni değişirse ayrıştırıcı hata
+   verir. Başlık sağlam kalıp yalnız veri sütunları kayarsa bunu ancak altın değer testleri yakalar.
+   Tablo başlığındaki yıl, istenen yılla karşılaştırılır (yanlış klasöre konmuş dosyaya karşı).
 3. Her il satırında iç tutarlılık (Erkek+Kadın=Toplam, alt kırılımlar toplamı) ve tablo
    düzeyinde il toplamı = "Toplam" satırı kontrol edilir. Sonuçlar `ParseLog`a yazılır.
-4. Boş hücre (None) 0 kabul edilir ama sayılır ve raporlanır; sayıya çevrilemeyen metin hata verir.
+4. İl satırlarında boş hücre (None) bulunması KALDI sayılır (önbelleksiz formül hücreleri openpyxl'de
+   None gelir). Metin hücrede yalnız tamsayı / binlik noktalı tamsayı kabul edilir; gerisi hata verir.
+5. Kayıtlar iki sınıftır: KONTROL (geçti/kaldı) ve BİLGİ (her zaman bilgi; kontrol sayımına girmez).
 
 Kapsam: 5510 s.K. 4/1-a sigortalıları (hizmet akdiyle çalışanlar).
 """
@@ -36,24 +40,43 @@ class ParseLog:
     records: list[dict] = field(default_factory=list)
 
     def add(self, yil: int, tablo: str, kontrol: str, sonuc: bool, detay: str = "") -> None:
-        self.records.append({"yil": yil, "tablo": tablo, "kontrol": kontrol,
+        self.records.append({"yil": yil, "tablo": tablo, "sinif": "KONTROL", "kontrol": kontrol,
                              "sonuc": "GEÇTİ" if sonuc else "KALDI", "detay": detay})
 
+    def info(self, yil: int, tablo: str, konu: str, detay: str = "") -> None:
+        self.records.append({"yil": yil, "tablo": tablo, "sinif": "BİLGİ", "kontrol": konu,
+                             "sonuc": "BİLGİ", "detay": detay})
+
     def frame(self) -> pd.DataFrame:
-        return pd.DataFrame(self.records, columns=["yil", "tablo", "kontrol", "sonuc", "detay"])
+        return pd.DataFrame(self.records, columns=["yil", "tablo", "sinif", "kontrol", "sonuc", "detay"])
 
 
 def _clean(x: object) -> str:
     return WS.sub(" ", str(x)).strip() if x is not None else ""
 
 
+_INT_TEXT = re.compile(r"[0-9]{1,3}(\.[0-9]{3})+|[0-9]+")
+
+
 def _num(x: object, ctx: str, none_counter: list[int]) -> int:
-    """Hücreyi tamsayıya çevirir. None -> 0 (sayılır); '-' -> 0; diğer metin -> hata."""
+    """Hücreyi tamsayıya çevirir.
+
+    None, '', '-' -> 0 ve sayaç artar. int/float tamsayı olmalı. Metinde yalnız '1234' veya
+    binlik noktalı '1.234' kabul edilir; '1,234', '2.5', '12,7' gibi belirsiz biçimler hata verir.
+
+    >>> c = [0]; [_num(v, "t", c) for v in (5, 7.0, "1.234", "12", None, "-")], c[0]
+    ([5, 7, 1234, 12, 0, 0], 2)
+    >>> _num("1,234", "t", [0])
+    Traceback (most recent call last):
+    ValueError: t: tamsayı biçiminde olmayan metin '1,234'
+    """
     if x is None:
         none_counter[0] += 1
         return 0
+    if isinstance(x, bool):
+        raise ValueError(f"{ctx}: mantıksal değer {x!r}")
     if isinstance(x, (int, float)):
-        if float(x) != int(x):
+        if x != x or float(x) != int(x):
             raise ValueError(f"{ctx}: tamsayı olmayan değer {x!r}")
         return int(x)
     s = str(x).strip()
@@ -62,10 +85,9 @@ def _num(x: object, ctx: str, none_counter: list[int]) -> int:
         return 0
     if s.startswith("="):
         raise ValueError(f"{ctx}: formül hücresinin önbellek değeri yok ({s[:30]})")
-    try:
-        return int(float(s.replace(".", "").replace(",", ".")))
-    except ValueError as e:
-        raise ValueError(f"{ctx}: sayıya çevrilemedi {x!r}") from e
+    if not _INT_TEXT.fullmatch(s):
+        raise ValueError(f"{ctx}: tamsayı biçiminde olmayan metin {x!r}")
+    return int(s.replace(".", ""))
 
 
 def yearbook_file(yil: int, bolum: str) -> Path:
@@ -109,6 +131,10 @@ def find_sheet(wb, pattern: str, yil: int) -> tuple[str, list[tuple]]:
             hits.append(name)
     if len(hits) != 1:
         raise LookupError(f"{yil}: '{pattern}' için {len(hits)} sayfa eşleşti: {hits}")
+    title = _sheet_title(wb[hits[0]])
+    years = set(re.findall(r"\b(20\d\d)\b", title))
+    if years != {str(yil)}:
+        raise ValueError(f"{yil}: '{hits[0]}' başlığındaki yıl {sorted(years)} — dosya yanlış yıl klasöründe olabilir")
     rows = list(wb[hits[0]].iter_rows(values_only=True))
     return hits[0], rows
 
@@ -131,6 +157,32 @@ def _assert_label(rows, i, j, expect: str, yil: int, sheet: str) -> None:
     got = _cell(rows, i, j)
     if expect.lower() not in got.lower():
         raise AssertionError(f"{yil} {sheet}: satır {i+1} sütun {j+1} '{expect}' bekleniyordu, '{got[:40]}' bulundu")
+
+
+def _assert_header(rows, h: int, spec: dict[tuple[int, int], str], yil: int, sheet: str) -> None:
+    """spec: {(başlık satırına göre ofset, sütun): beklenen etiket}. Sayısal etiketlerde ('2', '3',
+    '4') hücrenin ilk sözcüğü tam eşit olmalı; diğerlerinde büyük/küçük harf duyarsız alt dize."""
+    for (di, j), exp in spec.items():
+        got = _cell(rows, h + di, j)
+        ok = (got.split()[:1] == [exp]) if exp.isdigit() else (exp.lower() in got.lower())
+        if not ok:
+            raise AssertionError(f"{yil} {sheet}: satır {h+di+1} sütun {j+1} '{exp}' bekleniyordu, '{got[:40]}' bulundu")
+
+
+_EKT = ["Erkek", "Kadın", "Toplam"]
+_SURE = ["(çalışır)", "(iş göremez)", "2", "3", "4", "5+"]
+KAZA_SPEC = {(0, 2): "göremezlik", (0, 17): "Meslek", (1, 2): "Erkek", (1, 8): "Kadın", (1, 14): "Toplam",
+             **{(2, 2 + o): b for o, b in enumerate(_SURE)}, **{(2, 8 + o): b for o, b in enumerate(_SURE)},
+             **{(2, 14 + o): b for o, b in enumerate(_EKT + _EKT)}}
+GIG_SPEC = {(0, 2): "(Ayakta)", (0, 12): "(Hastanede yatarak)", (0, 22): "Ayakta+ Yatarak",
+            (1, 2): "Erkek", (1, 7): "Kadın", (1, 12): "Erkek", (1, 17): "Kadın",
+            **{(2, 2 + 5 * b + o): g for b in range(4) for o, g in enumerate(["1", "2", "3", "4", "5+"])},
+            (2, 22): "Erkek", (2, 23): "Kadın"}
+SIG_SPEC = {(0, 2): "yılı içinde", (0, 8): "Geçmiş", (0, 14): "Toplam",
+            **{(1, j): "İş kazası" for j in (2, 8, 14)}, **{(1, j): "Meslek" for j in (5, 11, 17)},
+            **{(2, 2 + o): b for o, b in enumerate(_EKT * 6)}}
+OLUM_SPEC = {(0, 2): "İş kazası", (0, 5): "Meslek"}
+OLUM_SUB_SPEC = {(0, 2 + o): b for o, b in enumerate(_EKT + _EKT)}
 
 
 _NOTE = re.compile(r"\s*(\(\d|\(\*|\*|not\b|note\b|kaynak|source)", re.I)
@@ -156,6 +208,9 @@ def _il_and_total_rows(rows, start: int, yil: int, sheet: str):
             continue
         p = plaka_of(label)
         if p is not None:
+            code = str(r[0]).strip() if r[0] is not None else ""
+            if label is not r[0] and code.isdigit() and int(code) != p:
+                raise ValueError(f"{yil} {sheet}: il kodu {code} ile il adı {label!r} (plaka {p}) uyuşmuyor")
             if p in il_rows:
                 raise ValueError(f"{yil} {sheet}: {label} iki kez geçiyor")
             il_rows[p] = r
@@ -190,16 +245,7 @@ def parse_kaza(wb, yil: int, log: ParseLog) -> pd.DataFrame:
     """
     sheet, rows = find_sheet(wb, PAT_KAZA, yil)
     h = _header_row(rows, yil, sheet)
-    _assert_label(rows, h, 2, "göremezlik", yil, sheet)
-    _assert_label(rows, h, 17, "Meslek", yil, sheet)
-    _assert_label(rows, h + 1, 2, "Erkek", yil, sheet)
-    _assert_label(rows, h + 1, 8, "Kadın", yil, sheet)
-    _assert_label(rows, h + 1, 14, "Toplam", yil, sheet)
-    _assert_label(rows, h + 2, 2, "çalışır", yil, sheet)
-    _assert_label(rows, h + 2, 7, "5+", yil, sheet)
-    _assert_label(rows, h + 2, 14, "Erkek", yil, sheet)
-    _assert_label(rows, h + 2, 16, "Toplam", yil, sheet)
-    _assert_label(rows, h + 2, 19, "Toplam", yil, sheet)
+    _assert_header(rows, h, KAZA_SPEC, yil, sheet)
     il_rows, total, extra = _il_and_total_rows(rows, h + 3, yil, sheet)
 
     nones = [0]
@@ -222,7 +268,7 @@ def parse_kaza(wb, yil: int, log: ParseLog) -> pd.DataFrame:
     log.add(yil, sheet, "il satırı iç tutarlılık (alt kırılım=E, E+K=T)", not bad, f"tutarsız plaka: {bad}" if bad else "")
     df = pd.DataFrame(recs)
     _check_total(df, total, {"kaza_e": 14, "kaza_k": 15, "kaza": 16, "mh": 19}, yil, sheet, log, extra)
-    log.add(yil, sheet, "boş hücre sayısı (0 kabul edildi)", True, str(nones[0]))
+    _log_nones(log, yil, sheet, nones)
     return df
 
 
@@ -233,12 +279,9 @@ def parse_olum(wb, yil: int, log: ParseLog) -> pd.DataFrame:
     """
     sheet, rows = find_sheet(wb, PAT_OLUM, yil)
     h = _header_row(rows, yil, sheet)
-    _assert_label(rows, h, 2, "İş kazası", yil, sheet)
-    _assert_label(rows, h, 5, "Meslek", yil, sheet)
+    _assert_header(rows, h, OLUM_SPEC, yil, sheet)
     sub = next(i for i in range(h, h + 4) if "erkek" in _cell(rows, i, 2).lower())
-    _assert_label(rows, sub, 3, "Kadın", yil, sheet)
-    _assert_label(rows, sub, 4, "Toplam", yil, sheet)
-    _assert_label(rows, sub, 7, "Toplam", yil, sheet)
+    _assert_header(rows, sub, OLUM_SUB_SPEC, yil, sheet)
     il_rows, total, extra = _il_and_total_rows(rows, sub + 1, yil, sheet)
     nones, recs, bad = [0], [], []
     for p, r in il_rows.items():
@@ -249,7 +292,7 @@ def parse_olum(wb, yil: int, log: ParseLog) -> pd.DataFrame:
     log.add(yil, sheet, "il satırı iç tutarlılık (E+K=T)", not bad, f"tutarsız plaka: {bad}" if bad else "")
     df = pd.DataFrame(recs)
     _check_total(df, total, {"olum_e": 2, "olum_k": 3, "olum": 4, "olum_mh": 7}, yil, sheet, log, extra)
-    log.add(yil, sheet, "boş hücre sayısı (0 kabul edildi)", True, str(nones[0]))
+    _log_nones(log, yil, sheet, nones)
     return df
 
 
@@ -261,11 +304,7 @@ def parse_gig(wb, yil: int, log: ParseLog) -> pd.DataFrame:
     """
     sheet, rows = find_sheet(wb, PAT_GIG, yil)
     h = _header_row(rows, yil, sheet)
-    _assert_label(rows, h, 2, "Geçici", yil, sheet)
-    _assert_label(rows, h, 12, "Geçici", yil, sheet)
-    _assert_label(rows, h, 22, "Toplam", yil, sheet)
-    _assert_label(rows, h + 2, 22, "Erkek", yil, sheet)
-    _assert_label(rows, h + 2, 23, "Kadın", yil, sheet)
+    _assert_header(rows, h, GIG_SPEC, yil, sheet)
     il_rows, total, extra = _il_and_total_rows(rows, h + 3, yil, sheet)
     nones, recs, bad = [0], [], []
     for p, r in il_rows.items():
@@ -285,10 +324,10 @@ def parse_gig(wb, yil: int, log: ParseLog) -> pd.DataFrame:
         log.add(yil, sheet, "Σ il + ile atanmamış = Toplam [gig_gun]", ok,
                 f"Σil={int(df.gig_gun.sum())} + ile atanmamış={x} ; toplam={tv}")
         if x:
-            log.add(yil, sheet, "ile atanmamış hacim [gig_gun]", True, f"{x} ({100*x/tv:.2f}%)")
+            log.info(yil, sheet, "ile atanmamış hacim [gig_gun]", f"{x} ({100*x/tv:.2f}%)")
     else:
         log.add(yil, sheet, "Toplam satırı mevcut", False, "Toplam satırı bulunamadı")
-    log.add(yil, sheet, "boş hücre sayısı (0 kabul edildi)", True, str(nones[0]))
+    _log_nones(log, yil, sheet, nones)
     return df
 
 
@@ -300,23 +339,20 @@ def parse_sig(wb, yil: int, log: ParseLog) -> pd.DataFrame:
     """
     sheet, rows = find_sheet(wb, PAT_SIG, yil)
     h = _header_row(rows, yil, sheet)
-    _assert_label(rows, h, 2, "yılı içinde", yil, sheet)
-    _assert_label(rows, h, 8, "Geçmiş", yil, sheet)
-    _assert_label(rows, h, 14, "Toplam", yil, sheet)
-    _assert_label(rows, h + 1, 14, "İş kazası", yil, sheet)
-    _assert_label(rows, h + 2, 16, "Toplam", yil, sheet)
+    _assert_header(rows, h, SIG_SPEC, yil, sheet)
     il_rows, total, extra = _il_and_total_rows(rows, h + 3, yil, sheet)
     nones, recs, bad = [0], [], []
     for p, r in il_rows.items():
         v = [_num(r[j], f"{yil} {sheet} plaka {p} sütun {j+1}", nones) for j in range(2, 20)]
         ik_yil, ik_gecmis, ik_top = v[2], v[8], v[14]
-        if ik_yil + ik_gecmis != ik_top or v[0] + v[1] != v[2] or v[12] + v[13] != v[14]:
+        if (ik_yil + ik_gecmis != ik_top or v[5] + v[11] != v[17]
+                or any(v[b] + v[b + 1] != v[b + 2] for b in range(0, 18, 3))):
             bad.append(p)
         recs.append({"plaka": p, "yil": yil, "sig_ik": ik_top, "sig_ik_ayniyil": ik_yil, "sig_mh": v[17]})
-    log.add(yil, sheet, "il satırı iç tutarlılık (aynı yıl+geçmiş=toplam)", not bad, f"tutarsız plaka: {bad}" if bad else "")
+    log.add(yil, sheet, "il satırı iç tutarlılık (aynı yıl+geçmiş=toplam, E+K=T)", not bad, f"tutarsız plaka: {bad}" if bad else "")
     df = pd.DataFrame(recs)
     _check_total(df, total, {"sig_ik": 16, "sig_mh": 19}, yil, sheet, log, extra)
-    log.add(yil, sheet, "boş hücre sayısı (0 kabul edildi)", True, str(nones[0]))
+    _log_nones(log, yil, sheet, nones)
     return df
 
 
@@ -343,7 +379,7 @@ def parse_sigortali(wb, yil: int, log: ParseLog) -> pd.DataFrame:
             genel = j
     if len(pos) != 81 or genel is None:
         raise ValueError(f"{yil} {sheet}: {len(pos)} il sütunu, genel toplam={genel}")
-    for p, j in list(pos.items())[:3] + [(0, genel)]:
+    for p, j in list(pos.items()) + [(0, genel)]:
         _assert_label(rows, hdr + 1, j, "yeri", yil, sheet)
         _assert_label(rows, hdr + 1, j + 1, "Sigortalı", yil, sheet)
 
@@ -392,11 +428,19 @@ def parse_sigortali(wb, yil: int, log: ParseLog) -> pd.DataFrame:
     other_lbl = "; ".join(_clean(r[0] or r[1])[:50] for r in other_rows)
     log.add(yil, sheet, "Σ NACE-2 + kodsuz satırlar = Toplam [sigortali], il bazında", not bad,
             f"{len(code_rows)} NACE satırı + kodsuz: [{other_lbl}]" + (f"; tutarsız plaka: {bad[:10]}" if bad else ""))
-    log.add(yil, sheet, "boş hücre sayısı (0 kabul edildi)", True, str(nones[0]))
+    _log_nones(log, yil, sheet, nones)
     notes = [_clean(r[0]) for r in rows if r and isinstance(r[0], str) and re.match(r"\s*(\(\*|\*|Not|Kaynak|Source)", r[0])]
     if notes:
-        log.add(yil, sheet, "tablo dipnotları", True, " || ".join(n[:200] for n in notes[:4]))
+        log.info(yil, sheet, "tablo dipnotları", " || ".join(n[:200] for n in notes[:4]))
+    # Sınıflama izleme: inşaat satır etiketleri (NACE Rev.2 → Rev.2.1 geçişi 2025)
+    lbl = " | ".join(f"{code_of(r)} {_clean(r[1])[:60]}" for r in insaat)
+    log.info(yil, sheet, f"NACE sınıflaması: {len(code_rows)} bölüm; inşaat satırları", lbl)
     return df
+
+
+def _log_nones(log: ParseLog, yil: int, sheet: str, nones: list[int]) -> None:
+    log.add(yil, sheet, "il hücrelerinde boş (None) yok", nones[0] == 0,
+            f"{nones[0]} boş hücre 0 kabul edildi" if nones[0] else "")
 
 
 def _check_total(df, total, colmap: dict[str, int], yil, sheet, log: ParseLog, extra=()) -> None:
@@ -411,8 +455,8 @@ def _check_total(df, total, colmap: dict[str, int], yil, sheet, log: ParseLog, e
         detay = f"Σil={s} + ile atanmamış={x} ; toplam={t}"
         log.add(yil, sheet, f"Σ il + ile atanmamış = Toplam [{col}]", s + x == t, detay)
         if x:
-            log.add(yil, sheet, f"ile atanmamış hacim [{col}]", True,
-                    f"{x} ({100*x/t:.2f}%) — " + "; ".join(lbl[:50] for lbl, _ in extra))
+            log.info(yil, sheet, f"ile atanmamış hacim [{col}]",
+                     f"{x} ({100*x/t:.2f}%) — " + "; ".join(lbl[:50] for lbl, _ in extra))
 
 
 # --------------------------------------------------------------------------- dış arayüz
@@ -420,8 +464,12 @@ def parse_year(yil: int, log: ParseLog) -> pd.DataFrame:
     """Bir yılın tüm SGK il tablolarını ayrıştırıp il düzeyinde birleştirir (81 satır)."""
     wb3 = openpyxl.load_workbook(yearbook_file(yil, "3"), read_only=True, data_only=True)
     wb1 = openpyxl.load_workbook(yearbook_file(yil, "1"), read_only=True, data_only=True)
-    parts = [parse_kaza(wb3, yil, log), parse_olum(wb3, yil, log), parse_gig(wb3, yil, log),
-             parse_sig(wb3, yil, log), parse_sigortali(wb1, yil, log)]
+    try:
+        parts = [parse_kaza(wb3, yil, log), parse_olum(wb3, yil, log), parse_gig(wb3, yil, log),
+                 parse_sig(wb3, yil, log), parse_sigortali(wb1, yil, log)]
+    finally:
+        wb3.close()
+        wb1.close()
     out = parts[0]
     for p in parts[1:]:
         out = out.merge(p, on=["plaka", "yil"], how="outer", validate="one_to_one")

@@ -17,6 +17,10 @@ from .sgk import ParseLog
 SGK_CORE = [v.ad for v in VARIABLES if v.grup in ("sgk_sayim", "sgk_maruziyet")]
 
 
+OUTLIER_BASES = {"kaza": 50, "kaza_g5p": 30, "olum": 10, "gig_gun": 5000, "sig_ik": 30,
+                 "sigortali": 1000, "insaat_sigortali": 500, "nufus": 10000, "ruhsat_daire": 2000}
+
+
 class DataQualityError(RuntimeError):
     pass
 
@@ -24,8 +28,8 @@ class DataQualityError(RuntimeError):
 def run_checks(df: pd.DataFrame, log: ParseLog) -> dict:
     res: list[dict] = []
 
-    def add(sinif, kontrol, ok, detay=""):
-        res.append({"sinif": sinif, "kontrol": kontrol, "sonuc": "GEÇTİ" if ok else "KALDI", "detay": detay})
+    def add(sinif, kontrol, ok, detay="", sonuc=None):
+        res.append({"sinif": sinif, "kontrol": kontrol, "sonuc": sonuc or ("GEÇTİ" if ok else "KALDI"), "detay": detay})
 
     # --- ZORUNLU
     add("ZORUNLU", "birincil anahtar (plaka, yil) benzersiz", not df.duplicated(["plaka", "yil"]).any())
@@ -44,27 +48,42 @@ def run_checks(df: pd.DataFrame, log: ParseLog) -> dict:
     add("ZORUNLU", "0 < sigortali/nufus < 1", bool(df.sigortali_nufus.between(0, 1, inclusive="neither").all()),
         f"aralık {df.sigortali_nufus.min():.3f}–{df.sigortali_nufus.max():.3f}")
     add("ZORUNLU", "OHAL ili sayısı = 11", df.loc[df.ohal == 1, "plaka"].nunique() == 11)
-    add("ZORUNLU", "ayrıştırma kontrollerinin tamamı geçti", (log.frame().sonuc == "GEÇTİ").all(),
-        f"{(log.frame().sonuc == 'KALDI').sum()} başarısız")
+    pk = log.frame()
+    pk = pk[pk.sinif == "KONTROL"]
+    add("ZORUNLU", "ayrıştırma kontrollerinin tamamı geçti", bool((pk.sonuc == "GEÇTİ").all()),
+        f"{len(pk)} kontrol, {(pk.sonuc == 'KALDI').sum()} başarısız")
+    add("ZORUNLU", "OHAL illerinde doz değişkenleri pozitif",
+        bool((df.loc[df.ohal == 1, ["kura_konut", "hasar_konut_agir"]] > 0).all().all()))
     for c, yrs in (("nufus", range(2016, 2026)), ("ruhsat_daire", range(2016, 2026)),
                    ("gsyh_kisi_pps", range(2016, 2025)), ("net_goc_hizi", range(2022, 2026))):
         sub = df[df.yil.isin(list(yrs))][c]
         add("ZORUNLU", f"{c} beklenen yıllarda ({min(yrs)}–{max(yrs)}) tam", int(sub.isna().sum()) == 0,
             f"eksik={int(sub.isna().sum())}")
 
-    # --- UYARI: il düzeyinde yıl-yıl sıçramalar (taban ≥ 50 gözlem, oran ≥ 2 kat veya ≤ yarı)
+    # --- UYARI: il düzeyinde yıl-yıl sıçramalar. Kural simetrik: max(önceki, şimdiki) ≥ taban ve
+    # oran ≥ 2 veya ≤ ½. z = (şimdiki − önceki)/√(şimdiki + önceki): eşit Poisson hızı altında
+    # yaklaşık standart normal; küçük sayımlarda (ölüm) sıçramanın gürültüden ayrılmasına yardım eder.
     outl = []
-    for col, base in (("kaza", 50), ("sigortali", 1000), ("olum", 10)):
+    for col, base in OUTLIER_BASES.items():
         d = df.sort_values(["plaka", "yil"]).copy()
         d["prev"] = d.groupby("plaka")[col].shift()
-        d = d[(d.prev >= base) & d[col].notna()]
-        d["kat"] = d[col] / d.prev
-        flag = d[(d.kat >= 2) | (d.kat <= 0.5)]
+        d = d[d.prev.notna() & d[col].notna()]
+        d = d[np.maximum(d.prev, d[col]) >= base]
+        kat = d[col] / d.prev.where(d.prev > 0)
+        d = d.assign(kat=kat, z=(d[col] - d.prev) / np.sqrt((d[col] + d.prev).astype(float)))
+        flag = d[(d[col] == 0) | (d.prev == 0) | (d.kat >= 2) | (d.kat <= 0.5)]
         for _, r in flag.iterrows():
-            outl.append({"degisken": col, "il": r.il, "plaka": r.plaka, "yil": int(r.yil),
-                         "onceki": int(r.prev), "deger": int(r[col]), "kat": round(float(r.kat), 2), "ohal": int(r.ohal)})
+            outl.append({"degisken": col, "il": r.il, "plaka": int(r.plaka), "yil": int(r.yil),
+                         "onceki": int(r.prev), "deger": int(r[col]),
+                         "kat": round(float(r.kat), 2) if pd.notna(r.kat) else np.nan,
+                         "z": round(float(r.z), 1), "ohal": int(r.ohal)})
     outl = pd.DataFrame(outl)
-    add("UYARI", "il düzeyi yıl-yıl ≥2× / ≤½ sıçramalar (insan incelemesi)", True, f"{len(outl)} işaret")
+    if len(outl):
+        outl = outl.sort_values(["degisken", "ohal", "z"], ascending=[True, False, False],
+                                key=lambda s: s.abs() if s.name == "z" else s).reset_index(drop=True)
+    add("UYARI", "il düzeyi yıl-yıl ≥2× / ≤½ sıçramalar (insan incelemesi)", True,
+        f"{len(outl)} işaret; " + ", ".join(f"{k}≥{v}" for k, v in OUTLIER_BASES.items()),
+        sonuc="İŞARET" if len(outl) else "GEÇTİ")
 
     # --- BİLGİ
     nat = df.groupby("yil")[["kaza", "kaza_g5p", "olum", "sig_ik", "gig_gun", "sigortali", "insaat_sigortali", "nufus"]].sum()
@@ -102,11 +121,14 @@ def report_md(df: pd.DataFrame, log: ParseLog, chk: dict, meta: dict) -> str:
     L = ["# Veri kalite raporu — il × yıl paneli", "",
          f"Üretim: {meta['zaman']} · Kod sürümü: {meta['surum']} · git: `{meta['git']}`", "",
          f"Çıktı: `data/processed/panel_il_yil.csv` — {len(df)} satır × {df.shape[1]} sütun. "
-         f"SHA-256: `{meta['sha256'][:16]}…`", "",
+         f"SHA-256 (LF baytları): `{meta['sha256']}`", "",
+         f"Kod özeti (src/ + scripts/ .py, SHA-256): `{meta.get('kod_sha256', '?')}`", "",
          "## 1. Özet", ""]
     s = chk["sonuclar"]
     pf = log.frame()
-    L += [f"- Ayrıştırma kontrolleri: **{(pf.sonuc == 'GEÇTİ').sum()} / {len(pf)} geçti**",
+    pk = pf[pf.sinif == "KONTROL"]
+    L += [f"- Ayrıştırma kontrolleri: **{(pk.sonuc == 'GEÇTİ').sum()} / {len(pk)} geçti** "
+          f"(ayrıca {len(pf) - len(pk)} bilgi kaydı: ile atanmamış hacim, dipnotlar, sınıflama etiketleri)",
           f"- Panel kontrolleri (ZORUNLU): **{((s.sinif == 'ZORUNLU') & (s.sonuc == 'GEÇTİ')).sum()} / {(s.sinif == 'ZORUNLU').sum()} geçti**",
           f"- İnsan incelemesi gereken aykırı sıçrama: **{len(chk['aykiri'])}**", ""]
     L += ["## 2. Panel kontrolleri", "", _md_table(s), ""]
@@ -118,8 +140,16 @@ def report_md(df: pd.DataFrame, log: ParseLog, chk: dict, meta: dict) -> str:
     L += [_md_table(ua[["yil", "tablo", "kontrol", "detay"]]) if len(ua) else "_Yok._", ""]
     L += ["## 4. Ulusal seriler (Σ 81 il)", "", _md_table(chk["ulusal"].reset_index()), ""]
     L += ["## 5. OHAL illeri vs diğer iller", "", _md_table(chk["grup"].reset_index()), ""]
-    L += ["## 6. Aykırı yıl-yıl sıçramalar (≥2× veya ≤½; taban: kaza≥50, sigortalı≥1000, ölüm≥10)", "",
+    L += ["## 6. Aykırı yıl-yıl sıçramalar (≥2× veya ≤½; max(önceki, şimdiki) ≥ taban)", "",
+          "Tabanlar: " + ", ".join(f"`{k}` ≥ {v}" for k, v in OUTLIER_BASES.items()) +
+          ". Sıra: değişken, OHAL önce, |z| büyükten küçüğe. |z| < 2 olan ölüm sıçramaları büyük olasılıkla "
+          "Poisson gürültüsüdür.", "",
           _md_table(chk["aykiri"]) if len(chk["aykiri"]) else "_Yok._", ""]
-    L += ["## 7. Ayrıştırma kontrol kaydının tamamı", "", "<details><summary>Aç</summary>", "",
+    nace = pf[pf.kontrol.str.startswith("NACE")]
+    L += ["## 7. Sınıflama izleme (Tablo 1.11 inşaat satırları)", "",
+          "2025 tablosu NACE Rev.2.1'e geçmiştir; 41. bölümün adı değişmiştir. `insaat_*` değişkenlerinde "
+          "2024→2025 tanım kırılması olabilir (resmî eşleme tablosuyla doğrulanmalı).", "",
+          _md_table(nace[["yil", "kontrol", "detay"]]) if len(nace) else "_Yok._", ""]
+    L += ["## 8. Ayrıştırma kontrol kaydının tamamı", "", "<details><summary>Aç</summary>", "",
           _md_table(pf), "", "</details>", ""]
     return "\n".join(L)

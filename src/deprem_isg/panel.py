@@ -109,6 +109,10 @@ def _safe_div(a, b, k=1.0):
     return r
 
 
+INT_COLS = ["nufus", "ruhsat_daire", "aldigi_goc", "verdigi_goc", "hasar_konut_agir",
+            "hasar_konut_orta_ustu_2026", "kura_konut"]
+
+
 def build_panel(log: ParseLog | None = None) -> tuple[pd.DataFrame, ParseLog]:
     log = log or ParseLog()
     sgk, log = parse_all(log=log)
@@ -123,7 +127,8 @@ def build_panel(log: ParseLog | None = None) -> tuple[pd.DataFrame, ParseLog]:
     # Nüfus: Eurostat (kaydırılmış) öncelikli; yoksa TÜİK. Örtüşen yıllarda iki kaynak karşılaştırılır.
     both = df.dropna(subset=["nufus_yilsonu_es", "nufus_yilsonu_tuik"])
     diff = (both.nufus_yilsonu_es - both.nufus_yilsonu_tuik).abs()
-    log.add(0, "Nüfus", "Eurostat(1 Ocak t+1) = TÜİK ADNKS(31 Aralık t), örtüşen il-yıllar", bool((diff < 0.5).all()),
+    log.add(0, "Nüfus", "Eurostat(1 Ocak t+1) = TÜİK ADNKS(31 Aralık t), örtüşen il-yıllar",
+            len(both) >= 3 * 81 and bool((diff < 0.5).all()),
             f"{len(both)} il-yıl; maks fark={diff.max():.0f}")
     df["nufus"] = df.nufus_yilsonu_es.fillna(df.nufus_yilsonu_tuik)
 
@@ -138,7 +143,11 @@ def build_panel(log: ParseLog | None = None) -> tuple[pd.DataFrame, ParseLog]:
                  kura_konut_1000=_safe_div(h.kura_konut_2026, h.n22, 1000))
     hcols = ["hasar_konut_agir", "hasar_konut_orta_ustu_2026", "kura_konut", "hasar_agir_1000", "kura_konut_1000"]
     df = df.merge(h[["plaka"] + hcols], on="plaka", how="left", validate="many_to_one")
-    df[hcols] = df[hcols].fillna(0.0)
+    # OHAL dışı iller tanım gereği 0; OHAL ilinde eksik doz 0'a çevrilmez, hata verir.
+    out = df.ohal == 0
+    df.loc[out, hcols] = df.loc[out, hcols].fillna(0.0)
+    if df.loc[~out, hcols].isna().any().any() or not (df.loc[~out, "kura_konut"] > 0).all():
+        raise ValueError("OHAL ilinde eksik veya sıfır doz değişkeni")
 
     # tedavi göstergeleri
     df["sonrasi"] = (df.yil >= DEPREM_YILI).astype(int)
@@ -162,6 +171,13 @@ def build_panel(log: ParseLog | None = None) -> tuple[pd.DataFrame, ParseLog]:
     if missing:
         raise KeyError(f"Sözlükte olup panelde olmayan sütunlar: {missing}")
     df = df[COLUMNS].sort_values(["plaka", "yil"]).reset_index(drop=True)
+    # Sayım niteliğindeki dış değişkenler tamsayı (eksikler için Int64) — CSV'de yuvarlama/bilimsel
+    # gösterim oluşmaz. Tamsayı olmayan değer gelirse sessizce kırpılmaz, hata verir.
+    for c in INT_COLS:
+        v = df[c].dropna()
+        if not (v == v.round()).all():
+            raise ValueError(f"{c}: tamsayı olmayan değer")
+        df[c] = df[c].round().astype("Int64")
     return df, log
 
 
