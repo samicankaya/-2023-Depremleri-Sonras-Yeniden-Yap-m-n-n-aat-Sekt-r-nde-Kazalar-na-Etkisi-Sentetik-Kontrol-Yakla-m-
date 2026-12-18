@@ -1,6 +1,6 @@
 # Veri kalite raporu — il × yıl paneli
 
-Üretim: 2026-12-18 15:42 · Kod sürümü: 0.1.0 · git: `43bf923+değişiklik`
+Üretim: 2026-12-18 15:46 · Kod sürümü: 0.1.0 · git: `764b52a`
 
 Çıktı: `data/processed/panel_il_yil.csv` — 810 satır × 60 sütun. SHA-256 (LF baytları): `d6325c2cbf0652f792782548d501625700cd5323859014f31c9822969c930d5a`
 
