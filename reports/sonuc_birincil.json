@@ -109,7 +109,8 @@
     "2021": 0.0,
     "2022": 1.0
    },
-   "etkin_n": 38.96956652382415
+   "etkin_n": 38.96956652382415,
+   "agirlikli_on_donem_fark_egilimi": 0.02803743220368778
   },
   "karar_durumu": 4,
   "karar_cumlesi": "Ön dönem eğilim varsayımına bağlı, belirsiz",

@@ -55,9 +55,14 @@ Karar tablosunu değiştirmez.
 | 2024 | +0,044 | 0,037 |
 | 2025 | +0,096 | 0,038 |
 
+İmputasyon A ile havuzlanmış PPML farkı (§4.1): θ_T −0,0016; 2024
+−0,0009, 2025 −0,0023.
+
 ### 1.4 SDID ağırlıkları (§4.3)
 
 Zaman ağırlıkları: 2017: 0,000 · 2019: 0,000 · 2020: 0,000 · 2021: 0,000 · 2022: 1,000. Birim ağırlıklarının etkin sayısı 1/Σω² = 39,0 (60 donör).
+Ağırlıklı ön dönem farkının (Deprem-11 − Σω·donör, log hız) eğilimi: **+0,0280 log/yıl**; zaman
+ağırlıkları 2022'de toplandığından C bu eğilimi düzeltmez (§4.3).
 
 | En büyük 10 donör | ω |
 |---|---|
@@ -76,17 +81,23 @@ Zaman ağırlıkları: 2017: 0,000 · 2019: 0,000 · 2020: 0,000 · 2021: 0,000 
 
 | Sonuç | Holm kestiricisi | θ_T | %95 RI aralığı | RI p | **Holm p** | Diğer kestirici (Holm dışı) |
 |---|---|---|---|---|---|---|
-| olum | A | +0,153 (+%16,5) | [−0,053; +0,557] | 0,1516 | **0,3708** | B: +0,126 |
+| olum | A | +0,153 (+%16,5) | [−0,053; +0,557] | 0,1516 | **0,3708** | B: +0,126 (plasebo önceden üretilmedi) |
 | kaza | B | −0,111 (−%10,5) | [−0,190; +0,009] | 0,0770 | **0,3080** | A: +0,054 (p 0,2912) |
 | gig_gun | B | +0,084 (+%8,7) | [−0,023; +0,200] | 0,1236 | **0,3708** | A: +0,031 (p 0,3592) |
 | θ_W | B | −0,056 (−%5,4) | [−0,118; +0,036] | 0,2482 | **0,3708** | A: +0,045 (p 0,1122) |
 
+- Kompozisyon kanalı (betimsel, §2): θ_T − θ_W = A +0,023, B +0,001.
 - `olum`'da yıl kümesi 2017–2025 (2018 dahil); diğerlerinde 2017 + 2019–2025. `gig_gun` betimseldir (payda `kaza`
   sonuçtan etkilenir). θ_W, sektör yapısı sabit tutulmuş risk etkisidir; θ_T − θ_W kompozisyon kanalının betimsel
   ölçüsüdür.
 
 ## 3. Okuma notları
 
-- Sonuç cümlesi plan §4.2 tablosundan mekanik olarak gelir. Yorum bu sayfada yapılmaz; heterojenlik (§9) ve
-  sağlamlık (§10) ayrı raporda.
+- Sonuç cümlesi plan §4.2 tablosundan mekanik olarak gelir. Yorum bu sayfada yapılmaz; heterojenlik (§9),
+  sağlamlık (§10) ve il bazında betimsel tablo `reports/sonuc_saglamlik.md`'de.
+- A'nın aralığı paralel eğilim varsayımı altındadır; Deprem-11'in ön dönem eğilimi plasebo dağılımının %99,9
+  yüzdeliğindedir (§5). B'nin doğrusal dışdeğerleme varsayımı ön dönem verisiyle doğrulanamaz.
+- Plasebo dağılımı 49 kontrolle kurulur, gerçek analiz 60 kontrolle yapılır (§5).
+- İkincillerde: ölüm için güç düşüktür (MDE⁺ ≈ %36); `kaza` bildirim değişimine duyarlıdır; θ_W'de inşaat λ'sı
+  2024'te NACE Rev.2.1 geçişi nedeniyle ≈ %1 aşağı yanlı olabilir (§2, §8). Holm sonrası anlamlı ikincil yoktur.
 - Plandan sapma: `docs/sapmalar.md`.

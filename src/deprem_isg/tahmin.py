@@ -105,6 +105,7 @@ class OlaySonuc:
     egilim: float | None = None
     n_gozlem: int = 0
     n_il: int = 0
+    il_theta: dict[int, float] = field(default_factory=dict)   # imputasyon: il başına θ_i (yalnız betimsel/eşit ağırlık)
 
 
 def _tasarim(d: pd.DataFrame, tedavi: np.ndarray, model: str, yillar, ref: int):
@@ -230,7 +231,12 @@ def imputasyon(
     eg = float(r.beta[0]) if model == "B" else None
     if model == "A":
         beta.update({int(k): float(r.beta[j]) for j, k in enumerate(on_kukla)})
-    return OlaySonuc(model + "-imp", theta, beta, {}, None, eg, len(d), d["plaka"].nunique())
+    # il başına θ_i = ortalama_k log(y_ik / μ̂_ik), k ∈ sonra (sıfır sayımda −inf olur; çağıran karar verir)
+    fs = f["yil"].isin(sonra).to_numpy()
+    with np.errstate(divide="ignore"):
+        lo = np.log(f[sonuc].to_numpy()[fs] / mu[fs])
+    il_theta = {int(k): float(v) for k, v in pd.Series(lo).groupby(f["plaka"].to_numpy()[fs]).mean().items()}
+    return OlaySonuc(model + "-imp", theta, beta, {}, None, eg, len(d), d["plaka"].nunique(), il_theta)
 
 
 # --------------------------------------------------------------------------- SDID

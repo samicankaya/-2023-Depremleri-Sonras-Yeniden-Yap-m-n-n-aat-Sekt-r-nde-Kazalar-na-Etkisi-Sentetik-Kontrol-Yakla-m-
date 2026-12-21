@@ -199,6 +199,13 @@ def main():
 
     # SDID ağırlıkları (§4.3)
     om = C.omega.sort_values(ascending=False)
+    # §4.3: ağırlıklı ön dönem farkının eğilimi (Deprem-11 agrega log hızı − Σω·donör log hızı), yıl başına
+    on_ = orn[orn.yil.isin(T.ON_YILLAR)]
+    ag = on_[on_.deprem11 == 1].groupby("yil")[["kaza_g5p", "sigortali"]].sum()
+    ag = np.log(ag.kaza_g5p / ag.sigortali * 1e5)
+    Yd = T.log_hiz_matrisi(on_[on_.deprem11 == 0])
+    fark = ag - (C.omega.reindex(Yd.index).to_numpy()[:, None] * Yd.to_numpy()).sum(0)
+    sdid_on_egilim = float(np.polyfit(np.array(fark.index, float), fark.to_numpy(), 1)[0])
     etkin_n = float(1 / np.sum(C.omega.to_numpy() ** 2))
     ilad = p.drop_duplicates("plaka").set_index("plaka")["il"]
 
@@ -226,7 +233,8 @@ def main():
     js = {
         "plan_sha256": plan_sha, "panel_sha256": PANEL_SHA,
         "birincil": {"A": {**ra, "beta": A.beta}, "B": {**rb, "beta": B.beta, "egilim": B.egilim},
-                     "C": {**rc, "omega": C.omega.to_dict(), "lambda": C.lam.to_dict(), "etkin_n": etkin_n},
+                     "C": {**rc, "omega": C.omega.to_dict(), "lambda": C.lam.to_dict(), "etkin_n": etkin_n,
+                           "agirlikli_on_donem_fark_egilimi": sdid_on_egilim},
                      "karar_durumu": durum, "karar_cumlesi": cumle, "M_yildiz": mstar,
                      "SD_tablo": sd_tablo, "kosullu_RI": kos, "kosullu_R": int(maske.sum()),
                      "on_donem_egilimi": e11, "on_donem_egilim_yuzdelik": eg_yz,
@@ -250,7 +258,7 @@ def main():
     tab_ik = "\n".join(
         f"| {r['sonuc']} | {r['holm_kestirici']} | {f(r['holm']['theta'])} ({yz(r['holm']['theta'])}) | {ar(r['holm'])} | "
         f"{pv(r['holm']['p'])} | **{pv(r['holm_p'])}** | {r['diger_kestirici']}: {f(r['diger']['theta'])}"
-        + (f" (p {pv(r['diger']['p'])})" if 'p' in r['diger'] else "") + " |"
+        + (f" (p {pv(r['diger']['p'])})" if 'p' in r['diger'] else " (plasebo önceden üretilmedi)") + " |"
         for r in ik)
     tab_sd = "\n".join(f"| {u(M)} | [{f(lo)}; {f(hi)}] | {'evet' if lo <= 0 <= hi else 'hayır'} |" for M, lo, hi in sd_tablo)
     tab_om = "\n".join(f"| {ilad[k]} | {u(v)} |" for k, v in om.head(10).items())
@@ -303,9 +311,14 @@ Karar tablosunu değiştirmez.
 |---|---|---|
 {tab_olay}
 
+İmputasyon A ile havuzlanmış PPML farkı (§4.1): θ_T {f(A.theta - (olay.beta[2024] + olay.beta[2025]) / 2, 4)}; 2024
+{f(A.beta[2024] - olay.beta[2024], 4)}, 2025 {f(A.beta[2025] - olay.beta[2025], 4)}.
+
 ### 1.4 SDID ağırlıkları (§4.3)
 
 Zaman ağırlıkları: {tab_lam}. Birim ağırlıklarının etkin sayısı 1/Σω² = {u(etkin_n, 1)} (60 donör).
+Ağırlıklı ön dönem farkının (Deprem-11 − Σω·donör, log hız) eğilimi: **{f(sdid_on_egilim, 4)} log/yıl**; zaman
+ağırlıkları 2022'de toplandığından C bu eğilimi düzeltmez (§4.3).
 
 | En büyük 10 donör | ω |
 |---|---|
@@ -317,14 +330,20 @@ Zaman ağırlıkları: {tab_lam}. Birim ağırlıklarının etkin sayısı 1/Σ�
 |---|---|---|---|---|---|---|
 {tab_ik}
 
+- Kompozisyon kanalı (betimsel, §2): θ_T − θ_W = A {f(ra['theta'] - ik[3]['diger']['theta'])}, B {f(rb['theta'] - ik[3]['holm']['theta'])}.
 - `olum`'da yıl kümesi 2017–2025 (2018 dahil); diğerlerinde 2017 + 2019–2025. `gig_gun` betimseldir (payda `kaza`
   sonuçtan etkilenir). θ_W, sektör yapısı sabit tutulmuş risk etkisidir; θ_T − θ_W kompozisyon kanalının betimsel
   ölçüsüdür.
 
 ## 3. Okuma notları
 
-- Sonuç cümlesi plan §4.2 tablosundan mekanik olarak gelir. Yorum bu sayfada yapılmaz; heterojenlik (§9) ve
-  sağlamlık (§10) ayrı raporda.
+- Sonuç cümlesi plan §4.2 tablosundan mekanik olarak gelir. Yorum bu sayfada yapılmaz; heterojenlik (§9),
+  sağlamlık (§10) ve il bazında betimsel tablo `reports/sonuc_saglamlik.md`'de.
+- A'nın aralığı paralel eğilim varsayımı altındadır; Deprem-11'in ön dönem eğilimi plasebo dağılımının %99,9
+  yüzdeliğindedir (§5). B'nin doğrusal dışdeğerleme varsayımı ön dönem verisiyle doğrulanamaz.
+- Plasebo dağılımı 49 kontrolle kurulur, gerçek analiz 60 kontrolle yapılır (§5).
+- İkincillerde: ölüm için güç düşüktür (MDE⁺ ≈ %36); `kaza` bildirim değişimine duyarlıdır; θ_W'de inşaat λ'sı
+  2024'te NACE Rev.2.1 geçişi nedeniyle ≈ %1 aşağı yanlı olabilir (§2, §8). Holm sonrası anlamlı ikincil yoktur.
 - Plandan sapma: `docs/sapmalar.md`.
 """
     if a.kuru:
