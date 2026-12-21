@@ -185,6 +185,13 @@ def tahmin(a):
 {sat}
 
 **Ek plan §5 cümlesi: "{cumle}".**
+
+Zorunlu notlar (ek plan §5, §6.3–6.4):
+- ML karşı-olgusalı A'dan bağımsız bir kanıt değildir: donör plasebolarında corr(orman, A) = 0,97, corr(orman, B) = 0,31.
+- ML zamanda plasebosunda (ref 2020) model Deprem-11'in tedavi öncesi 2021–22 değişimini +0,068 log kaçırdı
+  (p 0,19); Deprem-11'e özgü ön dönem artışını öğrenemez. Eğilim yapısal ve kalıcıysa ML karşı-olgusalı yukarı yanlıdır.
+- Donörlerde ön dönem eğilimi 2024–25'e büyük ölçüde taşınmıyor (b = 0,30 ve 0,05; tam kalıcılıkta 2 ve 3).
+- Diğer öğreniciler ikincildir; ridge donör LOO-CV'de ortalamadan kötüdür (aşırı uyum), sonucu yorumlanmaz.
 """
     (KOK / "reports" / "sonuc_ml.md").write_text(rapor, encoding="utf-8")
     print("rapor: reports/sonuc_ml.md")
