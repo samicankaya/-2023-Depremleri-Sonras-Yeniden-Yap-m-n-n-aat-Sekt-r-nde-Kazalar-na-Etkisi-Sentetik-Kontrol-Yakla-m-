@@ -102,6 +102,8 @@ def analizler(p) -> list[Analiz]:
                payda="aktif", yillar=(2019, 2020, 2021, 2022, 2023, 2024, 2025)),
         Analiz("yil2025haric", "4. 2025 hariç (θ = θ_2024)", "sag", d11, d60,
                yillar=T.ON_YILLAR + (2023, 2024), sonra=(2024,)),
+        Analiz("thetaW_2025haric", "4b. θ_W, 2025 hariç (θ_W = θ_W,2024; Tablo 1.11 2025'te NACE Rev.2.1)", "sag", d11, d60,
+               payda="E_kaza_g5p_std", yillar=T.ON_YILLAR + (2023, 2024), sonra=(2024,)),
         Analiz("komsu_dahil", "5a. Donör: birinci halka komşular dahil (70 il)", "sag", d11, tuple(sorted(d60 + komsu))),
         Analiz("goc10_haric", "5b. Donör: 2023 göç şoku en büyük 10 il hariç (" + ", ".join(il[x] for x in goc10) + ")",
                "sag", d11, tuple(x for x in d60 if x not in goc10)),
