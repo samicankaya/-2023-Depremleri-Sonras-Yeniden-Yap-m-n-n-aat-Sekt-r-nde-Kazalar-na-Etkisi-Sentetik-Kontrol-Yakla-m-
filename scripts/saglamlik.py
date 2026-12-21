@@ -25,6 +25,7 @@ import pandas as pd
 KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / "src"))
 sys.path.insert(0, str(KOK / "scripts"))
+from deprem_isg import hizli as H  # noqa: E402
 from deprem_isg import sektor as S  # noqa: E402
 from deprem_isg import tahmin as T  # noqa: E402
 from deprem_isg.sgk import ParseLog  # noqa: E402
@@ -144,11 +145,35 @@ def tahmin_et(d, grup, a: Analiz, model: str) -> float:
     raise ValueError(model)
 
 
+_PANEL: dict = {}
+
+
+def _panel(a: Analiz):
+    k = (a.veri, a.havuz, a.sonuc, a.payda, a.yillar, a.sonra)
+    if k not in _PANEL:
+        d = _V[a.veri]
+        _PANEL[k] = H.Panel(d[d.plaka.isin(a.havuz)], a.sonuc, a.payda, a.yillar, sonra=a.sonra)
+    return _PANEL[k]
+
+
 def _is(arg):
     anahtar, a, model, grup = arg
+    if model in ("A", "B"):   # hızlı yol (referansla eşitlik her analiz başında sınanır)
+        return H.imputasyon_hizli(_panel(a), list(grup), model)
     d = _V[a.veri]
     d = d[d.plaka.isin(a.havuz)]
     return tahmin_et(d, list(grup), a, model)
+
+
+def hizli_dogrula(V, a: Analiz, at: np.ndarray, n: int = 20):
+    """Hızlı yol bu analizde referans uygulamayla aynı mı (ilk n atama)?"""
+    d = V[a.veri][V[a.veri].plaka.isin(a.havuz)]
+    P = H.Panel(d, a.sonuc, a.payda, a.yillar, sonra=a.sonra)
+    for m in ("A", "B"):
+        for g in at[:n]:
+            f = abs(H.imputasyon_hizli(P, list(g), m) - tahmin_et(d, list(g), a, m))
+            if f > 1e-9:
+                raise RuntimeError(f"{a.ad} {m}: hızlı yol referanstan sapıyor ({f:.2e})")
 
 
 def atamalar(a: Analiz) -> np.ndarray:
@@ -196,6 +221,8 @@ def main():
                     v = np.load(f)
                 else:
                     at = atamalar(a)
+                    if m in ("A", "B"):
+                        hizli_dogrula(V, a, at)
                     v = np.fromiter(ex.map(_is, [(None, a, m, g) for g in at], chunksize=200 if len(at) > 50_000 else 25),
                                     float, count=len(at))
                     np.save(f, v)
