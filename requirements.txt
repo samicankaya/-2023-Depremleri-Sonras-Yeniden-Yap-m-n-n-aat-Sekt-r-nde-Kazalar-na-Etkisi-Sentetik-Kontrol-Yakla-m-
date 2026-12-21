@@ -9,3 +9,4 @@ scipy==1.18.1
 statsmodels==0.15.0
 patsy==1.0.3
 matplotlib==3.11.2  # yalnız şekiller (scripts/sekiller.py)
+scikit-learn==1.10.0  # ML karşı-olgusal eki (src/deprem_isg/ml.py)
