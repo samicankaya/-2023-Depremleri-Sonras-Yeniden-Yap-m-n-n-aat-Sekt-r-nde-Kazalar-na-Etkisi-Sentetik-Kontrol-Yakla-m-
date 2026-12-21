@@ -19,18 +19,14 @@
 - **Kullanıcı kararları (2026-12-21):** birincil kaza_g5p KALIR (§0'da tur 1 tahminleri dürüstçe beyan edilir);
   SDID (C) karar kuralından ÇIKAR, yalnız eşlik eden tahmin (kural A ∧ B); θ_W verisi (H-06) dondurmadan ÖNCE
   çıkarılır; Tablo 1.7 ön dönem tanısı dondurmadan ÖNCE yapılır. Teknik: A/B imputasyon (A ref 2022) birincil.
-## KALDIĞIMIZ YER (2026-12-21 20:50)
-- Plan **TASLAK v0.2** yazıldı (`docs/on_analiz_plani.md`): imputasyon A (taban 2022) / B, kural A ∧ B (4 durumlu
-  tablo), C SDID agrega eşlik eden, RI (asimetrik p, kapalı aralık), MDE, Δ^SD basit sınır b(M)=4,5·M, Holm m=4,
-  θ_W beş sektör, tanılar §11. v0.1 git'te (764b52a).
-- Kör tanılar bitti: `reports/guc_mde.md` (A 0,092 / B 0,106 / A∧B 0,114, boyut 0,0013; C agrega 0,083, corr(A,C)
-  0,89 — denetçi sayıları birebir), `reports/tani_tablo17.md` (g5p eğilimi 0,057→0,042 geniş paydayla; ölümde
-  eğilim yok), `reports/zamanda_plasebo.md` (sahte 2021: A +0,052 p 0,37; B −0,022; C +0,105 p 0,17).
-- θ_W verisi + Tablo 1.7 ayrıştırıcı + `requirements.lock` (H-20) hazır. pytest 115/115.
-- **Şu an:** tur 2b kısa hakem kontrolü çalışıyor → `reviews/tur2b_plan_v02_hakem.md`.
-- **Sonra:** hakem bulguları → kullanıcı onayı → dondurma (`docs/on_analiz_plani_v1.md` + SHA + etiket `plan-v1`)
-  → commit/push (makale/ hariç; Claude co-author YOK) → `scripts/tahmin.py` (dondurma korumalı) → Faz 2 tahmin.
-- Hiçbir şey commit edilmedi (son commit 80f10e1).
+## KALDIĞIMIZ YER (2026-12-21 22:20)
+- Plan **TASLAK v0.3** (`docs/on_analiz_plani.md`), commit 6d1e9e1 (push edilmedi). Tur 2b hakemi
+  (`reviews/tur2b_plan_v02_hakem.md`, hüküm KOŞULLU) bulguları işlendi: Δ^SD 11,3·M; Holm kestiricisi ön dönem
+  eğilim yüzdeliğine göre (olum A; kaza, gig_gun, θ_W B); RI aralığı p'nin tam tersi (kod düzeltildi); koşullu RI
+  2.963; 2018 kod koruması; plasebo SHA'ları §14.
+- Raporlar: `reports/guc_mde.md`, `guc_ikincil.md`, `tani_tablo17.md`, `zamanda_plasebo.md`. pytest 117/117.
+- **Sırada:** kullanıcı onayı → dondurma (`docs/on_analiz_plani_v1.md` + SHA + etiket `plan-v1`) → push →
+  `scripts/tahmin.py` (dondurma korumalı) → Faz 2 tahmin.
 - Sırada: kullanıcı kararları → plan v0.2 → kısa hakem turu → dondurma (v1 + SHA + etiket) → Faz 2 tahmin.
 
 ## Kullanıcının edinmeye çalıştığı veriler
