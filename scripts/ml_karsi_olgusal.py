@@ -192,6 +192,9 @@ Zorunlu notlar (ek plan §5, §6.3–6.4):
   (p 0,19); Deprem-11'e özgü ön dönem artışını öğrenemez. Eğilim yapısal ve kalıcıysa ML karşı-olgusalı yukarı yanlıdır.
 - Donörlerde ön dönem eğilimi 2024–25'e büyük ölçüde taşınmıyor (b = 0,30 ve 0,05; tam kalıcılıkta 2 ve 3).
 - Diğer öğreniciler ikincildir; ridge donör LOO-CV'de ortalamadan kötüdür (aşırı uyum), sonucu yorumlanmaz.
+- Öğrenici duyarlılığı (tur 3c S3c-01): orman ile ortalama arasındaki LOO-CV farkı gürültü düzeyindedir; eşdeğer
+  başarıdaki ortalama ve lasso A'ya yakın ve %5 düzeyinde anlamlıdır. "Etki saptanamadı" cümlesi yalnız seçilen
+  öğreniciye aittir; ormanın Deprem-11'deki −0,022'lik düzeltmesi plasebo gruplarında görülmemiş bir dışdeğerlemedir.
 """
     (KOK / "reports" / "sonuc_ml.md").write_text(rapor, encoding="utf-8")
     print("rapor: reports/sonuc_ml.md")

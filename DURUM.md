@@ -19,17 +19,17 @@
 - **Kullanıcı kararları (2026-12-21):** birincil kaza_g5p KALIR (§0'da tur 1 tahminleri dürüstçe beyan edilir);
   SDID (C) karar kuralından ÇIKAR, yalnız eşlik eden tahmin (kural A ∧ B); θ_W verisi (H-06) dondurmadan ÖNCE
   çıkarılır; Tablo 1.7 ön dönem tanısı dondurmadan ÖNCE yapılır. Teknik: A/B imputasyon (A ref 2022) birincil.
-## KALDIĞIMIZ YER (2026-12-21 23:55)
-- **Plan v1 DONDURULDU** (2026-12-21): `docs/on_analiz_plani_v1.md`, SHA `9f13c082…c219`, etiket `plan-v1`.
-  Sapmalar `docs/sapmalar.md` #1–#5 (göç şoku tanımı, donör LOO RI, il başına θ çıktısı, eksik raporlama, keşifsel
-  eğilim regresyonu).
-- **Birincil** (`reports/sonuc_birincil.md`; tur 3a denetimi DOĞRULANDI, fark 2e-13; push edildi): A +0,068
-  (p 0,040), B −0,055 (p 0,280), C +0,045 → **durum 4 "ön dönem eğilim varsayımına bağlı, belirsiz"**. İkincillerde
-  Holm sonrası anlamlı yok. Şekiller `reports/sekil1_olay_calismasi.png`, `sekil2_karsi_olgusal.png`.
-- **Şu an:** `scripts/saglamlik.py` tam çalıştırma arka planda (log `data/interim/saglamlik_log.txt`; önbellek
-  `data/interim/saglamlik/`, yarıda kalırsa aynı komutla kaldığı yerden sürer). Sıra: ucuzlar → 60 donör LOO →
-  Hafif-3/Ağır-4/Orta-4 tam sayım. Bitince rapor `reports/sonuc_saglamlik.md` → denetim → commit/push.
-- **Sonra:** makale bulgular bölümü (durum 4 dürüst özeti: tur 3a raporu §4 önerisi), makale/ build güncelleme.
+## KALDIĞIMIZ YER (2026-12-22 02:00)
+- **Plan v1** (`plan-v1`) + **ML eki** (`plan-v1-ek-ml`, kullanıcı: "proje ML'in dışına çıkmamalı") donduruldu, push.
+- **Sonuçlar (hepsi bağımsız denetimle DOĞRULANDI, tur 3a/3b):** birincil durum 4 (A +0,068 p 0,040; B −0,055);
+  ikincillerde Holm sonrası anlamlı yok; 30+ sağlamlık sürümü durum 4; Ağır-4 A ≈ 0; ML (orman) +0,042 p 0,21
+  "etki saptanamadı", corr(ML, A) 0,97, ML zamanda plasebo +0,068. Sapmalar #1–#8.
+- Özet: `reports/bulgular_ozeti.md` (makale özeti önerisi §6). Şekiller `reports/sekil1/2*.png`.
+- **Şu an:** (1) sağlamlık dağılımları temiz önbellekle yeniden üretiliyor (tur 3b S3b-02; eski önbellek
+  `data/interim/saglamlik_eski/`), log `data/interim/saglamlik_log3.txt`; bitince sayıların aynı olduğunu doğrula,
+  commit. (2) tur 3c ML denetimi (opus) → `reviews/tur3c_ml_denetimi.md`.
+- **Sonra:** makale (KSU-JES) bulgular/yöntem/tartışma; kullanıcıdan e-posta, bölüm adları, lisans; SGK talep metni
+  kullanıcıya verildi (2026-12-22).
 - Sırada: kullanıcı kararları → plan v0.2 → kısa hakem turu → dondurma (v1 + SHA + etiket) → Faz 2 tahmin.
 
 ## Kullanıcının edinmeye çalıştığı veriler
