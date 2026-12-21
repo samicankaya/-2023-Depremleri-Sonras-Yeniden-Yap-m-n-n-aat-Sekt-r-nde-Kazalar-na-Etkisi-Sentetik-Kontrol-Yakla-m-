@@ -229,7 +229,11 @@ def main():
                                     float, count=len(at))
                     np.save(f, v)
                 plas[m] = v
-            r = {m: ri_ozet(gercek[m], plas[m]) for m in a.modeller}
+            r = {m: {**ri_ozet(gercek[m], plas[m]), "mde_pozitif": T.mde(plas[m])["mde_pozitif"],
+                     "mde_negatif": T.mde(plas[m])["mde_negatif"],
+                     "onbellek": f"{plasebo_anahtari(a, m)}.npy",
+                     "sha256": hashlib.sha256((CACHE / f"{plasebo_anahtari(a, m)}.npy").read_bytes()).hexdigest()}
+                 for m in a.modeller}
             kd = karar(r["A"], r["B"]) if {"A", "B"} <= set(r) else (None, None)
             if {"Aort", "Bort"} <= set(r):
                 kd = karar(r["Aort"], r["Bort"])
@@ -258,6 +262,14 @@ def rapor_yaz(plan_sha, sonuc, il_tab, rho):
     hc = lambda r: f"{f(r['theta'])} [{f(r['alt'])}; {f(r['ust'])}] p {u(r['p'])}"  # noqa: E731
 
     def tablo(grup):
+        if grup == "het":
+            s = ["| Katman | Atama | A: θ [aralık] p | B: θ [aralık] p | MDE⁺ A / B | Durum |", "|---|---|---|---|---|---|"]
+            for ad, r in sonuc.items():
+                if r["grup"] == "het":
+                    ata = f"tam ({r['ri']['A']['R']:,})".replace(",", ".")
+                    s.append(f"| {r['baslik']} | {ata} | {hc(r['ri']['A'])} | {hc(r['ri']['B'])} | "
+                             f"{u(r['ri']['A']['mde_pozitif'], 3)} / {u(r['ri']['B']['mde_pozitif'], 3)} | {r['durum']} |")
+            return "\n".join(s)
         s = ["| Analiz | Atama | A: θ [aralık] p | B: θ [aralık] p | Durum |", "|---|---|---|---|---|"]
         for ad, r in sonuc.items():
             if r["grup"] != grup or not {"A", "B"} <= set(r["ri"]):
@@ -280,6 +292,8 @@ def rapor_yaz(plan_sha, sonuc, il_tab, rho):
         dl_ozet = (f"60 donör tek tek çıkarıldı. A: θ {f(min(th['A']))} … {f(max(th['A']))}, p {u(min(ps['A']))} … "
                    f"{u(max(ps['A']))}. B: θ {f(min(th['B']))} … {f(max(th['B']))}, p {u(min(ps['B']))} … "
                    f"{u(max(ps['B']))}. Karar durumları: " + ", ".join(f"durum {k}: {v}" for k, v in durum.items()) + ".")
+    manifest = "\n".join(f"| {ad} | {m} | `{x['onbellek']}` | `{x['sha256'][:16]}…` |"
+                         for ad, r in sonuc.items() for m, x in r["ri"].items())
     ilt = "\n".join(f"| {r.il} | {f(r.A)} | {f(r.B)} | {u(r.kura_konut_1000, 1)} |"
                     for r in il_tab.sort_values("kura_konut_1000", ascending=False).itertuples())
     rapor = f"""# Heterojenlik ve sağlamlık (dondurulmuş plan v1, §9–§10)
@@ -296,7 +310,8 @@ def rapor_yaz(plan_sha, sonuc, il_tab, rho):
 
 {tablo("sag")}
 
-Tek kestiricili sağlamlıklar:
+Tek kestiricili sağlamlıklar (eşit il ağırlıklı Aort dağılımı küçük illerde il θ_i ortalaması negatif olduğundan
+0 değil ≈ −0,05 merkezli ve sola çarpıktır; aralık bu yüzden asimetriktir):
 
 | Analiz | Kestirici | θ [aralık] p |
 |---|---|---|
@@ -314,8 +329,18 @@ Tek kestiricili sağlamlıklar:
 |---|---|---|---|
 {ilt}
 
-Spearman ρ (θ_i ile doz): A {f(rho['A'], 2)}, B {f(rho['B'], 2)}. Doz, inşaat payı ve sigortalı değişimiyle güçlü
-ilişkili olduğundan nedensel doz–yanıt yorumu yapılmaz (§9).
+θ_i^A − θ_i^B her ilde aynıdır (B, A'dan yalnız grup düzeyi eğilimle ayrılır), bu yüzden iller arası sıralama
+aynıdır. Spearman ρ (θ_i ile doz) = {f(rho['A'], 2)} (n = 11; test yapılmaz). Doz, inşaat payı ve sigortalı
+değişimiyle güçlü ilişkili olduğundan nedensel doz–yanıt yorumu yapılmaz (§9).
+
+## 5. Plasebo önbelleği manifesti
+
+Her dağılım `data/interim/saglamlik/` altında; anahtar = spesifikasyon karması (`plasebo_anahtari`). Bu rapordaki
+bütün dağılımlar commit edilmiş koddan temiz önbellekle üretilmiştir.
+
+| Analiz | Kestirici | Dosya | SHA-256 |
+|---|---|---|---|
+{manifest}
 """
     (KOK / "reports" / "sonuc_saglamlik.md").write_text(rapor, encoding="utf-8")
     print("rapor: reports/sonuc_saglamlik.md", flush=True)
