@@ -25,9 +25,8 @@
   ikincillerde Holm sonrası anlamlı yok; 30+ sağlamlık sürümü durum 4; Ağır-4 A ≈ 0; ML (orman) +0,042 p 0,21
   "etki saptanamadı", corr(ML, A) 0,97, ML zamanda plasebo +0,068. Sapmalar #1–#8.
 - Özet: `reports/bulgular_ozeti.md` (makale özeti önerisi §6). Şekiller `reports/sekil1/2*.png`.
-- **Şu an:** (1) sağlamlık dağılımları temiz önbellekle yeniden üretiliyor (tur 3b S3b-02; eski önbellek
-  `data/interim/saglamlik_eski/`), log `data/interim/saglamlik_log3.txt`; bitince sayıların aynı olduğunu doğrula,
-  commit. (2) tur 3c ML denetimi (opus) → `reviews/tur3c_ml_denetimi.md`.
+- Tur 3b/3c bulguları işlendi; sağlamlık dağılımları temiz önbellekten yeniden üretildi (1.654 sayı birebir aynı).
+  Tur 3c P0: ML "etki saptanamadı" yalnız ormana özgü (ortalama/lasso p 0,03) → özet ve ML raporu düzeltildi (sapma #9).
 - **Sonra:** makale (KSU-JES) bulgular/yöntem/tartışma; kullanıcıdan e-posta, bölüm adları, lisans; SGK talep metni
   kullanıcıya verildi (2026-12-22).
 - Sırada: kullanıcı kararları → plan v0.2 → kısa hakem turu → dondurma (v1 + SHA + etiket) → Faz 2 tahmin.
