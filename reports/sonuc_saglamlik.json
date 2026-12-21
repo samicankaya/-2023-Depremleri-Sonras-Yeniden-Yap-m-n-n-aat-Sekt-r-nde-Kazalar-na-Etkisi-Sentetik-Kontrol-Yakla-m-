@@ -1,0 +1,2327 @@
+{
+ "plan_sha256": "9f13c082c3892cee4fa24dea5d32cebfbdcf242e24c8fe410e0c223c2593c219",
+ "analizler": {
+  "ohal10": {
+   "baslik": "1. Tedavi = OHAL-10 (Elazığ hariç, donöre de alınmaz)",
+   "grup": "sag",
+   "n_tedavi": 10,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06568633428915967,
+     "p": 0.061993800619938005,
+     "alt": -0.0027524559677140903,
+     "ust": 0.12336672071869627,
+     "yuzdelik": 96.91,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.06615810082473823,
+     "p": 0.20277972202779723,
+     "alt": -0.13068331383279824,
+     "ust": 0.0302365095366975,
+     "yuzdelik": 10.13,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "payda_aktif": {
+   "baslik": "3. Payda aktif 4/1-a (zorunlu + stajyer + çırak), ön dönem 2019–2022",
+   "grup": "sag",
+   "n_tedavi": 11,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.09824662368079824,
+     "p": 0.0013998600139986002,
+     "alt": 0.031700340559093834,
+     "ust": 0.15296067523235612,
+     "yuzdelik": 99.94,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.0027103365112862814,
+     "p": 0.9463053694630537,
+     "alt": -0.10792868009060687,
+     "ust": 0.11104446523813814,
+     "yuzdelik": 47.31,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "yil2025haric": {
+   "baslik": "4. 2025 hariç (θ = θ_2024)",
+   "grup": "sag",
+   "n_tedavi": 11,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.04330112769101671,
+     "p": 0.23077692230776922,
+     "alt": -0.020544260796603736,
+     "ust": 0.09939576723670182,
+     "yuzdelik": 88.47,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.053036293750035,
+     "p": 0.18838116188381163,
+     "alt": -0.11580704109772652,
+     "ust": 0.02251192655719888,
+     "yuzdelik": 9.41,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "komsu_dahil": {
+   "baslik": "5a. Donör: birinci halka komşular dahil (70 il)",
+   "grup": "sag",
+   "n_tedavi": 11,
+   "n_havuz": 70,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06400382852300611,
+     "p": 0.11078892110788921,
+     "alt": -0.017186501959496017,
+     "ust": 0.12218820067357647,
+     "yuzdelik": 94.47,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.06349888143441199,
+     "p": 0.19158084191580843,
+     "alt": -0.14260790934561296,
+     "ust": 0.031770447168597366,
+     "yuzdelik": 9.569999999999999,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "goc10_haric": {
+   "baslik": "5b. Donör: 2023 göç şoku en büyük 10 il hariç (Gümüşhane, Çankırı, Kırıkkale, Bayburt, Ardahan, Siirt, Tokat, Sinop, Giresun, Ağrı)",
+   "grup": "sag",
+   "n_tedavi": 11,
+   "n_havuz": 50,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06905598736551546,
+     "p": 0.0211978802119788,
+     "alt": 0.00916752829551791,
+     "ust": 0.12342204517759434,
+     "yuzdelik": 98.95,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05324959343034681,
+     "p": 0.28717128287171284,
+     "alt": -0.11089583078135198,
+     "ust": 0.03449545415322951,
+     "yuzdelik": 14.35,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "istanbul_haric": {
+   "baslik": "5c. Donör: İstanbul hariç",
+   "grup": "sag",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06929294753351578,
+     "p": 0.05959404059594041,
+     "alt": -0.0026571443764465547,
+     "ust": 0.12987091862746195,
+     "yuzdelik": 97.03,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.04586280983328771,
+     "p": 0.3565643435656434,
+     "alt": -0.1208414755377866,
+     "ust": 0.04395294622001493,
+     "yuzdelik": 17.82,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "yil2016": {
+   "baslik": "6. 2016 dahil (revize payda) ön dönem",
+   "grup": "sag",
+   "n_tedavi": 11,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06764089860515327,
+     "p": 0.0425957404259574,
+     "alt": 0.0018468537656670947,
+     "ust": 0.12333973656521294,
+     "yuzdelik": 97.88,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.03750758416275843,
+     "p": 0.48795120487951205,
+     "alt": -0.12740983883807022,
+     "ust": 0.05743880270144339,
+     "yuzdelik": 24.39,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "esit_agirlik": {
+   "baslik": "7. Eşit il ağırlıklı: il başına θ_i ortalaması (A, B) ve il ortalamalı SDID",
+   "grup": "sag",
+   "n_tedavi": 11,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "Aort": {
+     "theta": 0.07784708827889117,
+     "p": 0.05399460053994601,
+     "alt": -0.001657589020931327,
+     "ust": 0.29642660250667985,
+     "yuzdelik": 97.31,
+     "R": 10000
+    },
+    "Bort": {
+     "theta": -0.04539172369611765,
+     "p": 0.9093090690930907,
+     "alt": -0.1453389367532237,
+     "ust": 0.21528031033537337,
+     "yuzdelik": 54.54,
+     "R": 10000
+    },
+    "Cil": {
+     "theta": 0.07604650691307668,
+     "p": 0.15378462153784622,
+     "alt": -0.02617386947803002,
+     "ust": 0.20421160549140982,
+     "yuzdelik": 92.32000000000001,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "A0": {
+   "baslik": "8. Taban ön dönem ortalaması (A0)",
+   "grup": "sag",
+   "n_tedavi": 11,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A0": {
+     "theta": 0.18138521100060384,
+     "p": 0.0015998400159984002,
+     "alt": 0.05422740327628989,
+     "ust": 0.27884587902773794,
+     "yuzdelik": 99.92999999999999,
+     "R": 10000
+    }
+   },
+   "durum": null,
+   "cumle": null
+  },
+  "thetaW_2grup": {
+   "baslik": "9. θ_W, inşaat / diğer ikilisi (B Holm kestiricisi; A da)",
+   "grup": "sag",
+   "n_tedavi": 11,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.07812523018223785,
+     "p": 0.022997700229977002,
+     "alt": 0.008518359084572463,
+     "ust": 0.1340720339758161,
+     "yuzdelik": 98.86,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.044108856898277087,
+     "p": 0.3661633836616338,
+     "alt": -0.1071018006668642,
+     "ust": 0.04597706869964079,
+     "yuzdelik": 18.3,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "sabit2022": {
+   "baslik": "Farklı hedef: sabit 2022 paydası (sayım değişimi)",
+   "grup": "hedef",
+   "n_tedavi": 11,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.17044875129981202,
+     "p": 0.00019998000199980003,
+     "alt": 0.07187571736933807,
+     "ust": 0.23296875214374152,
+     "yuzdelik": 100.0,
+     "R": 10000
+    },
+    "B": {
+     "theta": 0.013765054973359532,
+     "p": 0.8101189881011899,
+     "alt": -0.07506975685637354,
+     "ust": 0.13319476717629347,
+     "yuzdelik": 59.5,
+     "R": 10000
+    }
+   },
+   "durum": 2,
+   "cumle": "Yön tutarlı; kanıt eğilim varsayımına bağlı (anlamlı olan: A)"
+  },
+  "nufus": {
+   "baslik": "Farklı hedef: nüfus paydası",
+   "grup": "hedef",
+   "n_tedavi": 11,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.1872081077201499,
+     "p": 0.00019998000199980003,
+     "alt": 0.09391532706157033,
+     "ust": 0.25227816187977814,
+     "yuzdelik": 100.0,
+     "R": 10000
+    },
+    "B": {
+     "theta": 0.0254589132254072,
+     "p": 0.6425357464253575,
+     "alt": -0.061666888771601834,
+     "ust": 0.15368964752359018,
+     "yuzdelik": 67.88,
+     "R": 10000
+    }
+   },
+   "durum": 2,
+   "cumle": "Yön tutarlı; kanıt eğilim varsayımına bağlı (anlamlı olan: A)"
+  },
+  "loo_1": {
+   "baslik": "2. LOO: Adana çıkarıldı",
+   "grup": "sag",
+   "n_tedavi": 10,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06932982757758918,
+     "p": 0.045995400459954004,
+     "alt": 0.0008910373207154237,
+     "ust": 0.12701021400712578,
+     "yuzdelik": 97.71,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.04051097805870184,
+     "p": 0.44375562443755623,
+     "alt": -0.10503619106676186,
+     "ust": 0.055883632302733896,
+     "yuzdelik": 22.18,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "loo_2": {
+   "baslik": "2. LOO: Adıyaman çıkarıldı",
+   "grup": "sag",
+   "n_tedavi": 10,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06105252501765231,
+     "p": 0.08659134086591341,
+     "alt": -0.007386265239221451,
+     "ust": 0.11873291144718891,
+     "yuzdelik": 95.67999999999999,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.06679602990006803,
+     "p": 0.19838016198380162,
+     "alt": -0.13132124290812805,
+     "ust": 0.029598580461367707,
+     "yuzdelik": 9.91,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "loo_21": {
+   "baslik": "2. LOO: Diyarbakır çıkarıldı",
+   "grup": "sag",
+   "n_tedavi": 10,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06549824975464152,
+     "p": 0.06319368063193681,
+     "alt": -0.0029405405022322334,
+     "ust": 0.12317863618417813,
+     "yuzdelik": 96.85000000000001,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.06944013622970222,
+     "p": 0.17918208179182082,
+     "alt": -0.13396534923776224,
+     "ust": 0.02695447413173352,
+     "yuzdelik": 8.95,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "loo_23": {
+   "baslik": "2. LOO: Elazığ çıkarıldı",
+   "grup": "sag",
+   "n_tedavi": 10,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06568633428915967,
+     "p": 0.061993800619938005,
+     "alt": -0.0027524559677140903,
+     "ust": 0.12336672071869627,
+     "yuzdelik": 96.91,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.06615810082473823,
+     "p": 0.20277972202779723,
+     "alt": -0.13068331383279824,
+     "ust": 0.0302365095366975,
+     "yuzdelik": 10.13,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "loo_27": {
+   "baslik": "2. LOO: Gaziantep çıkarıldı",
+   "grup": "sag",
+   "n_tedavi": 10,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.033283222332663426,
+     "p": 0.37036296370362964,
+     "alt": -0.03515556792421033,
+     "ust": 0.09096360876220003,
+     "yuzdelik": 81.49,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.043477595555625664,
+     "p": 0.41275872412758724,
+     "alt": -0.10800280856368569,
+     "ust": 0.05291701480581007,
+     "yuzdelik": 20.630000000000003,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "loo_31": {
+   "baslik": "2. LOO: Hatay çıkarıldı",
+   "grup": "sag",
+   "n_tedavi": 10,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.07151618895025849,
+     "p": 0.0375962403759624,
+     "alt": 0.0030773986933847336,
+     "ust": 0.1291965753797951,
+     "yuzdelik": 98.13,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.06306523148791911,
+     "p": 0.22517748225177484,
+     "alt": -0.12759044449597912,
+     "ust": 0.03332937887351663,
+     "yuzdelik": 11.25,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "loo_44": {
+   "baslik": "2. LOO: Malatya çıkarıldı",
+   "grup": "sag",
+   "n_tedavi": 10,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.08348542083629487,
+     "p": 0.012598740125987402,
+     "alt": 0.015046630579421114,
+     "ust": 0.14116580726583147,
+     "yuzdelik": 99.38,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.04472483617489478,
+     "p": 0.39776022397760225,
+     "alt": -0.1092500491829548,
+     "ust": 0.05166977418654095,
+     "yuzdelik": 19.88,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "loo_46": {
+   "baslik": "2. LOO: Kahramanmaraş çıkarıldı",
+   "grup": "sag",
+   "n_tedavi": 10,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.08055138891599643,
+     "p": 0.0173982601739826,
+     "alt": 0.012112598659122675,
+     "ust": 0.13823177534553305,
+     "yuzdelik": 99.14,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.038133864839679836,
+     "p": 0.47115288471152883,
+     "alt": -0.10265907784773987,
+     "ust": 0.0582607455217559,
+     "yuzdelik": 23.549999999999997,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "loo_63": {
+   "baslik": "2. LOO: Şanlıurfa çıkarıldı",
+   "grup": "sag",
+   "n_tedavi": 10,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06830767538459787,
+     "p": 0.050594940505949405,
+     "alt": -0.00013111487227589202,
+     "ust": 0.12598806181413447,
+     "yuzdelik": 97.48,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.06152529057653118,
+     "p": 0.23937606239376064,
+     "alt": -0.1260505035845912,
+     "ust": 0.034869319784904554,
+     "yuzdelik": 11.959999999999999,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "loo_79": {
+   "baslik": "2. LOO: Kilis çıkarıldı",
+   "grup": "sag",
+   "n_tedavi": 10,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.0668342118117738,
+     "p": 0.056194380561943806,
+     "alt": -0.0016045784450999523,
+     "ust": 0.1245145982413104,
+     "yuzdelik": 97.2,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.054571442605103715,
+     "p": 0.30256974302569745,
+     "alt": -0.11909665561316374,
+     "ust": 0.04182316775633202,
+     "yuzdelik": 15.120000000000001,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "loo_80": {
+   "baslik": "2. LOO: Osmaniye çıkarıldı",
+   "grup": "sag",
+   "n_tedavi": 10,
+   "n_havuz": 60,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.08057110933696135,
+     "p": 0.017198280171982803,
+     "alt": 0.012132319080087592,
+     "ust": 0.13825149576649795,
+     "yuzdelik": 99.15,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.04769335706808804,
+     "p": 0.36836316368363164,
+     "alt": -0.11221857007614806,
+     "ust": 0.04870125329334769,
+     "yuzdelik": 18.41,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "hafif3": {
+   "baslik": "Hafif-3 (Diyarbakır, Şanlıurfa, Adana)",
+   "grup": "het",
+   "n_tedavi": 3,
+   "n_havuz": 60,
+   "tam_sayim": true,
+   "ri": {
+    "A": {
+     "theta": 0.0761206059742067,
+     "p": 0.21735191841267057,
+     "alt": -0.05131401630944882,
+     "ust": 0.18066158049325765,
+     "yuzdelik": 89.13500876680304,
+     "R": 34220
+    },
+    "B": {
+     "theta": -0.024259770077663546,
+     "p": 0.7740860874901376,
+     "alt": -0.21249359382630573,
+     "ust": 0.13894855642695259,
+     "yuzdelik": 38.70251315020456,
+     "R": 34220
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "agir4": {
+   "baslik": "Ağır-4 (Hatay, Kahramanmaraş, Adıyaman, Malatya)",
+   "grup": "het",
+   "n_tedavi": 4,
+   "n_havuz": 60,
+   "tam_sayim": true,
+   "ri": {
+    "A": {
+     "theta": 0.004439321503968349,
+     "p": 0.9745096752495714,
+     "alt": -0.1038094962448775,
+     "ust": 0.0908214572060924,
+     "yuzdelik": 48.72537861310201,
+     "R": 487635
+    },
+    "B": {
+     "theta": -0.06804511147293826,
+     "p": 0.3633529928061095,
+     "alt": -0.19973420861453609,
+     "ust": 0.07643553889499363,
+     "yuzdelik": 18.167481825545746,
+     "R": 487635
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "orta4": {
+   "baslik": "Orta-4 (Osmaniye, Elazığ, Kilis, Gaziantep)",
+   "grup": "het",
+   "n_tedavi": 4,
+   "n_havuz": 60,
+   "tam_sayim": true,
+   "ri": {
+    "A": {
+     "theta": 0.11497705953557982,
+     "p": 0.03735163113469883,
+     "alt": 0.0067282417867339794,
+     "ust": 0.20135919523770388,
+     "yuzdelik": 98.13261968480523,
+     "R": 487635
+    },
+    "B": {
+     "theta": -0.06484461437584699,
+     "p": 0.38956926888088655,
+     "alt": -0.1965337115174448,
+     "ust": 0.07963603599208491,
+     "yuzdelik": 19.478298317389033,
+     "R": 487635
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_3": {
+   "baslik": "5d. Donör LOO: Afyonkarahisar",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06884423578785681,
+     "p": 0.038396160383961604,
+     "alt": 0.0035830522869507997,
+     "ust": 0.1255010727431879,
+     "yuzdelik": 98.09,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05466811660436914,
+     "p": 0.28677132286771323,
+     "alt": -0.11662340885317561,
+     "ust": 0.03828990746172488,
+     "yuzdelik": 14.330000000000002,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_4": {
+   "baslik": "5d. Donör LOO: Ağrı",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06849330323733793,
+     "p": 0.0395960403959604,
+     "alt": 0.0034720121811631366,
+     "ust": 0.12450407129116643,
+     "yuzdelik": 98.03,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.054690797913538786,
+     "p": 0.28277172282771723,
+     "alt": -0.11637275865665181,
+     "ust": 0.03768538105235715,
+     "yuzdelik": 14.13,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_5": {
+   "baslik": "5d. Donör LOO: Amasya",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06878313917259046,
+     "p": 0.0387961203879612,
+     "alt": 0.0038299482934766593,
+     "ust": 0.12529518780634563,
+     "yuzdelik": 98.07000000000001,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05400427413754017,
+     "p": 0.2953704629537046,
+     "alt": -0.11522890309624315,
+     "ust": 0.03928347061421666,
+     "yuzdelik": 14.760000000000002,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_6": {
+   "baslik": "5d. Donör LOO: Ankara",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.07266374043258722,
+     "p": 0.0425957404259574,
+     "alt": 0.0031025150145276292,
+     "ust": 0.12643691219028946,
+     "yuzdelik": 97.88,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05116097243158358,
+     "p": 0.33936606339366066,
+     "alt": -0.11736112948240207,
+     "ust": 0.04196682476716781,
+     "yuzdelik": 16.96,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_7": {
+   "baslik": "5d. Donör LOO: Antalya",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.07237317425434181,
+     "p": 0.029197080291970802,
+     "alt": 0.007517642464382038,
+     "ust": 0.12614959524633956,
+     "yuzdelik": 98.55000000000001,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05362305400701638,
+     "p": 0.3053694630536946,
+     "alt": -0.11837731191414905,
+     "ust": 0.0415108675129119,
+     "yuzdelik": 15.260000000000002,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_8": {
+   "baslik": "5d. Donör LOO: Artvin",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06821269363891053,
+     "p": 0.041995800419958006,
+     "alt": 0.002517783546571034,
+     "ust": 0.12457788036013838,
+     "yuzdelik": 97.91,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.055470205789537846,
+     "p": 0.26617338266173385,
+     "alt": -0.11704977501983019,
+     "ust": 0.03545207058029415,
+     "yuzdelik": 13.3,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_9": {
+   "baslik": "5d. Donör LOO: Aydın",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06894583662039383,
+     "p": 0.0435956404359564,
+     "alt": 0.002008389908630309,
+     "ust": 0.12596119743513282,
+     "yuzdelik": 97.83,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.054091677957209636,
+     "p": 0.2943705629437056,
+     "alt": -0.11639872940766265,
+     "ust": 0.04129100628025238,
+     "yuzdelik": 14.71,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_10": {
+   "baslik": "5d. Donör LOO: Balıkesir",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06892827436891055,
+     "p": 0.0413958604139586,
+     "alt": 0.0024980634388987732,
+     "ust": 0.12577768451800603,
+     "yuzdelik": 97.94,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.053211720218630104,
+     "p": 0.30256974302569745,
+     "alt": -0.1146984731632384,
+     "ust": 0.04203702138142565,
+     "yuzdelik": 15.120000000000001,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_11": {
+   "baslik": "5d. Donör LOO: Bilecik",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06835404064130951,
+     "p": 0.044795520447955206,
+     "alt": 0.0013217947288477472,
+     "ust": 0.12548688199961222,
+     "yuzdelik": 97.77,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05581433937425895,
+     "p": 0.2693730626937306,
+     "alt": -0.11768970104329411,
+     "ust": 0.03823504030530056,
+     "yuzdelik": 13.459999999999999,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_13": {
+   "baslik": "5d. Donör LOO: Bitlis",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06855021736309368,
+     "p": 0.0385961403859614,
+     "alt": 0.00327604523455835,
+     "ust": 0.12500303849513023,
+     "yuzdelik": 98.08,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05470613119931145,
+     "p": 0.27577242275772423,
+     "alt": -0.11605346612422535,
+     "ust": 0.038043617431494745,
+     "yuzdelik": 13.780000000000001,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_14": {
+   "baslik": "5d. Donör LOO: Bolu",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06940897276035206,
+     "p": 0.036196380361963806,
+     "alt": 0.004026621403924555,
+     "ust": 0.12608574657515628,
+     "yuzdelik": 98.2,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05493455722306978,
+     "p": 0.27677232276772323,
+     "alt": -0.1170757598317547,
+     "ust": 0.03875943575325873,
+     "yuzdelik": 13.83,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_15": {
+   "baslik": "5d. Donör LOO: Burdur",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06849497220409316,
+     "p": 0.0403959604039596,
+     "alt": 0.00247017344995433,
+     "ust": 0.12507304249647763,
+     "yuzdelik": 97.99,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05444303205826524,
+     "p": 0.28357164283571645,
+     "alt": -0.11588266275919669,
+     "ust": 0.0392629656543796,
+     "yuzdelik": 14.17,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_16": {
+   "baslik": "5d. Donör LOO: Bursa",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.0690102045174548,
+     "p": 0.05299470052994701,
+     "alt": -0.0008509479301284512,
+     "ust": 0.12774505006202166,
+     "yuzdelik": 97.36,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.04915326132314218,
+     "p": 0.33356664333566644,
+     "alt": -0.10764246369590061,
+     "ust": 0.042586469570633195,
+     "yuzdelik": 16.669999999999998,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_17": {
+   "baslik": "5d. Donör LOO: Çanakkale",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06744376548683116,
+     "p": 0.04739526047395261,
+     "alt": 0.000701260103762133,
+     "ust": 0.1239122989350061,
+     "yuzdelik": 97.64,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05664232275020022,
+     "p": 0.24777522247775222,
+     "alt": -0.117433237955575,
+     "ust": 0.033097435679802965,
+     "yuzdelik": 12.379999999999999,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_18": {
+   "baslik": "5d. Donör LOO: Çankırı",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06833321764177856,
+     "p": 0.042195780421957804,
+     "alt": 0.002459299156333125,
+     "ust": 0.12498063775469757,
+     "yuzdelik": 97.89999999999999,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.054885965590583716,
+     "p": 0.2725727427257274,
+     "alt": -0.1155903136331226,
+     "ust": 0.037618394306545566,
+     "yuzdelik": 13.62,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_19": {
+   "baslik": "5d. Donör LOO: Çorum",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06858139310213254,
+     "p": 0.041995800419958006,
+     "alt": 0.0026469150062373437,
+     "ust": 0.12550260767761265,
+     "yuzdelik": 97.91,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05481293090243304,
+     "p": 0.27757224277572246,
+     "alt": -0.11572713982149335,
+     "ust": 0.03824020889834846,
+     "yuzdelik": 13.87,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_20": {
+   "baslik": "5d. Donör LOO: Denizli",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06754295735397507,
+     "p": 0.05019498050194981,
+     "alt": -1.1295866365571006e-05,
+     "ust": 0.1254186267349443,
+     "yuzdelik": 97.5,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05587600131318055,
+     "p": 0.27857214278572145,
+     "alt": -0.11823319965217531,
+     "ust": 0.04013594657367244,
+     "yuzdelik": 13.919999999999998,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_22": {
+   "baslik": "5d. Donör LOO: Edirne",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06839820928453297,
+     "p": 0.043795620437956206,
+     "alt": 0.0021288138220200287,
+     "ust": 0.1252229145788997,
+     "yuzdelik": 97.82,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05480593622028645,
+     "p": 0.275972402759724,
+     "alt": -0.11616227837064488,
+     "ust": 0.038218196147051416,
+     "yuzdelik": 13.79,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_25": {
+   "baslik": "5d. Donör LOO: Erzurum",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06820698058467095,
+     "p": 0.0433956604339566,
+     "alt": 0.0020501884910170687,
+     "ust": 0.124952708268151,
+     "yuzdelik": 97.84,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05463869016247952,
+     "p": 0.27817218278172184,
+     "alt": -0.11606333835797664,
+     "ust": 0.03906597508912121,
+     "yuzdelik": 13.900000000000002,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_26": {
+   "baslik": "5d. Donör LOO: Eskişehir",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06855756811121133,
+     "p": 0.046995300469953004,
+     "alt": 0.0006815383617828907,
+     "ust": 0.12646683691857458,
+     "yuzdelik": 97.66,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.054706299240620884,
+     "p": 0.2923707629237076,
+     "alt": -0.11819226824064441,
+     "ust": 0.04150354322270698,
+     "yuzdelik": 14.610000000000001,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_28": {
+   "baslik": "5d. Donör LOO: Giresun",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06839521010129987,
+     "p": 0.040995900409959006,
+     "alt": 0.002575463113202822,
+     "ust": 0.1250606086618517,
+     "yuzdelik": 97.96000000000001,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05459888221436885,
+     "p": 0.27917208279172084,
+     "alt": -0.1157152682566025,
+     "ust": 0.03734260454438535,
+     "yuzdelik": 13.950000000000001,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_29": {
+   "baslik": "5d. Donör LOO: Gümüşhane",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06851436176123611,
+     "p": 0.039196080391960805,
+     "alt": 0.002851730619385359,
+     "ust": 0.12505765700340465,
+     "yuzdelik": 98.05,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.054629144158937895,
+     "p": 0.27717228277172284,
+     "alt": -0.11560163454723159,
+     "ust": 0.03722182861723995,
+     "yuzdelik": 13.850000000000001,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_30": {
+   "baslik": "5d. Donör LOO: Hakkari",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06854964875234279,
+     "p": 0.0387961203879612,
+     "alt": 0.0029656162818920973,
+     "ust": 0.12512237870422738,
+     "yuzdelik": 98.07000000000001,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.054690183786052976,
+     "p": 0.275972402759724,
+     "alt": -0.11588721627010212,
+     "ust": 0.03712789966266873,
+     "yuzdelik": 13.79,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_32": {
+   "baslik": "5d. Donör LOO: Isparta",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06848745978675225,
+     "p": 0.0415958404159584,
+     "alt": 0.002753683023382983,
+     "ust": 0.12517072993038283,
+     "yuzdelik": 97.92999999999999,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.0546413157446506,
+     "p": 0.27817218278172184,
+     "alt": -0.11600612527160095,
+     "ust": 0.03740293446695807,
+     "yuzdelik": 13.900000000000002,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_34": {
+   "baslik": "5d. Donör LOO: İstanbul",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06929294753351578,
+     "p": 0.05959404059594041,
+     "alt": -0.0026571443764465547,
+     "ust": 0.12987091862746195,
+     "yuzdelik": 97.03,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.04586280983328771,
+     "p": 0.3565643435656434,
+     "alt": -0.1208414755377866,
+     "ust": 0.04395294622001493,
+     "yuzdelik": 17.82,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_35": {
+   "baslik": "5d. Donör LOO: İzmir",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.062259480893844366,
+     "p": 0.05119488051194881,
+     "alt": -0.000343414710984577,
+     "ust": 0.12065361653037811,
+     "yuzdelik": 97.45,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.0613317144170422,
+     "p": 0.25137486251374863,
+     "alt": -0.11848645395147317,
+     "ust": 0.04070444012212081,
+     "yuzdelik": 12.559999999999999,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_36": {
+   "baslik": "5d. Donör LOO: Kars",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06849918097312983,
+     "p": 0.0405959404059594,
+     "alt": 0.0026273519328202793,
+     "ust": 0.12519415431015213,
+     "yuzdelik": 97.98,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05438328306713427,
+     "p": 0.28317168283171684,
+     "alt": -0.11544903143292244,
+     "ust": 0.03813445878411068,
+     "yuzdelik": 14.149999999999999,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_37": {
+   "baslik": "5d. Donör LOO: Kastamonu",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06895443524178035,
+     "p": 0.0387961203879612,
+     "alt": 0.003348011845317897,
+     "ust": 0.12595552577966457,
+     "yuzdelik": 98.07000000000001,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05440269713130974,
+     "p": 0.283971602839716,
+     "alt": -0.11563189376415352,
+     "ust": 0.03842743523626713,
+     "yuzdelik": 14.19,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_39": {
+   "baslik": "5d. Donör LOO: Kırklareli",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06902524523450279,
+     "p": 0.0403959604039596,
+     "alt": 0.00290098905006983,
+     "ust": 0.12631171090717735,
+     "yuzdelik": 97.99,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05433558806082796,
+     "p": 0.28977102289771023,
+     "alt": -0.11622573298326216,
+     "ust": 0.03907576869393421,
+     "yuzdelik": 14.48,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_40": {
+   "baslik": "5d. Donör LOO: Kırşehir",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.0680612146293347,
+     "p": 0.046995300469953004,
+     "alt": 0.001097294430703083,
+     "ust": 0.12457995177864825,
+     "yuzdelik": 97.66,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05504995740042659,
+     "p": 0.275972402759724,
+     "alt": -0.11682385992986916,
+     "ust": 0.036717276002622395,
+     "yuzdelik": 13.79,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_41": {
+   "baslik": "5d. Donör LOO: Kocaeli",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06391588598253463,
+     "p": 0.0527947205279472,
+     "alt": -0.0004800392872692516,
+     "ust": 0.12504174043731064,
+     "yuzdelik": 97.37,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05320704339362194,
+     "p": 0.3397660233976602,
+     "alt": -0.12101560864560348,
+     "ust": 0.0440842406314492,
+     "yuzdelik": 16.98,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_42": {
+   "baslik": "5d. Donör LOO: Konya",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06757738087429324,
+     "p": 0.051594840515948405,
+     "alt": -0.0003100795134457768,
+     "ust": 0.1255283801126797,
+     "yuzdelik": 97.43,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05863376546218157,
+     "p": 0.21657834216578342,
+     "alt": -0.11801494642234335,
+     "ust": 0.03138206428973791,
+     "yuzdelik": 10.82,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_43": {
+   "baslik": "5d. Donör LOO: Kütahya",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.0675560403842215,
+     "p": 0.04939506049395061,
+     "alt": 0.00014589926937236264,
+     "ust": 0.12420951398721518,
+     "yuzdelik": 97.54,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05626831801203264,
+     "p": 0.25277472252774724,
+     "alt": -0.11854857256364587,
+     "ust": 0.036048244802666045,
+     "yuzdelik": 12.629999999999999,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_45": {
+   "baslik": "5d. Donör LOO: Manisa",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06414304554828573,
+     "p": 0.051394860513948606,
+     "alt": -0.00015904411624736992,
+     "ust": 0.11828559354619686,
+     "yuzdelik": 97.44,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.053876870735010574,
+     "p": 0.3113688631136886,
+     "alt": -0.11933054206995138,
+     "ust": 0.04311331844972563,
+     "yuzdelik": 15.559999999999999,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_48": {
+   "baslik": "5d. Donör LOO: Muğla",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06855379046516183,
+     "p": 0.0461953804619538,
+     "alt": 0.0012219610730663105,
+     "ust": 0.12621222436035623,
+     "yuzdelik": 97.7,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05508086619831315,
+     "p": 0.27377262273772623,
+     "alt": -0.11809042269533565,
+     "ust": 0.03944780811151577,
+     "yuzdelik": 13.68,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_50": {
+   "baslik": "5d. Donör LOO: Nevşehir",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06801366106533753,
+     "p": 0.04279572042795721,
+     "alt": 0.0019382671307589666,
+     "ust": 0.12417080007828785,
+     "yuzdelik": 97.87,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.0551794948998899,
+     "p": 0.25877412258774124,
+     "alt": -0.1165805289291235,
+     "ust": 0.0354961086665568,
+     "yuzdelik": 12.93,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_52": {
+   "baslik": "5d. Donör LOO: Ordu",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06863797590255039,
+     "p": 0.0395960403959604,
+     "alt": 0.002596134280756196,
+     "ust": 0.12550885424485958,
+     "yuzdelik": 98.03,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05470953362484775,
+     "p": 0.26917308269173085,
+     "alt": -0.11648457574254034,
+     "ust": 0.03772613885528141,
+     "yuzdelik": 13.450000000000001,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_53": {
+   "baslik": "5d. Donör LOO: Rize",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06846744141410835,
+     "p": 0.0395960403959604,
+     "alt": 0.002677850584713287,
+     "ust": 0.12519167530538727,
+     "yuzdelik": 98.03,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05465087052799361,
+     "p": 0.2685731426857314,
+     "alt": -0.11607389858044773,
+     "ust": 0.03768626661975989,
+     "yuzdelik": 13.420000000000002,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_54": {
+   "baslik": "5d. Donör LOO: Sakarya",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06838116791876114,
+     "p": 0.045995400459954004,
+     "alt": 0.0008166692072905934,
+     "ust": 0.12627082050430552,
+     "yuzdelik": 97.71,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.055724058142471986,
+     "p": 0.27077292270772924,
+     "alt": -0.11925581974505117,
+     "ust": 0.039242094599407515,
+     "yuzdelik": 13.530000000000001,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_55": {
+   "baslik": "5d. Donör LOO: Samsun",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06918006856788471,
+     "p": 0.035996400359964,
+     "alt": 0.0032258254200472486,
+     "ust": 0.126139040244714,
+     "yuzdelik": 98.21,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05469407286080766,
+     "p": 0.28017198280171984,
+     "alt": -0.1178139489086712,
+     "ust": 0.03911465984702035,
+     "yuzdelik": 14.000000000000002,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_56": {
+   "baslik": "5d. Donör LOO: Siirt",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06851634362631577,
+     "p": 0.0365963403659634,
+     "alt": 0.0028821881650192976,
+     "ust": 0.12510411958543216,
+     "yuzdelik": 98.18,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05470856746213733,
+     "p": 0.2743725627437256,
+     "alt": -0.11665686237778544,
+     "ust": 0.037236003319539565,
+     "yuzdelik": 13.71,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_57": {
+   "baslik": "5d. Donör LOO: Sinop",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06876251012933825,
+     "p": 0.034996500349965,
+     "alt": 0.0035052456989012604,
+     "ust": 0.12546089526235865,
+     "yuzdelik": 98.26,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05432168149068893,
+     "p": 0.27957204279572045,
+     "alt": -0.11613878026069661,
+     "ust": 0.038118249522157935,
+     "yuzdelik": 13.969999999999999,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_59": {
+   "baslik": "5d. Donör LOO: Tekirdağ",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.069391276340888,
+     "p": 0.04839516048395161,
+     "alt": 0.0004791905783663314,
+     "ust": 0.1271509497654992,
+     "yuzdelik": 97.59,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.06138922629513518,
+     "p": 0.16878312168783122,
+     "alt": -0.11864695166220364,
+     "ust": 0.02038519683845017,
+     "yuzdelik": 8.43,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_60": {
+   "baslik": "5d. Donör LOO: Tokat",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06831913439192548,
+     "p": 0.0385961403859614,
+     "alt": 0.0027714299671457165,
+     "ust": 0.12496101436426835,
+     "yuzdelik": 98.08,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05483501796160205,
+     "p": 0.27517248275172485,
+     "alt": -0.11651340564233922,
+     "ust": 0.0374398804331153,
+     "yuzdelik": 13.750000000000002,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_61": {
+   "baslik": "5d. Donör LOO: Trabzon",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06868327033450305,
+     "p": 0.036396360363963605,
+     "alt": 0.0030379714222885656,
+     "ust": 0.12548240648671719,
+     "yuzdelik": 98.19,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.054776443174087926,
+     "p": 0.27777222277772223,
+     "alt": -0.11678586191727935,
+     "ust": 0.03824265418871755,
+     "yuzdelik": 13.88,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_64": {
+   "baslik": "5d. Donör LOO: Uşak",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06844506589356479,
+     "p": 0.040195980401959805,
+     "alt": 0.0024726548190177333,
+     "ust": 0.1254945550093664,
+     "yuzdelik": 98.0,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.055087871933531804,
+     "p": 0.27477252274772523,
+     "alt": -0.11727833893595496,
+     "ust": 0.038009986640380466,
+     "yuzdelik": 13.73,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_65": {
+   "baslik": "5d. Donör LOO: Van",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06857274341030603,
+     "p": 0.0385961403859614,
+     "alt": 0.0033012186551385353,
+     "ust": 0.12535200624103626,
+     "yuzdelik": 98.08,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05477482144290487,
+     "p": 0.27417258274172585,
+     "alt": -0.116664189066357,
+     "ust": 0.037526703781303364,
+     "yuzdelik": 13.700000000000001,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_66": {
+   "baslik": "5d. Donör LOO: Yozgat",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06869864648457952,
+     "p": 0.037196280371962806,
+     "alt": 0.0037386095657808843,
+     "ust": 0.1254977210373962,
+     "yuzdelik": 98.15,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05408016574664626,
+     "p": 0.28617138286171384,
+     "alt": -0.11529026369253503,
+     "ust": 0.039037299707220335,
+     "yuzdelik": 14.299999999999999,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_67": {
+   "baslik": "5d. Donör LOO: Zonguldak",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.07203979573065478,
+     "p": 0.011198880111988802,
+     "alt": 0.013249016762718765,
+     "ust": 0.12641683602818654,
+     "yuzdelik": 99.45,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.0538367970792471,
+     "p": 0.3063693630636936,
+     "alt": -0.11885280543285594,
+     "ust": 0.04123216871569478,
+     "yuzdelik": 15.310000000000002,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_68": {
+   "baslik": "5d. Donör LOO: Aksaray",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.0685665881917629,
+     "p": 0.042995700429957005,
+     "alt": 0.002193244539417341,
+     "ust": 0.12512866633254105,
+     "yuzdelik": 97.86,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.054882574350907085,
+     "p": 0.2763723627637236,
+     "alt": -0.11818325243126883,
+     "ust": 0.03771002548081773,
+     "yuzdelik": 13.81,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_69": {
+   "baslik": "5d. Donör LOO: Bayburt",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06843460753667388,
+     "p": 0.041995800419958006,
+     "alt": 0.0023341154353969384,
+     "ust": 0.12444795929165811,
+     "yuzdelik": 97.91,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.0547871931903056,
+     "p": 0.2745725427457254,
+     "alt": -0.11766782650586957,
+     "ust": 0.03721972968786501,
+     "yuzdelik": 13.719999999999999,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_70": {
+   "baslik": "5d. Donör LOO: Karaman",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06800489217415252,
+     "p": 0.045795420457954206,
+     "alt": 0.0011299326436386148,
+     "ust": 0.1242000470233406,
+     "yuzdelik": 97.72,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05384019752104733,
+     "p": 0.288971102889711,
+     "alt": -0.11687091869922975,
+     "ust": 0.039867990649565165,
+     "yuzdelik": 14.44,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_71": {
+   "baslik": "5d. Donör LOO: Kırıkkale",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.0692827107239967,
+     "p": 0.035596440355964404,
+     "alt": 0.004256998025566644,
+     "ust": 0.12553450022915136,
+     "yuzdelik": 98.22999999999999,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.053784792892462144,
+     "p": 0.28657134286571345,
+     "alt": -0.115946366699023,
+     "ust": 0.039536463532264796,
+     "yuzdelik": 14.32,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_73": {
+   "baslik": "5d. Donör LOO: Şırnak",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06867353068261106,
+     "p": 0.0395960403959604,
+     "alt": 0.0031000189118141064,
+     "ust": 0.12528908472618736,
+     "yuzdelik": 98.03,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.0543423923415709,
+     "p": 0.276972302769723,
+     "alt": -0.11682675834221604,
+     "ust": 0.037796846454941746,
+     "yuzdelik": 13.84,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_74": {
+   "baslik": "5d. Donör LOO: Bartın",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06922876241101501,
+     "p": 0.037196280371962806,
+     "alt": 0.004174088432059395,
+     "ust": 0.12588724645887875,
+     "yuzdelik": 98.15,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05389810931249578,
+     "p": 0.2843715628437156,
+     "alt": -0.11625366722969573,
+     "ust": 0.03849061101547391,
+     "yuzdelik": 14.21,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_75": {
+   "baslik": "5d. Donör LOO: Ardahan",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06846588864286701,
+     "p": 0.0415958404159584,
+     "alt": 0.0026655011779709303,
+     "ust": 0.12472996263048095,
+     "yuzdelik": 97.92999999999999,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05462822418876415,
+     "p": 0.27017298270172985,
+     "alt": -0.1172104538099436,
+     "ust": 0.03697391549710637,
+     "yuzdelik": 13.5,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_76": {
+   "baslik": "5d. Donör LOO: Iğdır",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06852941993977356,
+     "p": 0.041195880411958805,
+     "alt": 0.002747801171090039,
+     "ust": 0.12487910150384643,
+     "yuzdelik": 97.95,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.054698810432199804,
+     "p": 0.26877312268773124,
+     "alt": -0.11738738061677592,
+     "ust": 0.036937583585463785,
+     "yuzdelik": 13.43,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_77": {
+   "baslik": "5d. Donör LOO: Yalova",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06851784702520614,
+     "p": 0.046995300469953004,
+     "alt": 0.001003572051974544,
+     "ust": 0.12553845841519687,
+     "yuzdelik": 97.66,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.056527635506783164,
+     "p": 0.2425757424257574,
+     "alt": -0.11968950285305008,
+     "ust": 0.03403710208047679,
+     "yuzdelik": 12.120000000000001,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_78": {
+   "baslik": "5d. Donör LOO: Karabük",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.0685410630105498,
+     "p": 0.045795420457954206,
+     "alt": 0.0019131450765379476,
+     "ust": 0.1253911155986252,
+     "yuzdelik": 97.72,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05523956575346775,
+     "p": 0.266973302669733,
+     "alt": -0.11907183059600863,
+     "ust": 0.03798178216384432,
+     "yuzdelik": 13.34,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  },
+  "dloo_81": {
+   "baslik": "5d. Donör LOO: Düzce",
+   "grup": "dloo",
+   "n_tedavi": 11,
+   "n_havuz": 59,
+   "tam_sayim": false,
+   "ri": {
+    "A": {
+     "theta": 0.06912119492343528,
+     "p": 0.0433956604339566,
+     "alt": 0.0024313174004343685,
+     "ust": 0.12610777647023655,
+     "yuzdelik": 97.84,
+     "R": 10000
+    },
+    "B": {
+     "theta": -0.05525720955245276,
+     "p": 0.26617338266173385,
+     "alt": -0.1194283069021147,
+     "ust": 0.03791305362147653,
+     "yuzdelik": 13.3,
+     "R": 10000
+    }
+   },
+   "durum": 4,
+   "cumle": "Ön dönem eğilim varsayımına bağlı, belirsiz"
+  }
+ }
+}
