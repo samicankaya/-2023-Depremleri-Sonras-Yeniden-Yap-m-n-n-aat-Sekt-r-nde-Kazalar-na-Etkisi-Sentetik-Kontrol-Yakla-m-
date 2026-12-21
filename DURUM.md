@@ -19,16 +19,17 @@
 - **Kullanıcı kararları (2026-12-21):** birincil kaza_g5p KALIR (§0'da tur 1 tahminleri dürüstçe beyan edilir);
   SDID (C) karar kuralından ÇIKAR, yalnız eşlik eden tahmin (kural A ∧ B); θ_W verisi (H-06) dondurmadan ÖNCE
   çıkarılır; Tablo 1.7 ön dönem tanısı dondurmadan ÖNCE yapılır. Teknik: A/B imputasyon (A ref 2022) birincil.
-## KALDIĞIMIZ YER (2026-12-21 22:50)
-- **Plan v1 DONDURULDU** (kullanıcı onayı 2026-12-21): `docs/on_analiz_plani_v1.md`, SHA `9f13c082…c219`
-  (`docs/on_analiz_plani_v1.sha256`), etiket `plan-v1` (push edildi). Sapmalar → `docs/sapmalar.md` (henüz yok).
-- `scripts/tahmin.py` (dondurma korumalı; `--kuru` sahte grup modu) sonuçtan ÖNCE commit edildi (52d78ab).
-- **Birincil sonuç** (`reports/sonuc_birincil.md`, commit 62c8999, push edilmedi): A +0,068 (p 0,040; aralık
-  [+0,003; +0,124]), B −0,055 (p 0,280), C +0,045 (p 0,093) → **durum 4 "ön dönem eğilim varsayımına bağlı,
-  belirsiz"**. Ön dönem eğilimi 0,054/yıl (%99,94). İkincillerde Holm sonrası anlamlı yok (en küçük 0,308).
-- **Şu an:** tur 3a sonuç denetimi (opus) çalışıyor → `reviews/tur3a_sonuc_denetimi.md`. Sonra push.
-- **Sırada:** §9 heterojenlik (Ağır-4/Orta-4 tam sayım C(60,4)=487.635) + §10 sağlamlık betiği; il bazında
-  betimsel tablo; ön dönem olay çalışması grafiği; makale bulguları.
+## KALDIĞIMIZ YER (2026-12-21 23:55)
+- **Plan v1 DONDURULDU** (2026-12-21): `docs/on_analiz_plani_v1.md`, SHA `9f13c082…c219`, etiket `plan-v1`.
+  Sapmalar `docs/sapmalar.md` #1–#5 (göç şoku tanımı, donör LOO RI, il başına θ çıktısı, eksik raporlama, keşifsel
+  eğilim regresyonu).
+- **Birincil** (`reports/sonuc_birincil.md`; tur 3a denetimi DOĞRULANDI, fark 2e-13; push edildi): A +0,068
+  (p 0,040), B −0,055 (p 0,280), C +0,045 → **durum 4 "ön dönem eğilim varsayımına bağlı, belirsiz"**. İkincillerde
+  Holm sonrası anlamlı yok. Şekiller `reports/sekil1_olay_calismasi.png`, `sekil2_karsi_olgusal.png`.
+- **Şu an:** `scripts/saglamlik.py` tam çalıştırma arka planda (log `data/interim/saglamlik_log.txt`; önbellek
+  `data/interim/saglamlik/`, yarıda kalırsa aynı komutla kaldığı yerden sürer). Sıra: ucuzlar → 60 donör LOO →
+  Hafif-3/Ağır-4/Orta-4 tam sayım. Bitince rapor `reports/sonuc_saglamlik.md` → denetim → commit/push.
+- **Sonra:** makale bulgular bölümü (durum 4 dürüst özeti: tur 3a raporu §4 önerisi), makale/ build güncelleme.
 - Sırada: kullanıcı kararları → plan v0.2 → kısa hakem turu → dondurma (v1 + SHA + etiket) → Faz 2 tahmin.
 
 ## Kullanıcının edinmeye çalıştığı veriler
