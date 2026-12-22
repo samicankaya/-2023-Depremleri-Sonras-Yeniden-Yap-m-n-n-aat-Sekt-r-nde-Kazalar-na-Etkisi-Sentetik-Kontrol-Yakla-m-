@@ -61,6 +61,7 @@ reviews/                      bağımsız uzman denetim raporları
 | TÜİK Yapı İzin İstatistikleri | yapı ruhsatı ve yapı kullanma izni (daire) | 81 il × 2010–2025 |
 | TÜİK İç Göç İstatistikleri | aldığı/verdiği/net göç, ADNKS nüfus | 81 il × 2022–2025 |
 | SBB deprem raporları (2023, 2026) | hasarlı konut, bina stoku, kurası çekilen afet konutu | 11 OHAL ili |
+| İl sınırları GeoJSON (Turhan, tr-geojson; OpenStreetMap, ODbL) | iller arası komşuluk (`komsu1`) | 81 il |
 
 ## Temel tasarım kararları
 
@@ -80,3 +81,12 @@ reviews/                      bağımsız uzman denetim raporları
 - 2023 göç şoku (Hatay −79‰, Malatya −88‰) oran paydasını kaydırır.
 - Meslek hastalığının %10–30'u ile atanamıyor → `mh` il düzeyinde zayıf.
 - 2025 tablolarında NACE Rev.2.1'e geçiş (inşaat 41–43 kodları korunuyor).
+
+## Lisans
+
+- **Kod** (`src/`, `scripts/`, `tests/`): [MIT](LICENSE).
+- **Kod dışı içerik** (işlenmiş veri `data/processed/`, `docs/`, `reports/`, `reviews/`, bu README):
+  [CC BY 4.0](LICENSE-data). Kullanırken atıf: Çankaya, S. ve Biçer, B. Ö. (2026), bu depo.
+- **Üçüncü taraf verileri:** işlenmiş veriler SGK, TÜİK, Eurostat ve SBB istatistiklerinden türetilmiştir; bu
+  kurumların kullanım koşulları geçerlidir. `komsu1` değişkeni OpenStreetMap verisinden üretilmiş il sınırlarından
+  türetilmiştir: © OpenStreetMap katkıcıları, [ODbL](https://opendatacommons.org/licenses/odbl/).
