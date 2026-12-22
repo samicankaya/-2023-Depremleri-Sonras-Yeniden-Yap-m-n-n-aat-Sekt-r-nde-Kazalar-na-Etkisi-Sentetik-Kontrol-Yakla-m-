@@ -41,11 +41,12 @@
 - Alan yazını paragrafı yazıldı (Giriş 3. paragraf): Toyosawa vd. 2011, Hino 2010, Itoh vd. 2013, Delp vd. 2009,
   Kalkan ve Gerdan 2025 — hepsinin özeti/ilk sayfası okundu; İSİG raporlarına erişilemedi, atıf yok.
 
-**Kalan:** depo lisansı kararı; Geliş/Kabul tarihleri dergide.
+**Lisans (2026-12-22):** kod MIT (`LICENSE`), kod dışı içerik CC BY 4.0 (`LICENSE-data`), OSM/ODbL notu README'de.
+**Kalan:** Geliş/Kabul tarihleri dergide.
 Yorum yasakları (metin bunlara uyuyor): A'nın p 0,04'ü "etki var" değil; B'nin işareti "azalma" değil; ML orman
 "etkiyi dışladı" değil.
 
-**Küçük teknik borç:** A-04 nace_rev_b1 sabit kodlu; H-19 sözlük notu (ESAW g4+g5p); depo lisansı kararı.
+**Küçük teknik borç:** A-04 nace_rev_b1 sabit kodlu; H-19 sözlük notu (ESAW g4+g5p).
 
 ## Kullanıcının edinmeye çalıştığı veriler
 1. SGK: il × NACE × yıl (2017–2025) kaza (5+ gün) ve ölüm. 2. SGK: il × ay (2022–2024) kaza ve ölüm.
