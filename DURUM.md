@@ -29,6 +29,7 @@
   geçmişe çevrildi, Tablo 5 (A/B/C + 3 ML), Şekil 2 (gözlenen + A/B/ML karşı-olgusal, `makale/sekil_makale.py`, 300 dpi),
   Tablo 6 (ikinciller), heterojenlik/sağlamlık, Tartışma, Sonuç, YZ beyanı (analiz + denetimler eklendi).
   Tablo 2: 130 test, tur 2 11.375 hücre 0 fark.
+- İl sınırları atfı düzeltildi: Turhan (2022), tr-geojson, OSM/ODbL (`data/raw/external/geo/KAYNAK.md`).
 - Yeni kaynaklar (künyeler Crossref/JMLR'den doğrulandı): Borusyak vd. 2024, Breiman 2001, Holm 1979, Pedregosa vd. 2011.
 - Yazar bilgisi `makale/yazar.json`'da (kullanıcının .docx'e elle girdiği bölüm + e-posta; build.py okuyor).
 - Çıktı: `Downloads/KSU-JES-deprem-isg-makale.docx` ve `.pdf` (12 sayfa; her sayfa render edilip kontrol edildi:
@@ -38,7 +39,7 @@
   (.venv'de python-docx yok).
 
 **Kalan (yazar işi):** Giriş'teki sarı yer tutucu — afet sonrası yeniden yapım ve İSG alan yazını, yazarın OKUDUĞU
-kaynaklarla; OpenStreetMap kaynağına indirme adresi/tarihi; depo lisansı kararı; Geliş/Kabul tarihleri dergide.
+kaynaklarla; depo lisansı kararı; Geliş/Kabul tarihleri dergide.
 Yorum yasakları (metin bunlara uyuyor): A'nın p 0,04'ü "etki var" değil; B'nin işareti "azalma" değil; ML orman
 "etkiyi dışladı" değil.
 
