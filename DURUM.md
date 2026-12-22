@@ -43,6 +43,9 @@
 
 - Makaleye Tablo 6 eklendi (ML öğrenicilerinin LOO-CV RMSE, göreli RMSE, MDE, zamanda plasebo, θ_T); ikincil
   sonuçlar Tablo 7 oldu; "%3 düşük" (MSE) → RMSE'de %1,5 düzeltildi. Makale 12 sayfa.
+- Baştan sona kontrol (2026-12-22 15:50): GİRİŞ başlığı (Python upper → GIRIŞ) düzeltildi; Eurostat/TÜİK 2026
+  atıfı eklendi; zamanda plasebo cümlesi (+0,030…+0,069), Spearman ifadesi, 17 özellik listesi, EN özet "their"
+  düzeltildi. EN özet tam 200 kelime — bir kelime daha eklenmez.
 - SGK bilgi edinme başvurusu hazır (Downloads: SGK-bilgi-edinme-basvurusu.pdf + Ek-2_SGK_talep_tablolari.xlsx).
 **Lisans (2026-12-22):** kod MIT (`LICENSE`), kod dışı içerik CC BY 4.0 (`LICENSE-data`), OSM/ODbL notu README'de.
 **Kalan:** Geliş/Kabul tarihleri dergide.
