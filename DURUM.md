@@ -38,8 +38,10 @@
   `python build.py ~/Downloads/KSU-JES-Sablon.docx <çıktı.docx> sekil1.png` ve `python render.py <çıktı.docx>`
   (.venv'de python-docx yok).
 
-**Kalan (yazar işi):** Giriş'teki sarı yer tutucu — afet sonrası yeniden yapım ve İSG alan yazını, yazarın OKUDUĞU
-kaynaklarla; depo lisansı kararı; Geliş/Kabul tarihleri dergide.
+- Alan yazını paragrafı yazıldı (Giriş 3. paragraf): Toyosawa vd. 2011, Hino 2010, Itoh vd. 2013, Delp vd. 2009,
+  Kalkan ve Gerdan 2025 — hepsinin özeti/ilk sayfası okundu; İSİG raporlarına erişilemedi, atıf yok.
+
+**Kalan:** depo lisansı kararı; Geliş/Kabul tarihleri dergide.
 Yorum yasakları (metin bunlara uyuyor): A'nın p 0,04'ü "etki var" değil; B'nin işareti "azalma" değil; ML orman
 "etkiyi dışladı" değil.
 
