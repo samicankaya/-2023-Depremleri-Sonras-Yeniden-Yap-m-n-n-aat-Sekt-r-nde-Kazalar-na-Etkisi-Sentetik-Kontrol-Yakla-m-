@@ -41,6 +41,9 @@
 - Alan yazını paragrafı yazıldı (Giriş 3. paragraf): Toyosawa vd. 2011, Hino 2010, Itoh vd. 2013, Delp vd. 2009,
   Kalkan ve Gerdan 2025 — hepsinin özeti/ilk sayfası okundu; İSİG raporlarına erişilemedi, atıf yok.
 
+- Makaleye Tablo 6 eklendi (ML öğrenicilerinin LOO-CV RMSE, göreli RMSE, MDE, zamanda plasebo, θ_T); ikincil
+  sonuçlar Tablo 7 oldu; "%3 düşük" (MSE) → RMSE'de %1,5 düzeltildi. Makale 12 sayfa.
+- SGK bilgi edinme başvurusu hazır (Downloads: SGK-bilgi-edinme-basvurusu.pdf + Ek-2_SGK_talep_tablolari.xlsx).
 **Lisans (2026-12-22):** kod MIT (`LICENSE`), kod dışı içerik CC BY 4.0 (`LICENSE-data`), OSM/ODbL notu README'de.
 **Kalan:** Geliş/Kabul tarihleri dergide.
 Yorum yasakları (metin bunlara uyuyor): A'nın p 0,04'ü "etki var" değil; B'nin işareti "azalma" değil; ML orman
