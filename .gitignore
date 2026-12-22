@@ -9,3 +9,6 @@ data/raw/**/*.pdf
 data/raw/**/*.json
 data/processed/*.parquet
 data/interim/
+
+# makale taslağı ve yerel yazar bilgisi (git dışı)
+makale/

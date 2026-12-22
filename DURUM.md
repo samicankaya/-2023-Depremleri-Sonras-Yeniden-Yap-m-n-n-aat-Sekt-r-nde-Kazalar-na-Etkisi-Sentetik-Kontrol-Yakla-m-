@@ -19,33 +19,28 @@
 - **Kullanıcı kararları (2026-12-21):** birincil kaza_g5p KALIR (§0'da tur 1 tahminleri dürüstçe beyan edilir);
   SDID (C) karar kuralından ÇIKAR, yalnız eşlik eden tahmin (kural A ∧ B); θ_W verisi (H-06) dondurmadan ÖNCE
   çıkarılır; Tablo 1.7 ön dönem tanısı dondurmadan ÖNCE yapılır. Teknik: A/B imputasyon (A ref 2022) birincil.
-## KALDIĞIMIZ YER (2026-12-22 08:15) — ANALİZ BİTTİ, SIRADA MAKALE
-**Devam etmek için:** bu bölümü ve `reports/bulgular_ozeti.md`'yi oku; sonra aşağıdaki "Sıradaki iş"ten başla.
+## KALDIĞIMIZ YER (2026-12-22 12:45) — MAKALE TASLAĞI DOLDURULDU
+**Devam etmek için:** bu bölümü oku. Analiz sonuçları `reports/bulgular_ozeti.md`'de (değişmedi; son analiz commit'i 03ca27c).
 
-**Bitenler (hepsi GitHub'da, son commit 03ca27c; yerel = origin):**
-- Plan v1 (`plan-v1`) ve ML eki (`plan-v1-ek-ml`) donduruldu ve koşuldu. Kullanıcı kararı: "proje ML'in dışına
-  çıkmamalı" → ML karşı-olgusalı projenin parçası; birincil karar kuralı (A ∧ B) değişmedi.
-- Birincil: **durum 4 "ön dönem eğilim varsayımına bağlı, belirsiz"** (A +0,068 [+0,003; +0,124] p 0,040;
-  B −0,055 p 0,28; SDID +0,045). İkincillerde Holm sonrası anlamlı yok. 30+ sağlamlık sürümü durum 4.
-  Ağır-4 A ≈ 0; Orta-4 A'yı Gaziantep sürüklüyor.
-- ML: orman +0,042 p 0,21 ("etki saptanamadı"), ama eşdeğer CV başarısındaki ortalama/lasso +0,064/+0,065 p 0,03
-  → sonuç öğreniciye duyarlı; ML A'dan bağımsız kanıt değil (corr 0,97; zamanda plasebo +0,068).
-- Üç bağımsız opus denetimi DOĞRULANDI: `reviews/tur3a_*`, `tur3b_*`, `tur3c_*`. Bulguları işlendi; sapmalar #1–#9.
-- Sağlamlık dağılımları temiz önbellekten yeniden üretildi (1.654 sayı birebir aynı). 130 test geçiyor.
-- Çıktılar: `reports/bulgular_ozeti.md` (önerilen makale özeti §6), `sonuc_birincil.md`, `sonuc_saglamlik.md`,
-  `sonuc_ml.md`, şekiller `reports/sekil1_olay_calismasi.png`, `reports/sekil2_karsi_olgusal.png`.
-- SGK veri talep mektubu kullanıcıya verildi (2026-12-22); veri gelirse plan §12'ye göre ek analiz.
+**Makale (KSU-JES), kullanıcı 2026-12-22'de "makaleye devam" dedi; yapıldı:**
+- `makale/build.py` (git DIŞI; `makale/` .gitignore'da) yeniden yazıldı: Öz/Abstract sonuçla (171 / 197 sözcük, sınır 200),
+  anahtar kelimeler (5), yöntem dondurulmuş plana uyduruldu (Poisson imputasyon A/B Eşitlik 1–2, θ Eşitlik 3, E_std 4,
+  ML Eşitlik 5; A ∧ B karar kuralı; C eşlik eden; "Analiz Planı ve Beyan" alt bölümü §0 beyanıyla), gelecek zamanlar
+  geçmişe çevrildi, Tablo 5 (A/B/C + 3 ML), Şekil 2 (gözlenen + A/B/ML karşı-olgusal, `makale/sekil_makale.py`, 300 dpi),
+  Tablo 6 (ikinciller), heterojenlik/sağlamlık, Tartışma, Sonuç, YZ beyanı (analiz + denetimler eklendi).
+  Tablo 2: 130 test, tur 2 11.375 hücre 0 fark.
+- Yeni kaynaklar (künyeler Crossref/JMLR'den doğrulandı): Borusyak vd. 2024, Breiman 2001, Holm 1979, Pedregosa vd. 2011.
+- Yazar bilgisi `makale/yazar.json`'da (kullanıcının .docx'e elle girdiği bölüm + e-posta; build.py okuyor).
+- Çıktı: `Downloads/KSU-JES-deprem-isg-makale.docx` ve `.pdf` (12 sayfa; her sayfa render edilip kontrol edildi:
+  tablo notları tabloyla, Şekil 1/Tablo 5 boşlukları metinle dolduruldu). Eski sürüm `makale/eski/`.
+- Yeniden üretim: `cd makale && ../.venv/Scripts/python sekil_makale.py` (şekil), sonra SİSTEM python'u ile
+  `python build.py ~/Downloads/KSU-JES-Sablon.docx <çıktı.docx> sekil1.png` ve `python render.py <çıktı.docx>`
+  (.venv'de python-docx yok).
 
-**Sıradaki iş — makale (KSU-JES), `makale/build.py` (git DIŞI, commit etme):**
-- Kullanıcı "şimdilik bırak" demişti; kullanıcı açıkça "makaleye devam" demeden başlama.
-- Doldurulacak yer tutucular: Öz/Abstract'taki [[birincil sonuç]] cümlesi; "Nedensel Etki Tahminleri" alt bölümü
-  ve Tablo 5 (A/B/C + ML satırı); Tartışma 1. paragraf; Sonuç paragrafı; yöntem kısmındaki "yapılacaktır /
-  dondurulacak" gelecek zaman ifadeleri geçmiş zamana; ML yöntemi alt bölümü eklenecek; sağlamlık/heterojenlik
-  paragrafı (`reviews/tur3b_*` §4), ML paragrafı (`reviews/tur3c_*` §5), özet (`bulgular_ozeti.md` §6);
-  Şekil 2 (olay çalışması) eklenebilir. Panel kontrol/test sayıları (357/89) güncellenmeli (şimdi 130 test).
-- Kullanıcıdan gerekenler: e-posta (gizli; yer tutucu [e-posta] kalsın), bölüm adları (Sami ve Berkay), lisans.
-- Yorum yasakları: A'nın p 0,04'ü "etki var" diye, B'nin negatif işareti "azalma" diye, ML orman sonucu
-  "ML etkiyi dışladı" diye sunulamaz. Yapay zeka katkı beyanı korunur.
+**Kalan (yazar işi):** Giriş'teki sarı yer tutucu — afet sonrası yeniden yapım ve İSG alan yazını, yazarın OKUDUĞU
+kaynaklarla; OpenStreetMap kaynağına indirme adresi/tarihi; depo lisansı kararı; Geliş/Kabul tarihleri dergide.
+Yorum yasakları (metin bunlara uyuyor): A'nın p 0,04'ü "etki var" değil; B'nin işareti "azalma" değil; ML orman
+"etkiyi dışladı" değil.
 
 **Küçük teknik borç:** A-04 nace_rev_b1 sabit kodlu; H-19 sözlük notu (ESAW g4+g5p); depo lisansı kararı.
 
