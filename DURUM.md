@@ -19,17 +19,35 @@
 - **Kullanıcı kararları (2026-12-21):** birincil kaza_g5p KALIR (§0'da tur 1 tahminleri dürüstçe beyan edilir);
   SDID (C) karar kuralından ÇIKAR, yalnız eşlik eden tahmin (kural A ∧ B); θ_W verisi (H-06) dondurmadan ÖNCE
   çıkarılır; Tablo 1.7 ön dönem tanısı dondurmadan ÖNCE yapılır. Teknik: A/B imputasyon (A ref 2022) birincil.
-## KALDIĞIMIZ YER (2026-12-22 02:00)
-- **Plan v1** (`plan-v1`) + **ML eki** (`plan-v1-ek-ml`, kullanıcı: "proje ML'in dışına çıkmamalı") donduruldu, push.
-- **Sonuçlar (hepsi bağımsız denetimle DOĞRULANDI, tur 3a/3b):** birincil durum 4 (A +0,068 p 0,040; B −0,055);
-  ikincillerde Holm sonrası anlamlı yok; 30+ sağlamlık sürümü durum 4; Ağır-4 A ≈ 0; ML (orman) +0,042 p 0,21
-  "etki saptanamadı", corr(ML, A) 0,97, ML zamanda plasebo +0,068. Sapmalar #1–#8.
-- Özet: `reports/bulgular_ozeti.md` (makale özeti önerisi §6). Şekiller `reports/sekil1/2*.png`.
-- Tur 3b/3c bulguları işlendi; sağlamlık dağılımları temiz önbellekten yeniden üretildi (1.654 sayı birebir aynı).
-  Tur 3c P0: ML "etki saptanamadı" yalnız ormana özgü (ortalama/lasso p 0,03) → özet ve ML raporu düzeltildi (sapma #9).
-- **Sonra:** makale (KSU-JES) bulgular/yöntem/tartışma; kullanıcıdan e-posta, bölüm adları, lisans; SGK talep metni
-  kullanıcıya verildi (2026-12-22).
-- Sırada: kullanıcı kararları → plan v0.2 → kısa hakem turu → dondurma (v1 + SHA + etiket) → Faz 2 tahmin.
+## KALDIĞIMIZ YER (2026-12-22 08:15) — ANALİZ BİTTİ, SIRADA MAKALE
+**Devam etmek için:** bu bölümü ve `reports/bulgular_ozeti.md`'yi oku; sonra aşağıdaki "Sıradaki iş"ten başla.
+
+**Bitenler (hepsi GitHub'da, son commit 03ca27c; yerel = origin):**
+- Plan v1 (`plan-v1`) ve ML eki (`plan-v1-ek-ml`) donduruldu ve koşuldu. Kullanıcı kararı: "proje ML'in dışına
+  çıkmamalı" → ML karşı-olgusalı projenin parçası; birincil karar kuralı (A ∧ B) değişmedi.
+- Birincil: **durum 4 "ön dönem eğilim varsayımına bağlı, belirsiz"** (A +0,068 [+0,003; +0,124] p 0,040;
+  B −0,055 p 0,28; SDID +0,045). İkincillerde Holm sonrası anlamlı yok. 30+ sağlamlık sürümü durum 4.
+  Ağır-4 A ≈ 0; Orta-4 A'yı Gaziantep sürüklüyor.
+- ML: orman +0,042 p 0,21 ("etki saptanamadı"), ama eşdeğer CV başarısındaki ortalama/lasso +0,064/+0,065 p 0,03
+  → sonuç öğreniciye duyarlı; ML A'dan bağımsız kanıt değil (corr 0,97; zamanda plasebo +0,068).
+- Üç bağımsız opus denetimi DOĞRULANDI: `reviews/tur3a_*`, `tur3b_*`, `tur3c_*`. Bulguları işlendi; sapmalar #1–#9.
+- Sağlamlık dağılımları temiz önbellekten yeniden üretildi (1.654 sayı birebir aynı). 130 test geçiyor.
+- Çıktılar: `reports/bulgular_ozeti.md` (önerilen makale özeti §6), `sonuc_birincil.md`, `sonuc_saglamlik.md`,
+  `sonuc_ml.md`, şekiller `reports/sekil1_olay_calismasi.png`, `reports/sekil2_karsi_olgusal.png`.
+- SGK veri talep mektubu kullanıcıya verildi (2026-12-22); veri gelirse plan §12'ye göre ek analiz.
+
+**Sıradaki iş — makale (KSU-JES), `makale/build.py` (git DIŞI, commit etme):**
+- Kullanıcı "şimdilik bırak" demişti; kullanıcı açıkça "makaleye devam" demeden başlama.
+- Doldurulacak yer tutucular: Öz/Abstract'taki [[birincil sonuç]] cümlesi; "Nedensel Etki Tahminleri" alt bölümü
+  ve Tablo 5 (A/B/C + ML satırı); Tartışma 1. paragraf; Sonuç paragrafı; yöntem kısmındaki "yapılacaktır /
+  dondurulacak" gelecek zaman ifadeleri geçmiş zamana; ML yöntemi alt bölümü eklenecek; sağlamlık/heterojenlik
+  paragrafı (`reviews/tur3b_*` §4), ML paragrafı (`reviews/tur3c_*` §5), özet (`bulgular_ozeti.md` §6);
+  Şekil 2 (olay çalışması) eklenebilir. Panel kontrol/test sayıları (357/89) güncellenmeli (şimdi 130 test).
+- Kullanıcıdan gerekenler: e-posta (gizli; yer tutucu [e-posta] kalsın), bölüm adları (Sami ve Berkay), lisans.
+- Yorum yasakları: A'nın p 0,04'ü "etki var" diye, B'nin negatif işareti "azalma" diye, ML orman sonucu
+  "ML etkiyi dışladı" diye sunulamaz. Yapay zeka katkı beyanı korunur.
+
+**Küçük teknik borç:** A-04 nace_rev_b1 sabit kodlu; H-19 sözlük notu (ESAW g4+g5p); depo lisansı kararı.
 
 ## Kullanıcının edinmeye çalıştığı veriler
 1. SGK: il × NACE × yıl (2017–2025) kaza (5+ gün) ve ölüm. 2. SGK: il × ay (2022–2024) kaza ve ölüm.
