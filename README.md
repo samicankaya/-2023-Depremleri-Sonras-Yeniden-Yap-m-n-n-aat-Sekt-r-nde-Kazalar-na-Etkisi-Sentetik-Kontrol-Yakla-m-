@@ -2,15 +2,27 @@
 
 *Sentetik Fark-içinde-Farklar ve Poisson Olay Çalışması*
 
-**Araştırma sorusu.** 6 Şubat 2023 depremlerinden etkilenen 11 ilde (Deprem-11) 2024–2025 yıllarında ciddi iş
+**Araştırma sorusu.** 6 Şubat 2023 depremlerinden etkilenen 11 ilde (deprem bölgesi) 2024–2025 yıllarında ciddi iş
 kazası hızı (5+ gün iş göremezlik), "deprem olmasaydı" karşı-olgusal düzeyine göre ne kadar değişti? Değişimin ne
 kadarı sektör bileşiminden (inşaatın payının artması), ne kadarı sektör içi riskten geliyor?
 
 **Yöntem.** Poisson sabit etkiler olay çalışması, sentetik fark-içinde-farklar (SDID) ve randomizasyon çıkarımı;
-ön dönem eğilimine karşı önceden belirlenmiş yorum kuralı. Analiz planı: [`docs/on_analiz_plani.md`](docs/on_analiz_plani.md)
-(taslak; ilk tahminden önce dondurulacak). Genel çalışma planı: [`docs/proje_plani.md`](docs/proje_plani.md).
+ön dönem eğilimine karşı önceden belirlenmiş yorum kuralı; karşılaştırma illerinden öğrenen makine öğrenmesi
+karşı-olgusalı. Dondurulmuş analiz planı: [`docs/on_analiz_plani_v1.md`](docs/on_analiz_plani_v1.md) (etiket `plan-v1`)
+ve ML eki [`docs/on_analiz_plani_v1_ek_ml.md`](docs/on_analiz_plani_v1_ek_ml.md) (etiket `plan-v1-ek-ml`); plandan
+sapmalar [`docs/sapmalar.md`](docs/sapmalar.md). Özet sonuçlar: [`reports/bulgular_ozeti.md`](reports/bulgular_ozeti.md).
+Genel çalışma planı: [`docs/proje_plani.md`](docs/proje_plani.md).
 
-**Denetim.** Her aşama bağımsız istatistik uzmanı ajanlar (resmî istatistik, nedensel çıkarım, kod) ve bir hakem
+**ML tahmin modülü (keşifsel, plan dışı).** İl bazında ciddi iş kazası sayısının 2026/2027 tahmini
+(`scripts/tahmin_2027.py`, [`reports/tahmin_2027.md`](reports/tahmin_2027.md)) ve aynı modelle deprem bölgesi için
+"deprem olmasaydı" sayıları (`scripts/deprem_olmasaydi.py`, [`reports/deprem_olmasaydi.md`](reports/deprem_olmasaydi.md));
+ortak kod `src/deprem_isg/sayi_tahmin.py`. Keşifsel duyarlılık ve güç hesapları: `scripts/kesif_payda_esaw.py`,
+`scripts/kesif_guc_kalicilik.py`.
+
+**Adlandırma.** Metinlerde "deprem bölgesi" = depremden etkilenen 11 il (kodda `deprem11`; dondurulmuş plan ve
+denetim raporlarında "Deprem-11").
+
+**Denetim.** Her aşama ayrı YZ oturumlarında çalışan denetçiler (resmî istatistik, nedensel çıkarım, kod) ve bir hakem
 tarafından denetlenir; raporlar [`reviews/`](reviews/) klasöründe.
 
 ## Hızlı başlangıç
@@ -69,7 +81,7 @@ reviews/                      bağımsız uzman denetim raporları
 2. **Nüfus hizalaması:** Eurostat 1 Ocak (t+1) = TÜİK yıl sonu (t); örtüşen il-yıllarda birebir doğrulandı.
 3. **Sayfa bulma:** SGK tablo numaraları yıla göre değiştiği için sayfalar başlık metniyle bulunur; sütun etiketleri her okumada doğrulanır.
 4. **Toplam bütünlüğü:** Σ il + ile atanmamış satırlar = SGK "Toplam" satırı (her tablo, her yıl).
-5. **Tedavi:** Deprem-11 (`deprem11`); resmî OHAL-10 (CK 6785, Elazığ yok) sağlamlık. Sonrası 2023–2025; 2023 akut faz ayrı.
+5. **Tedavi:** deprem bölgesi (`deprem11`); resmî OHAL-10 (CK 6785, Elazığ yok) sağlamlık. Sonrası 2023–2025; 2023 akut faz ayrı.
 6. **Payda serisi:** güncel yıllığın revize Tablo 1.10'u (2016 yıllık değeri stajyer/kursiyer içeriyordu).
 7. **Kırılmalar işaretli:** 2018 iş göremezlik süresi kırılımı (`siddet_kirilim`), 2025 NACE Rev.2.1 (`nace_rev_b1`).
 

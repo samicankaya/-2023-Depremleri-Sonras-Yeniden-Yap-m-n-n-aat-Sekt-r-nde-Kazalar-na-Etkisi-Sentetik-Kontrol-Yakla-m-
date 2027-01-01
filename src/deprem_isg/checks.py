@@ -99,7 +99,7 @@ def run_checks(df: pd.DataFrame, log: ParseLog) -> dict:
     nat["olum_100k"] = nat.olum / nat.sigortali * 1e5
     nat["insaat_payi_%"] = nat.insaat_sigortali / nat.sigortali * 100
     nat["g5p_payi_%"] = nat.kaza_g5p / nat.kaza * 100      # 2018 kırılımı burada görünür
-    grp = df.assign(grup=np.select([df.deprem11 == 1, df.komsu1 == 1], ["Deprem-11", "Komşu-10"], "Donör-60"))
+    grp = df.assign(grup=np.select([df.deprem11 == 1, df.komsu1 == 1], ["Deprem bölgesi", "Komşu-10"], "Donör-60"))
     grp = grp.groupby(["grup", "yil"])[
         ["kaza", "olum", "kaza_g5p", "sigortali", "insaat_sigortali"]].sum()
     grp["kaza_100k"] = grp.kaza / grp.sigortali * 1e5
@@ -149,7 +149,7 @@ def report_md(df: pd.DataFrame, log: ParseLog, chk: dict, meta: dict) -> str:
     ua = pf[pf.kontrol.str.startswith("ile atanmamış hacim")]
     L += [_md_table(ua[["yil", "tablo", "kontrol", "detay"]]) if len(ua) else "_Yok._", ""]
     L += ["## 4. Ulusal seriler (Σ 81 il)", "", _md_table(chk["ulusal"].reset_index()), ""]
-    L += ["## 5. Gruplar: Deprem-11 (tedavi), Komşu-10 (birinci halka), Donör-60", "", _md_table(chk["grup"].reset_index()), ""]
+    L += ["## 5. Gruplar: Deprem bölgesi (tedavi), Komşu-10 (birinci halka), Donör-60", "", _md_table(chk["grup"].reset_index()), ""]
     L += ["## 6. Aykırı yıl-yıl sıçramalar (≥2× veya ≤½; max(önceki, şimdiki) ≥ taban)", "",
           "Tabanlar: " + ", ".join(f"`{k}` ≥ {v}" for k, v in OUTLIER_BASES.items()) +
           ". Sıra: değişken, OHAL önce, |z| büyükten küçüğe. |z| < 2 olan ölüm sıçramaları büyük olasılıkla "

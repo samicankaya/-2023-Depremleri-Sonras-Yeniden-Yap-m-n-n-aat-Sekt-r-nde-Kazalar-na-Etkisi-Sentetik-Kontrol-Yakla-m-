@@ -8,7 +8,7 @@
 
 ## 1. Ana bulgu: sonuç ön dönem eğilim varsayımına bağlı ve belirsiz
 
-Deprem-11 illerinde 2024–2025'te ciddi iş kazası hızının (5+ gün iş göremezlik, 4/1-a zorunlu sigortalı başına)
+Deprem bölgesindeki illerde 2024–2025'te ciddi iş kazası hızının (5+ gün iş göremezlik, 4/1-a zorunlu sigortalı başına)
 deprem olmasaydı beklenecek düzeye göre nasıl değiştiğini, tahminden önce dondurulmuş bir planda belirlenen iki
 karşı-olgusal kestiriciyle ölçtük.
 
@@ -24,7 +24,7 @@ karşı-olgusal kestiriciyle ölçtük.
 farklı işaret veriyor. Veriler, yeniden yapımın ciddi iş kazası hızını artırdığını da azalttığını da güvenilir
 biçimde göstermiyor.
 
-**Neden?** Deprem-11'de ciddi kaza hızı depremden önce de karşılaştırma illerine göre yılda ≈ %5,5 daha hızlı
+**Neden?** Deprem bölgesinde ciddi kaza hızı depremden önce de karşılaştırma illerine göre yılda ≈ %5,5 daha hızlı
 artıyordu (0,054 log/yıl). Bu eğilim, rastgele seçilmiş 11'li donör gruplarının %99,9'undan büyüktür (Şekil 1). Sonucun
 yönü, bu göreli artışın 2023 sonrasında sürüp sürmediğine bağlıdır:
 
@@ -34,11 +34,14 @@ yönü, bu göreli artışın 2023 sonrasında sürüp sürmediğine bağlıdır
   sunulamaz.
 - B artışın 2,5 yıl daha doğrusal sürdüğünü varsayar. Donör illerde ön dönem eğilimi 2024–25'e tam doğrusal
   taşınmaz (eğim katsayısı 0,30 ve 0,05, SE 0,26 ve 0,45; tam kalıcılıkta 2 ve 3); kısmi kalıcılık reddedilemez ve
-  Deprem-11'in eğilimi donörlerin tipik aralığının dışındadır. Eğilimli ama etkisiz gruplarda B'nin beklenen değeri
+  Deprem bölgesinin eğilimi donörlerin tipik aralığının dışındadır. Eğilimli ama etkisiz gruplarda B'nin beklenen değeri
   negatiftir (keşifsel, sapma #5). B'nin negatif işareti "azalma" diye okunamaz.
 - Beş ön dönem yılı, eğilimin kalıcılığını ayırt etmeye yetmez.
 
-**Güç.** Tasarım, karar kuralıyla ciddi kazadaki ≈ %12'nin altındaki bir artışı %80 olasılıkla saptayamaz (MDE 0,114).
+**Güç.** Değiştirilebilirlik altında karar kuralı ciddi kazadaki ≈ %12'nin altındaki bir artışı %80 olasılıkla
+saptayamaz (MDE 0,114). Ön dönem eğilimi hesaba katıldığında eşik eğilimin kalıcılığına bağlıdır: tam kalıcılıkta
+≈ %10, karşılaştırma illerinde gözlenen kalıcılıkta (≈ ⅓) ≈ %20, kalıcılık yoksa ≈ %25. Gözlenen durum 4, kalıcılıktan
+bağımsız olarak ≈ %22'nin üstündeki artışlarla bağdaşmaz (keşifsel; sapma #11, `reports/kesif_guc_kalicilik.md`).
 
 ## 2. Makine öğrenmesi karşı-olgusalı
 
@@ -58,8 +61,8 @@ tahmini hesaplanmadan önce donduruldu (sapma #7).
   +0,064 ve +0,065 (p 0,030 ve 0,034) verir. Ormanı bunlardan ayıran −0,022'lik düzeltme, deprem bölgesinin özellik
   profiline (düşük gelir, yüksek stajyer–çırak payı, hızlı artan ön dönem kaza hızı) dayanan bir dışdeğerlemedir. Bu
   büyüklükte bir düzeltme plasebo gruplarında görülmedi ve tedavi öncesi dönemde doğrulanamadı.
-- **ML zamanda plasebosu:** Tedavi öncesi sahte testte bütün öğreniciler Deprem-11'in 2021–22 göreli artışını
-  ≈ +0,068 log ıskaladı (p 0,19). ML, Deprem-11'e özgü ön dönem artışını öngöremiyor.
+- **ML zamanda plasebosu:** Tedavi öncesi sahte testte bütün öğreniciler deprem bölgesinin 2021–22 göreli artışını
+  ≈ +0,068 log ıskaladı (p 0,19). ML, deprem bölgesine özgü ön dönem artışını öngöremiyor.
 - **Okuma:** ML karşı-olgusalı A'dan bağımsız bir kanıt değildir (donör plasebolarında corr = 0,97). Ön dönem
   artışının sürüp sürmeyeceği sorusunu çözmez ve önceden belirlenmiş karar kuralının "belirsiz" sonucunu değiştirmez.
   Olumsuz ama bilgilendirici bulgu: veri güdümlü karşı-olgusal, il özellikleri değişimi öngörmediği için pratikte
@@ -79,21 +82,26 @@ negatif (Spearman ρ = −0,32, n = 11; betimsel). Katman MDE'leri 0,15–0,25 l
 
 ## 4. Sağlamlık
 
-Önceden belirlenmiş bütün sağlamlık sürümlerinde A pozitif (+0,016 … +0,098), B negatif (−0,069 … −0,003) kalır ve
-karar **durum 4**'tür:
+Önceden belirlenmiş bütün sağlamlık sürümlerinde (11 tedavi ve 60 karşılaştırma ilinin tek tek çıkarılması ile 9
+tasarım değişikliği) θ_T için A pozitif (+0,033 … +0,098), B negatif (−0,069 … −0,003) kalır; iki θ_W sürümü (A +0,016
+ve +0,078; B −0,062 ve −0,044) dahil karar **durum 4**'tür:
 
 - resmî OHAL-10 tanımı;
-- her Deprem-11 ilinin (11) ve her donörün (60) tek tek çıkarılması;
+- deprem bölgesindeki her ilin (11) ve her donörün (60) tek tek çıkarılması;
 - aktif sigortalı paydası;
 - 2025'in dışlanması (θ_T ve θ_W);
 - 2016'nın eklenmesi;
-- donör havuzu değişiklikleri (komşular dahil, göç şoku en büyük 10 il hariç, İstanbul hariç);
+- donör havuzu değişiklikleri (komşular dahil, 2023 net göç hızındaki değişimin en büyük olduğu 10 donör hariç, İstanbul hariç);
 - eşit il ağırlıkları;
 - iki gruplu sektör standardizasyonu.
 
-A'nın anlamlılığı spesifikasyona duyarlıdır (p 0,001–0,62; Gaziantep çıkarıldığında +0,033, p 0,37). B hiçbir
-sürümde anlamlı değildir. Aktif paydalı A'nın küçük p'si (0,0014), Deprem-11'de stajyer/çırak payının 2022'de
+A'nın anlamlılığı spesifikasyona duyarlıdır (θ_T sürümlerinde p 0,001–0,37; Gaziantep çıkarıldığında +0,033, p 0,37). B hiçbir
+sürümde anlamlı değildir. Aktif paydalı A'nın küçük p'si (0,0014), deprem bölgesinde stajyer/çırak payının 2022'de
 zirve yapıp düşmesinden kaynaklanan payda patikasından gelir; daha güçlü bir kanıt değildir.
+
+**Keşifsel (sapma #10, `reports/kesif_payda_esaw.md`):** maruziyet √(S_{t−1}·S_t) alındığında A +0,099, B −0,019 …
+−0,030; ESAW karşılığı 4 gün + 5+ gün toplamıyla A +0,063, B −0,069. Durum her tanımda 4; B'nin negatif büyüklüğü
+payda tanımına duyarlıdır (aktif paydada −0,003), "azalma" bulgusu olarak okunmaz.
 
 Tabanın ön dönem ortalaması alındığında tahminin büyümesi (A0 +0,18) ve 2025 dışlandığında küçülmesi (+0,04),
 A'daki farkın deprem öncesi göreli yükselişin sürmesiyle uyumlu olduğunu gösterir.
@@ -127,8 +135,10 @@ döneminde **daha çok ciddi kaza olmuştur, ama bunun sigortalı başına riskt
 > öğreniciler ise ilk kestiriciyle aynı sonucu verdi (+%6,6, p = 0,03). Önceden belirlenmiş karar kuralına göre sonuç, deprem öncesi
 > göreli artışın sürüp sürmediğine bağlıdır ve belirsizdir: veriler, yeniden yapımın ciddi iş kazası hızını
 > artırdığını da azalttığını da güvenilir biçimde göstermiyor. Ciddi kaza sayısı ise kayıtlı istihdamın
-> genişlemesiyle birlikte 2022 tabanlı projeksiyonun üstüne çıktı. En ağır hasarlı illerde ayrı bir artış görülmedi. Bulgular 30'u aşkın önceden
-> belirlenmiş sağlamlık sürümünde aynıdır. Tasarım %12'nin altındaki artışları güvenilir biçimde saptayamaz.
+> genişlemesiyle birlikte 2022 tabanlı projeksiyonun üstüne çıktı. En ağır hasarlı illerde ayrı bir artış görülmedi. Bulgular önceden belirlenmiş bütün
+> sağlamlık sürümlerinde (11 tedavi ve 60 karşılaştırma ilinin tek tek çıkarılması ile 9 tasarım değişikliği) aynıdır.
+> Tasarım, eğilimin kalıcılığına bağlı olarak %10–25'in altındaki artışları güvenilir biçimde saptayamaz; ≈ %22'nin
+> üstündeki artışlar dışlanır (keşifsel).
 
 ## 7. Sınırlılıklar
 
@@ -136,8 +146,8 @@ döneminde **daha çok ciddi kaza olmuştur, ama bunun sigortalı başına riskt
 - Yıllık veri, 2023'ü deprem anı ve yeniden yapım dönemi olarak ayırmaya izin vermez. İl × ay verisi talep edildi.
 - Kaza sayısının stajyer ve çırakları kapsayıp kapsamadığı yayımlanmamış. Payda yalnız zorunlu sigortalı.
 - 2018 iş göremezlik kırılımındaki kayıt kırılması nedeniyle 2018 dışarıda. Ön dönem 5 yıl.
-- Deprem sonrası göç ve 2023 EYT düzenlemesi paydayı etkiler; Deprem-11'de deprem kaynaklı iş kaybından
+- Deprem sonrası göç ve 2023 EYT düzenlemesi paydayı etkiler; deprem bölgesinde deprem kaynaklı iş kaybından
   ayrıştırılamaz.
-- Randomizasyon çıkarımının değiştirilebilirlik varsayımı ön dönemde sağlanmıyor (Deprem-11 eğilimi %99,9
+- Randomizasyon çıkarımının değiştirilebilirlik varsayımı ön dönemde sağlanmıyor (deprem bölgesi eğilimi %99,9
   yüzdelik). A'nın aralığı koşulludur.
 - Birincil sonuç değişkeni, tur 1 denetiminde 2024–25 tahminleri görüldükten sonra seçildi (plan §0'da beyan edildi).

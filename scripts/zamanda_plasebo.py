@@ -1,7 +1,7 @@
 """Zamanda plasebo (denetim tur 2, P2-14): sahte tedavi yılı 2021.
 
 KÖR: yalnız 2017–2022 verisi yüklenir (2018 hariç). Sahte ön dönem 2017, 2019, 2020 (taban 2020); sahte sonra
-dönem 2021–2022. Gerçek etki yokken A ve C'nin Deprem-11 için ne verdiği ve bunun donör plasebo dağılımındaki yeri
+dönem 2021–2022. Gerçek etki yokken A ve C'nin deprem bölgesi için ne verdiği ve bunun donör plasebo dağılımındaki yeri
 raporlanır. B yalnız betimsel (3 ön dönem noktasından eğilim).
 
 Kullanım: python scripts/zamanda_plasebo.py [--cekilis 10000] [--cekilis-c 2000] [--surec 8]
@@ -82,7 +82,7 @@ def main():
 - RI: Donör-60'tan 11'li çekilişler (tohum {T.TOHUM}); C için çekiliş sayısı süre nedeniyle daha az.
 - Gerçek bir etki beklenmez. Anlamlı bir θ, ön dönem eğiliminin kestiriciye sızdığını gösterir.
 
-| Kestirici | Deprem-11 θ (sahte) | Çekiliş | Plasebo SD | Yüzdelik | RI p | %95 RI aralığı |
+| Kestirici | Deprem bölgesi θ (sahte) | Çekiliş | Plasebo SD | Yüzdelik | RI p | %95 RI aralığı |
 |---|---|---|---|---|---|---|
 {tablo}
 

@@ -136,7 +136,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--surec", type=int, default=16)
     ap.add_argument("--kuru", action="store_true",
-                    help="kuru çalıştırma: Deprem-11 yerine donörlerden sahte 11 il (son çekiliş); gerçek tedavi verisi "
+                    help="kuru çalıştırma: Deprem bölgesi yerine donörlerden sahte 11 il (son çekiliş); gerçek tedavi verisi "
                          "kullanılmaz, çıktı reports/ yerine geçici klasöre")
     ap.add_argument("--cikti", default=None, help="kuru çalıştırmada çıktı klasörü")
     a = ap.parse_args()
@@ -199,7 +199,7 @@ def main():
 
     # SDID ağırlıkları (§4.3)
     om = C.omega.sort_values(ascending=False)
-    # §4.3: ağırlıklı ön dönem farkının eğilimi (Deprem-11 agrega log hızı − Σω·donör log hızı), yıl başına
+    # §4.3: ağırlıklı ön dönem farkının eğilimi (deprem bölgesi agrega log hızı − Σω·donör log hızı), yıl başına
     on_ = orn[orn.yil.isin(T.ON_YILLAR)]
     ag = on_[on_.deprem11 == 1].groupby("yil")[["kaza_g5p", "sigortali"]].sum()
     ag = np.log(ag.kaza_g5p / ag.sigortali * 1e5)
@@ -268,7 +268,7 @@ def main():
 
 > Plan: `docs/on_analiz_plani_v1.md`, SHA-256 `{plan_sha}` (etiket `plan-v1`). Panel SHA `{PANEL_SHA[:16]}…`.
 > Plasebo dağılımları dondurma öncesi üretilmiş olanlardır (SHA'ları plan §14 ile doğrulandı). Betik
-> `scripts/tahmin.py`. Örneklem: Deprem-11 + Donör-60 ({orn.plaka.nunique()} il). Ölçek: log oran; parantezde e^θ − 1.
+> `scripts/tahmin.py`. Örneklem: Deprem bölgesi + Donör-60 ({orn.plaka.nunique()} il). Ölçek: log oran; parantezde e^θ − 1.
 
 ## 1. Birincil sonuç: ciddi iş kazası (`kaza_g5p`), θ_T = 2024–25 ortalaması
 
@@ -283,8 +283,8 @@ def main():
 - Yıllara göre: A 2023 {f(A.beta[2023])}, 2024 {f(A.beta[2024])}, 2025 {f(A.beta[2025])}; B 2023 {f(B.beta[2023])},
   2024 {f(B.beta[2024])}, 2025 {f(B.beta[2025])}. 2023 (akut faz) "deprem + bildirim kesintisi" olarak etiketlidir,
   hipoteze girmez.
-- B'nin tahmin ettiği Deprem-11'e özgü ön dönem eğilimi: {f(B.egilim, 4)} log/yıl.
-- Deprem-11'in ön dönem eğiliminin donör plasebo dağılımındaki yüzdeliği (B eğilim katsayısı, ana ön dönem,
+- B'nin tahmin ettiği deprem bölgesine özgü ön dönem eğilimi: {f(B.egilim, 4)} log/yıl.
+- Deprem bölgesinin ön dönem eğiliminin donör plasebo dağılımındaki yüzdeliği (B eğilim katsayısı, ana ön dönem,
   10.000 çekiliş): **{f(e11, 4)}, %{u(eg_yz, 2)}**.
 - Güç hatırlatması (§6): A ∧ B kuralının %80 güçle saptayabildiği en küçük artış 0,114 log (%12,1).
 
@@ -296,7 +296,7 @@ def main():
 
 M* = **{u(mstar, 4)}** (B'nin aralığının 0'ı içermeye başladığı M; aralık zaten 0'ı içeriyorsa 0).
 
-### 1.2 Koşullu RI (§5; ön dönem toplamı Deprem-11'in %50–150'si olan {int(maske.sum())} çekiliş)
+### 1.2 Koşullu RI (§5; ön dönem toplamı deprem bölgesinin %50–150'si olan {int(maske.sum())} çekiliş)
 
 | Kestirici | θ_T | %95 RI aralığı | RI p |
 |---|---|---|---|
@@ -317,7 +317,7 @@ Karar tablosunu değiştirmez.
 ### 1.4 SDID ağırlıkları (§4.3)
 
 Zaman ağırlıkları: {tab_lam}. Birim ağırlıklarının etkin sayısı 1/Σω² = {u(etkin_n, 1)} (60 donör).
-Ağırlıklı ön dönem farkının (Deprem-11 − Σω·donör, log hız) eğilimi: **{f(sdid_on_egilim, 4)} log/yıl**; zaman
+Ağırlıklı ön dönem farkının (deprem bölgesi − Σω·donör, log hız) eğilimi: **{f(sdid_on_egilim, 4)} log/yıl**; zaman
 ağırlıkları 2022'de toplandığından C bu eğilimi düzeltmez (§4.3).
 
 | En büyük 10 donör | ω |
@@ -339,7 +339,7 @@ ağırlıkları 2022'de toplandığından C bu eğilimi düzeltmez (§4.3).
 
 - Sonuç cümlesi plan §4.2 tablosundan mekanik olarak gelir. Yorum bu sayfada yapılmaz; heterojenlik (§9),
   sağlamlık (§10) ve il bazında betimsel tablo `reports/sonuc_saglamlik.md`'de.
-- A'nın aralığı paralel eğilim varsayımı altındadır; Deprem-11'in ön dönem eğilimi plasebo dağılımının %99,9
+- A'nın aralığı paralel eğilim varsayımı altındadır; deprem bölgesinin ön dönem eğilimi plasebo dağılımının %99,9
   yüzdeliğindedir (§5). B'nin doğrusal dışdeğerleme varsayımı ön dönem verisiyle doğrulanamaz.
 - Plasebo dağılımı 49 kontrolle kurulur, gerçek analiz 60 kontrolle yapılır (§5).
 - İkincillerde: ölüm için güç düşüktür (MDE⁺ ≈ %36); `kaza` bildirim değişimine duyarlıdır; θ_W'de inşaat λ'sı

@@ -1,7 +1,7 @@
 # İkincil sonuçlar: güç ve ön dönem eğilim tanısı
 
 > Tur 2b (H2b-02) gereği, **plan dondurulmadan önce** üretildi. Sonuç dönemi plasebosu yalnız Donör-60; ön dönem
-> tanısı Deprem-11'in yalnız 2022'ye kadarki verisi. Betik: `scripts/plasebo_ikincil.py`. Çekilişler birincil
+> tanısı deprem bölgesinin yalnız 2022'ye kadarki verisi. Betik: `scripts/plasebo_ikincil.py`. Çekilişler birincil
 > analizle aynı (10000 çekiliş, tohum 20230206).
 
 ## Donör plasebo dağılımları ve MDE (log; iki yönlü α = 0,05, güç %80)
@@ -16,9 +16,9 @@
 | `thetaW_A` | θ_W, A (raporlanır) | 0,001 | 0,029 | 0,081 | 0,080 |
 | `thetaW_B` | θ_W, B (Holm p kaynağı) | -0,007 | 0,041 | 0,104 | 0,122 |
 
-## Deprem-11'e özgü ön dönem doğrusal eğilimi (B modelinin eğilim katsayısı, yıl başına log)
+## Deprem bölgesine özgü ön dönem doğrusal eğilimi (B modelinin eğilim katsayısı, yıl başına log)
 
-| Sonuç / payda | Deprem-11 | Plasebo ort. (SD) | Yüzdelik |
+| Sonuç / payda | Deprem bölgesi | Plasebo ort. (SD) | Yüzdelik |
 |---|---|---|---|
 | `olum` / sigortali | 0,0065 | 0,0051 (0,0306) | 50,9 |
 | `kaza` / sigortali | 0,0573 | 0,0048 (0,0173) | 100,0 |

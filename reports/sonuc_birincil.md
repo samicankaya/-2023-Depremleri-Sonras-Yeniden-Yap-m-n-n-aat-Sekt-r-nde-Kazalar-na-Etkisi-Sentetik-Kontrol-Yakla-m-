@@ -2,7 +2,7 @@
 
 > Plan: `docs/on_analiz_plani_v1.md`, SHA-256 `9f13c082c3892cee4fa24dea5d32cebfbdcf242e24c8fe410e0c223c2593c219` (etiket `plan-v1`). Panel SHA `d6325c2cbf0652f7…`.
 > Plasebo dağılımları dondurma öncesi üretilmiş olanlardır (SHA'ları plan §14 ile doğrulandı). Betik
-> `scripts/tahmin.py`. Örneklem: Deprem-11 + Donör-60 (71 il). Ölçek: log oran; parantezde e^θ − 1.
+> `scripts/tahmin.py`. Örneklem: Deprem bölgesi + Donör-60 (71 il). Ölçek: log oran; parantezde e^θ − 1.
 
 ## 1. Birincil sonuç: ciddi iş kazası (`kaza_g5p`), θ_T = 2024–25 ortalaması
 
@@ -17,8 +17,8 @@
 - Yıllara göre: A 2023 −0,051, 2024 +0,043, 2025 +0,094; B 2023 −0,094,
   2024 −0,053, 2025 −0,056. 2023 (akut faz) "deprem + bildirim kesintisi" olarak etiketlidir,
   hipoteze girmez.
-- B'nin tahmin ettiği Deprem-11'e özgü ön dönem eğilimi: +0,0538 log/yıl.
-- Deprem-11'in ön dönem eğiliminin donör plasebo dağılımındaki yüzdeliği (B eğilim katsayısı, ana ön dönem,
+- B'nin tahmin ettiği deprem bölgesine özgü ön dönem eğilimi: +0,0538 log/yıl.
+- Deprem bölgesinin ön dönem eğiliminin donör plasebo dağılımındaki yüzdeliği (B eğilim katsayısı, ana ön dönem,
   10.000 çekiliş): **+0,0536, %99,94**.
 - Güç hatırlatması (§6): A ∧ B kuralının %80 güçle saptayabildiği en küçük artış 0,114 log (%12,1).
 
@@ -33,7 +33,7 @@
 
 M* = **0,0000** (B'nin aralığının 0'ı içermeye başladığı M; aralık zaten 0'ı içeriyorsa 0).
 
-### 1.2 Koşullu RI (§5; ön dönem toplamı Deprem-11'in %50–150'si olan 2963 çekiliş)
+### 1.2 Koşullu RI (§5; ön dönem toplamı deprem bölgesinin %50–150'si olan 2963 çekiliş)
 
 | Kestirici | θ_T | %95 RI aralığı | RI p |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Karar tablosunu değiştirmez.
 ### 1.4 SDID ağırlıkları (§4.3)
 
 Zaman ağırlıkları: 2017: 0,000 · 2019: 0,000 · 2020: 0,000 · 2021: 0,000 · 2022: 1,000. Birim ağırlıklarının etkin sayısı 1/Σω² = 39,0 (60 donör).
-Ağırlıklı ön dönem farkının (Deprem-11 − Σω·donör, log hız) eğilimi: **+0,0280 log/yıl**; zaman
+Ağırlıklı ön dönem farkının (deprem bölgesi − Σω·donör, log hız) eğilimi: **+0,0280 log/yıl**; zaman
 ağırlıkları 2022'de toplandığından C bu eğilimi düzeltmez (§4.3).
 
 | En büyük 10 donör | ω |
@@ -95,7 +95,7 @@ ağırlıkları 2022'de toplandığından C bu eğilimi düzeltmez (§4.3).
 
 - Sonuç cümlesi plan §4.2 tablosundan mekanik olarak gelir. Yorum bu sayfada yapılmaz; heterojenlik (§9),
   sağlamlık (§10) ve il bazında betimsel tablo `reports/sonuc_saglamlik.md`'de.
-- A'nın aralığı paralel eğilim varsayımı altındadır; Deprem-11'in ön dönem eğilimi plasebo dağılımının %99,9
+- A'nın aralığı paralel eğilim varsayımı altındadır; deprem bölgesinin ön dönem eğilimi plasebo dağılımının %99,9
   yüzdeliğindedir (§5). B'nin doğrusal dışdeğerleme varsayımı ön dönem verisiyle doğrulanamaz.
 - Plasebo dağılımı 49 kontrolle kurulur, gerçek analiz 60 kontrolle yapılır (§5).
 - İkincillerde: ölüm için güç düşüktür (MDE⁺ ≈ %36); `kaza` bildirim değişimine duyarlıdır; θ_W'de inşaat λ'sı

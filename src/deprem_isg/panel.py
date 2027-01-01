@@ -64,7 +64,7 @@ VARIABLES: list[Var] = [
     V("kaza_g2", "2 gün iş göremez", "kişi", "aynı", "sgk_sayim"),
     V("kaza_g3", "3 gün iş göremez", "kişi", "aynı", "sgk_sayim"),
     V("kaza_g4", "4 gün iş göremez", "kişi", "aynı", "sgk_sayim"),
-    V("kaza_g5p", "5+ gün iş göremez (ESAW 'ciddi kaza' tanımına en yakın kırılım)", "kişi", "aynı", "sgk_sayim"),
+    V("kaza_g5p", "5+ gün iş göremez (ESAW 'üç günden uzun' tanımı kaza_g4 + kaza_g5p'ye karşılık gelir; 5+ ondan %4–9 dar)", "kişi", "aynı", "sgk_sayim"),
     V("olum", "Yıl içinde iş kazası sonucu ölen", "kişi", "SGK Yıllık, il ölüm tablosu", "sgk_sayim"),
     V("olum_e", "İş kazası ölümü — erkek", "kişi", "aynı", "sgk_sayim"),
     V("olum_k", "İş kazası ölümü — kadın", "kişi", "aynı", "sgk_sayim"),
@@ -76,7 +76,7 @@ VARIABLES: list[Var] = [
     V("olum_mh", "Meslek hastalığı sonucu ölen", "kişi", "SGK Yıllık", "sgk_sayim"),
     V("sig_mh", "Yıl içinde meslek hastalığı nedeniyle sürekli iş göremezlik geliri bağlanan", "kişi", "SGK Yıllık", "sgk_sayim"),
     # SGK maruziyet
-    V("sigortali", "4/1-a zorunlu sigortalı sayısı, Aralık (revize seri; ana payda)", "kişi", "SGK 2025 Yıllığı, Tablo 1.10 (2016–2025)", "sgk_maruziyet"),
+    V("sigortali", "4/1-a zorunlu sigortalı sayısı (revize seri; ana payda; referans ayı metaveride yok, yıl sonu varsayılır)", "kişi", "SGK 2025 Yıllığı, Tablo 1.10 (2016–2025)", "sgk_maruziyet"),
     V("sigortali_t111", "Aynı, o yılın yıllığı Tablo 1.11 toplamı (2016: stajyer/kursiyer dahil, +359.345; 2018: Bingöl/Bitlis ±2)", "kişi", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),
     V("isyeri", "4/1-a işyeri sayısı", "adet", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),
     V("insaat_sigortali", "İnşaat (NACE 41+42+43) zorunlu sigortalı sayısı (2016: stajyer dahil, revize yok; 2025: Rev.2.1)", "kişi", "SGK Yıllık, Tablo 1.11", "sgk_maruziyet"),

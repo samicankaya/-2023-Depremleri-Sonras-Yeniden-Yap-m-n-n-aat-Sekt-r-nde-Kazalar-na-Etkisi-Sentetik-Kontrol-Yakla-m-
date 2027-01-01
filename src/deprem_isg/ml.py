@@ -1,7 +1,7 @@
 """Makine öğrenmesi karşı-olgusal tahmini (ön-analiz planı ML eki, `docs/on_analiz_plani_v1_ek_ml.md`).
 
 Fikir: tedavi görmemiş illerde, taban yılına (ref) kadarki il özelliklerinden ref sonrası ciddi kaza hızı değişimini
-tahmin etmeyi öğren; öğrenilen ilişkiyi Deprem-11'e uygulayıp "deprem olmasaydı" hızını üret.
+tahmin etmeyi öğren; öğrenilen ilişkiyi deprem bölgesine uygulayıp "deprem olmasaydı" hızını üret.
 Özellikler yalnız ref ve öncesinden gelir (tedaviden etkilenen değişken yok). Hedef y_ik = log hız_ik − log hız_i,ref.
 Karşı-olgusal sayı μ̂_ik = payda_ik · hız_i,ref · exp(ŷ_ik); θ_k = log(Σ_i y_ik / Σ_i μ̂_ik) (imputasyonla aynı ölçek).
 """

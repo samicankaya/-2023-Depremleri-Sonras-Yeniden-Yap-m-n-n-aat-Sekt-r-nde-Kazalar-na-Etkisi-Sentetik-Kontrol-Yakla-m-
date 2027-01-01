@@ -38,7 +38,7 @@ Birim: il × yıl. Satır: 810 (81 il × 10 yıl, 2016–2025). Birincil anahtar
 | `kaza_g2` | 2 gün iş göremez | kişi | aynı | 2016–2025 | 0 |
 | `kaza_g3` | 3 gün iş göremez | kişi | aynı | 2016–2025 | 0 |
 | `kaza_g4` | 4 gün iş göremez | kişi | aynı | 2016–2025 | 0 |
-| `kaza_g5p` | 5+ gün iş göremez (ESAW 'ciddi kaza' tanımına en yakın kırılım) | kişi | aynı | 2016–2025 | 0 |
+| `kaza_g5p` | 5+ gün iş göremez (ESAW 'üç günden uzun' tanımı kaza_g4 + kaza_g5p'ye karşılık gelir; 5+ ondan %4–9 dar) | kişi | aynı | 2016–2025 | 0 |
 | `olum` | Yıl içinde iş kazası sonucu ölen | kişi | SGK Yıllık, il ölüm tablosu | 2016–2025 | 0 |
 | `olum_e` | İş kazası ölümü — erkek | kişi | aynı | 2016–2025 | 0 |
 | `olum_k` | İş kazası ölümü — kadın | kişi | aynı | 2016–2025 | 0 |
@@ -54,7 +54,7 @@ Birim: il × yıl. Satır: 810 (81 il × 10 yıl, 2016–2025). Birincil anahtar
 
 | Değişken | Tanım | Birim | Kaynak | Dolu yıllar | Eksik |
 |---|---|---|---|---|---|
-| `sigortali` | 4/1-a zorunlu sigortalı sayısı, Aralık (revize seri; ana payda) | kişi | SGK 2025 Yıllığı, Tablo 1.10 (2016–2025) | 2016–2025 | 0 |
+| `sigortali` | 4/1-a zorunlu sigortalı sayısı (revize seri; ana payda; referans ayı metaveride yok, yıl sonu varsayılır) | kişi | SGK 2025 Yıllığı, Tablo 1.10 (2016–2025) | 2016–2025 | 0 |
 | `sigortali_t111` | Aynı, o yılın yıllığı Tablo 1.11 toplamı (2016: stajyer/kursiyer dahil, +359.345; 2018: Bingöl/Bitlis ±2) | kişi | SGK Yıllık, Tablo 1.11 | 2016–2025 | 0 |
 | `isyeri` | 4/1-a işyeri sayısı | adet | SGK Yıllık, Tablo 1.11 | 2016–2025 | 0 |
 | `insaat_sigortali` | İnşaat (NACE 41+42+43) zorunlu sigortalı sayısı (2016: stajyer dahil, revize yok; 2025: Rev.2.1) | kişi | SGK Yıllık, Tablo 1.11 | 2016–2025 | 0 |

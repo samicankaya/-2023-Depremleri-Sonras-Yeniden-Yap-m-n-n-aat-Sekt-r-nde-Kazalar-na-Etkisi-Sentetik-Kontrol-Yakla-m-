@@ -8,7 +8,7 @@
 - RI: Donör-60'tan 11'li çekilişler (tohum 20230206); C için çekiliş sayısı süre nedeniyle daha az.
 - Gerçek bir etki beklenmez. Anlamlı bir θ, ön dönem eğiliminin kestiriciye sızdığını gösterir.
 
-| Kestirici | Deprem-11 θ (sahte) | Çekiliş | Plasebo SD | Yüzdelik | RI p | %95 RI aralığı |
+| Kestirici | Deprem bölgesi θ (sahte) | Çekiliş | Plasebo SD | Yüzdelik | RI p | %95 RI aralığı |
 |---|---|---|---|---|---|---|
 | A | 0,052 | 10000 | 0,049 | 81,7 | 0,3672 | [-0,048; 0,135] |
 | B | -0,022 | 10000 | 0,055 | 36,4 | 0,7277 | [-0,138; 0,082] |

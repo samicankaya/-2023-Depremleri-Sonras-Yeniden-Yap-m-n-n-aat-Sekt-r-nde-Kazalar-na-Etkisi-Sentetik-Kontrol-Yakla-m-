@@ -1,6 +1,6 @@
 """İkincil sonuçlar: donör içi plasebo dağılımları, MDE ve ön dönem eğilim tanısı (tur 2b H2b-02, plan §8).
 
-KÖR: sonuç dönemi plasebosu yalnız Donör-60 ile kurulur. Ön dönem eğilim tanısı Deprem-11'in yalnız ön dönem
+KÖR: sonuç dönemi plasebosu yalnız Donör-60 ile kurulur. Ön dönem eğilim tanısı deprem bölgesinin yalnız ön dönem
 verisini kullanır (2017–2022; ölümde 2018 dahil). Çekilişler birincil analizle aynıdır (tohum 20230206).
 
 Kullanım: python scripts/plasebo_ikincil.py [--cekilis 10000] [--surec 16]
@@ -108,7 +108,7 @@ def main():
     rapor = f"""# İkincil sonuçlar: güç ve ön dönem eğilim tanısı
 
 > Tur 2b (H2b-02) gereği, **plan dondurulmadan önce** üretildi. Sonuç dönemi plasebosu yalnız Donör-60; ön dönem
-> tanısı Deprem-11'in yalnız 2022'ye kadarki verisi. Betik: `scripts/plasebo_ikincil.py`. Çekilişler birincil
+> tanısı deprem bölgesinin yalnız 2022'ye kadarki verisi. Betik: `scripts/plasebo_ikincil.py`. Çekilişler birincil
 > analizle aynı ({len(cek)} çekiliş, tohum {T.TOHUM}).
 
 ## Donör plasebo dağılımları ve MDE (log; iki yönlü α = 0,05, güç %80)
@@ -117,9 +117,9 @@ def main():
 |---|---|---|---|---|---|
 """ + "\n".join(t1) + """
 
-## Deprem-11'e özgü ön dönem doğrusal eğilimi (B modelinin eğilim katsayısı, yıl başına log)
+## Deprem bölgesine özgü ön dönem doğrusal eğilimi (B modelinin eğilim katsayısı, yıl başına log)
 
-| Sonuç / payda | Deprem-11 | Plasebo ort. (SD) | Yüzdelik |
+| Sonuç / payda | Deprem bölgesi | Plasebo ort. (SD) | Yüzdelik |
 |---|---|---|---|
 """ + "\n".join(t2) + f"""
 

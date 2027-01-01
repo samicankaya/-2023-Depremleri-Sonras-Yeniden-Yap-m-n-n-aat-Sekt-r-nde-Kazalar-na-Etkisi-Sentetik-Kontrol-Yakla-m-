@@ -1,6 +1,6 @@
 # ML karşı-olgusal: dondurma öncesi kör tanılar
 
-> Betik `scripts/ml_karsi_olgusal.py --kor`. Deprem-11'in 2023 ve sonrası verisi kullanılmadı. Çekilişler birincil
+> Betik `scripts/ml_karsi_olgusal.py --kor`. Deprem bölgesinin 2023 ve sonrası verisi kullanılmadı. Çekilişler birincil
 > analizle aynı (`cekilisler.npy`'nin ilk satırları, tohum 20230206).
 
 ## 1. Öğrenici seçimi (yalnız Donör-60; ağırlıklı LOO-CV, hedef 2022→2024 ve 2022→2025 log hız değişimi) ve güç
@@ -24,9 +24,9 @@ değişimi büyük ölçüde taşımıyor.
 
 ## 3. ML zamanda plasebosu (ref 2020; ön 2017, 2019, 2020; sahte sonra 2021–2022; yalnız ≤ 2022 verisi)
 
-Donörlerle eğitilen model Deprem-11'in kendi 2021–22 değişimini tahmin eder; gerçek tedavi yoktur, ideal θ = 0.
+Donörlerle eğitilen model deprem bölgesinin kendi 2021–22 değişimini tahmin eder; gerçek tedavi yoktur, ideal θ = 0.
 
-| Öğrenici | Deprem-11 sahte θ | RI p (1000 çekiliş) | Yüzdelik |
+| Öğrenici | Deprem bölgesi sahte θ | RI p (1000 çekiliş) | Yüzdelik |
 |---|---|---|---|
 | ortalama | +0,068 | 0,3377 | 83,2 |
 | ridge | +0,030 | — | — |

@@ -1,7 +1,7 @@
 """Makale şekilleri (birincil sonuç). Girdi: reports/sonuc_birincil.json ve panel. Çıktı: reports/sekil*.png.
 
 Şekil 1: havuzlanmış PPML olay çalışması katsayıları (A, taban 2022) ve B'nin ön dönem doğrusal eğilimi.
-Şekil 2: Deprem-11 ciddi iş kazası hızı (gözlenen) ve A / B karşı-olgusalları (2023–2025).
+Şekil 2: Deprem bölgesi ciddi iş kazası hızı (gözlenen) ve A / B karşı-olgusalları (2023–2025).
 """
 
 import json
@@ -51,11 +51,11 @@ def sekil1(js):
     _eksen(ax)
     ax.text(2025.35, eg * 3, "B'nin ön dönem\ndoğrusal eğilimi\n(+0,054/yıl)", color=METIN, fontsize=8.5, va="center")
     ax.plot([2017.05], [0.21], "o", color=MAVI, markersize=7, markeredgecolor="white", markeredgewidth=2)
-    ax.text(2017.25, 0.2, "A: Deprem-11 × yıl katsayısı (taban 2022)\nve %95 aralığı (il kümeli SE)",
+    ax.text(2017.25, 0.2, "A: Deprem bölgesi × yıl katsayısı (taban 2022)\nve %95 aralığı (il kümeli SE)",
             color=METIN, fontsize=8.5, va="center")
     ax.set_xlim(2016.6, 2026.7)
     ax.set_ylabel("Ciddi kaza hızı farkı (log, 2022'ye göre)")
-    ax.set_title("Şekil 1. Deprem-11 illerinde ciddi iş kazası hızı: olay çalışması", loc="left", fontsize=11,
+    ax.set_title("Şekil 1. Deprem bölgesindeki illerde ciddi iş kazası hızı: olay çalışması", loc="left", fontsize=11,
                  color=METIN)
     fig.text(0.01, 0.01, "Havuzlanmış Poisson, il ve yıl sabit etkili, offset log(zorunlu sigortalı). 2018 kayıt "
              "kırılması nedeniyle yok.\nKümeli SE 11 tedavi kümesiyle aşağı yanlıdır; birincil çıkarım randomizasyon "
@@ -86,7 +86,7 @@ def sekil2(js):
     ax.yaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:,.0f}".replace(",", ".")))
     ax.set_xlim(2016.6, 2026.6)
     ax.set_ylabel("Ciddi iş kazası / 100.000 zorunlu sigortalı")
-    ax.set_title("Şekil 2. Deprem-11: gözlenen ve karşı-olgusal ciddi iş kazası hızı", loc="left", fontsize=11,
+    ax.set_title("Şekil 2. Deprem bölgesi: gözlenen ve karşı-olgusal ciddi iş kazası hızı", loc="left", fontsize=11,
                  color=METIN)
     fig.text(0.01, 0.01, "Karşı-olgusal = gözlenen × e^(−θ_k), Poisson imputasyon (plan v1 §4.1). 2018 kayıt kırılması "
              "nedeniyle yok. Hızlar il toplamlarından.", fontsize=7.5, color=IKINCIL)

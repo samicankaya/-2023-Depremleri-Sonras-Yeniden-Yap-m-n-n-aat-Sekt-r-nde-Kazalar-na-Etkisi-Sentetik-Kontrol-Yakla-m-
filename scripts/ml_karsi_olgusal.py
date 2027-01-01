@@ -1,7 +1,7 @@
 """ML karşı-olgusal (ön-analiz planı ML eki). İki kip:
 
---kor    : dondurma ÖNCESİ, Deprem-11'in 2023+ verisine dokunmadan: öğrenici seçimi (donör LOO-CV), donör plasebo
-           dağılımı ve MDE, eğilim kalıcılığı (donör), ML zamanda plasebosu (ref 2020; Deprem-11'in 2021–22'si).
+--kor    : dondurma ÖNCESİ, deprem bölgesinin 2023+ verisine dokunmadan: öğrenici seçimi (donör LOO-CV), donör plasebo
+           dağılımı ve MDE, eğilim kalıcılığı (donör), ML zamanda plasebosu (ref 2020; deprem bölgesinin 2021–22'si).
            Çıktı: reports/ml_kor_tanilar.md, data/interim/ml/*.npy
 --tahmin : ek plan dondurulduktan SONRA; koruma: ek plan SHA'sı ve kör kipteki dağılımların SHA'ları.
            Çıktı: reports/sonuc_ml.md, reports/sonuc_ml.json
@@ -94,7 +94,7 @@ def kor(a):
             dag[ad] = dagilim(ex, ad, cek[:R])
             np.save(CIKTI / f"plasebo_{ad}.npy", dag[ad])
             print(ad, "sd", round(dag[ad].std(), 4), flush=True)
-    # ML zamanda plasebosu: ref 2020, yalnız ≤ 2022 verisi (Deprem-11 dahil; tedavi öncesi)
+    # ML zamanda plasebosu: ref 2020, yalnız ≤ 2022 verisi (deprem bölgesi dahil; tedavi öncesi)
     q = p[p.yil <= 2022]
     Vz = ml.Veri(q[q.plaka.isin(don + d11)], sek, t17, ZP_REF, ZP_ON, ZP_SONRA, don + d11)
     zp = {ad: ml.theta_ml(Vz, ad, don, d11)[0] for ad in ml.ogreniciler()}
@@ -111,7 +111,7 @@ def kor(a):
                                                   if ad in zpd else "— | — |") for ad in ml.ogreniciler())
     rapor = f"""# ML karşı-olgusal: dondurma öncesi kör tanılar
 
-> Betik `scripts/ml_karsi_olgusal.py --kor`. Deprem-11'in 2023 ve sonrası verisi kullanılmadı. Çekilişler birincil
+> Betik `scripts/ml_karsi_olgusal.py --kor`. Deprem bölgesinin 2023 ve sonrası verisi kullanılmadı. Çekilişler birincil
 > analizle aynı (`cekilisler.npy`'nin ilk satırları, tohum {T.TOHUM}).
 
 ## 1. Öğrenici seçimi (yalnız Donör-60; ağırlıklı LOO-CV, hedef 2022→2024 ve 2022→2025 log hız değişimi) ve güç
@@ -131,9 +131,9 @@ değişimi büyük ölçüde taşımıyor.
 
 ## 3. ML zamanda plasebosu (ref 2020; ön 2017, 2019, 2020; sahte sonra 2021–2022; yalnız ≤ 2022 verisi)
 
-Donörlerle eğitilen model Deprem-11'in kendi 2021–22 değişimini tahmin eder; gerçek tedavi yoktur, ideal θ = 0.
+Donörlerle eğitilen model deprem bölgesinin kendi 2021–22 değişimini tahmin eder; gerçek tedavi yoktur, ideal θ = 0.
 
-| Öğrenici | Deprem-11 sahte θ | RI p ({R_ZP} çekiliş) | Yüzdelik |
+| Öğrenici | Deprem bölgesi sahte θ | RI p ({R_ZP} çekiliş) | Yüzdelik |
 |---|---|---|---|
 {t2}
 
@@ -188,13 +188,13 @@ def tahmin(a):
 
 Zorunlu notlar (ek plan §5, §6.3–6.4):
 - ML karşı-olgusalı A'dan bağımsız bir kanıt değildir: donör plasebolarında corr(orman, A) = 0,97, corr(orman, B) = 0,31.
-- ML zamanda plasebosunda (ref 2020) model Deprem-11'in tedavi öncesi 2021–22 değişimini +0,068 log kaçırdı
-  (p 0,19); Deprem-11'e özgü ön dönem artışını öğrenemez. Eğilim yapısal ve kalıcıysa ML karşı-olgusalı yukarı yanlıdır.
+- ML zamanda plasebosunda (ref 2020) model deprem bölgesinin tedavi öncesi 2021–22 değişimini +0,068 log kaçırdı
+  (p 0,19); deprem bölgesine özgü ön dönem artışını öğrenemez. Eğilim yapısal ve kalıcıysa ML karşı-olgusalı yukarı yanlıdır.
 - Donörlerde ön dönem eğilimi 2024–25'e büyük ölçüde taşınmıyor (b = 0,30 ve 0,05; tam kalıcılıkta 2 ve 3).
 - Diğer öğreniciler ikincildir; ridge donör LOO-CV'de ortalamadan kötüdür (aşırı uyum), sonucu yorumlanmaz.
 - Öğrenici duyarlılığı (tur 3c S3c-01): orman ile ortalama arasındaki LOO-CV farkı gürültü düzeyindedir; eşdeğer
   başarıdaki ortalama ve lasso A'ya yakın ve %5 düzeyinde anlamlıdır. "Etki saptanamadı" cümlesi yalnız seçilen
-  öğreniciye aittir; ormanın Deprem-11'deki −0,022'lik düzeltmesi plasebo gruplarında görülmemiş bir dışdeğerlemedir.
+  öğreniciye aittir; ormanın deprem bölgesindeki −0,022'lik düzeltmesi plasebo gruplarında görülmemiş bir dışdeğerlemedir.
 """
     (KOK / "reports" / "sonuc_ml.md").write_text(rapor, encoding="utf-8")
     print("rapor: reports/sonuc_ml.md")

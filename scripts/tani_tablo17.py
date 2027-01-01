@@ -2,7 +2,7 @@
 
 KÖR: yalnız 2019–2022 kullanılır (Tablo 1.7 2019'da başlar; 2023+ veri yüklenir ama hemen atılır).
 İki payda karşılaştırılır: (a) zorunlu sigortalı (birincil), (b) zorunlu + stajyer-kursiyer + çırak (Tablo 1.7).
-Her biri için Deprem-11'e özgü doğrusal eğilim (Poisson FE, il + yıl etkisi, D·(t−2022)) ve aynı eğilimin
+Her biri için deprem bölgesine özgü doğrusal eğilim (Poisson FE, il + yıl etkisi, D·(t−2022)) ve aynı eğilimin
 Donör-60'tan 10.000 rastgele 11'li grupla kurulan plasebo dağılımındaki yüzdeliği raporlanır.
 
 Kullanım: python scripts/tani_tablo17.py [--cekilis 10000]
@@ -61,7 +61,7 @@ def main():
     cek = T.plasebo_cekilisleri(don.plaka.unique(), 11, a.cekilis, tohum=T.TOHUM)
 
     oran = d.assign(o=(d.t17_stajyer + d.t17_cirak) / d.sigortali)
-    grp = np.where(oran.deprem11 == 1, "Deprem-11", np.where(oran.komsu1 == 1, "Komşu-10", "Donör-60"))
+    grp = np.where(oran.deprem11 == 1, "Deprem bölgesi", np.where(oran.komsu1 == 1, "Komşu-10", "Donör-60"))
     oran_t = oran.assign(g=grp).groupby(["g", "yil"]).apply(
         lambda x: (x.t17_stajyer.sum() + x.t17_cirak.sum()) / x.sigortali.sum() * 100, include_groups=False).unstack()
 
@@ -81,16 +81,16 @@ def main():
     tablo = "\n".join(f"| `{y}` | {ad} | {f(e)} | {f(m)} | {f(s)} | {f(yz, 1)} | {f(z, 2)} |"
                       for y, ad, e, m, s, yz, z in satir)
     ot = "\n".join(f"| {g} | " + " | ".join(f(oran_t.loc[g, yy], 1) for yy in ON) + " |"
-                   for g in ("Deprem-11", "Komşu-10", "Donör-60"))
-    rapor = f"""# Ön dönem tanısı: payda kapsamı ve Deprem-11 eğilimi (Tablo 1.7)
+                   for g in ("Deprem bölgesi", "Komşu-10", "Donör-60"))
+    rapor = f"""# Ön dönem tanısı: payda kapsamı ve deprem bölgesi eğilimi (Tablo 1.7)
 
 > Denetim tur 2 (P2-11c, A-02) gereği, **plan dondurulmadan önce** yapıldı. KÖR: yalnız 2019–2022 verisi
 > kullanıldı; 2023 sonrası hiçbir hesaba girmedi. Betik: `scripts/tani_tablo17.py`.
 
 ## Soru
-`kaza_g5p`'de Deprem-11 depremden önce de donörlerden hızlı artıyordu. Bunun bir kısmı paydanın kapsamından mı
+`kaza_g5p`'de deprem bölgesi depremden önce de donörlerden hızlı artıyordu. Bunun bir kısmı paydanın kapsamından mı
 geliyor? Kaza sayısı stajyer/kursiyer ve çırakları içeriyor olabilir (SGK'dan doğrulanamadı), birincil payda
-(zorunlu sigortalı) içermiyor. Bu grupların payı Deprem-11'de daha hızlı arttıysa, birincil paydayla ölçülen hız
+(zorunlu sigortalı) içermiyor. Bu grupların payı deprem bölgesinde daha hızlı arttıysa, birincil paydayla ölçülen hız
 yapay olarak yükselir.
 
 ## Stajyer + çırak / zorunlu sigortalı (%)
@@ -99,12 +99,12 @@ yapay olarak yükselir.
 |---|---|---|---|---|
 {ot}
 
-## Deprem-11'e özgü doğrusal eğilim (log ölçek, yıl başına), 2019–2022
+## Deprem bölgesine özgü doğrusal eğilim (log ölçek, yıl başına), 2019–2022
 
-Model: Poisson FE, il ve yıl etkileri + D·(t − 2022); örnek Deprem-11 + Donör-60. Plasebo: Donör-60'tan
-{a.cekilis} rastgele 11'li grup (tohum {T.TOHUM}); yüzdelik = plasebo eğilimlerinin Deprem-11 eğiliminden küçük olan payı.
+Model: Poisson FE, il ve yıl etkileri + D·(t − 2022); örnek deprem bölgesi + Donör-60. Plasebo: Donör-60'tan
+{a.cekilis} rastgele 11'li grup (tohum {T.TOHUM}); yüzdelik = plasebo eğilimlerinin deprem bölgesi eğiliminden küçük olan payı.
 
-| Sonuç | Payda | Deprem-11 eğilimi | Plasebo ort. | Plasebo SD | Yüzdelik | z |
+| Sonuç | Payda | Deprem bölgesi eğilimi | Plasebo ort. | Plasebo SD | Yüzdelik | z |
 |---|---|---|---|---|---|---|
 {tablo}
 

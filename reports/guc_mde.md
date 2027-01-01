@@ -1,7 +1,7 @@
 # Güç analizi: donör içi plasebo dağılımları ve en küçük saptanabilir etki (MDE)
 
 > Ön-analiz planı §5 için, **plan dondurulmadan önce** üretildi. KÖR: yalnız Donör-60 verisi kullanıldı; gerçek
-> tedavi illeri (Deprem-11) hiçbir hesaba girmedi. Betik: `scripts/plasebo_guc.py`.
+> tedavi illeri (deprem bölgesi) hiçbir hesaba girmedi. Betik: `scripts/plasebo_guc.py`.
 
 - Panel SHA-256 (LF): `d6325c2cbf0652f792782548d501625700cd5323859014f31c9822969c930d5a`
 - Sonuç: `kaza_g5p` (5+ gün iş göremezlikli kaza), payda `sigortali`; ön dönem 2017 + 2019–2022, sonra 2024–2025.
