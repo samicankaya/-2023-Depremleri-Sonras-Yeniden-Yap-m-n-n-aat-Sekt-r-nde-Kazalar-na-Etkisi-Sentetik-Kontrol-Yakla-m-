@@ -1,0 +1,101 @@
+{
+ "sonuclar": [
+  {
+   "baslangic": 2022,
+   "hedef_yil": 2023,
+   "gozlenen": 12630.0,
+   "karsi_olgusal": 13281.721032118763,
+   "fark": -651.7210321187631,
+   "fark_yuzde": -0.049069019786120105,
+   "ulusal_degisim": 0.025173184239929397,
+   "tur": "deprem sonrası",
+   "p_mekan": 0.034,
+   "plasebo_p10": -0.03368214831478437,
+   "plasebo_p90": 0.017675607560184853,
+   "ko_sig_duzeltilmis": 13564.643633965748,
+   "fark_yuzde_sig_duzeltilmis": -0.06890292581114399
+  },
+  {
+   "baslangic": 2022,
+   "hedef_yil": 2024,
+   "gozlenen": 14691.0,
+   "karsi_olgusal": 13607.907483507666,
+   "fark": 1083.0925164923337,
+   "fark_yuzde": 0.07959287772973211,
+   "ulusal_degisim": 0.01627163052049901,
+   "tur": "deprem sonrası",
+   "p_mekan": 0.027,
+   "plasebo_p10": -0.048675262084685124,
+   "plasebo_p90": 0.04898193619189208,
+   "ko_sig_duzeltilmis": 14937.480918653813,
+   "fark_yuzde_sig_duzeltilmis": -0.01650083571628269
+  },
+  {
+   "baslangic": 2022,
+   "hedef_yil": 2025,
+   "gozlenen": 15899.0,
+   "karsi_olgusal": 14229.108029377514,
+   "fark": 1669.891970622486,
+   "fark_yuzde": 0.11735745959443245,
+   "ulusal_degisim": 0.014063260666160092,
+   "tur": "deprem sonrası",
+   "p_mekan": 0.023,
+   "plasebo_p10": -0.08714659921801146,
+   "plasebo_p90": 0.04686179886515873,
+   "ko_sig_duzeltilmis": 16001.314490701407,
+   "fark_yuzde_sig_duzeltilmis": -0.0063941303547819794
+  },
+  {
+   "baslangic": 2021,
+   "hedef_yil": 2022,
+   "gozlenen": 12694.0,
+   "karsi_olgusal": 11521.303494893233,
+   "fark": 1172.6965051067673,
+   "fark_yuzde": 0.10178505458401998,
+   "ulusal_degisim": 0.06677329730949454,
+   "tur": "zaman plasebosu",
+   "p_mekan": 0.057,
+   "plasebo_p10": -0.03362213390425425,
+   "plasebo_p90": 0.08964492503610537,
+   "ko_sig_duzeltilmis": NaN,
+   "fark_yuzde_sig_duzeltilmis": NaN
+  },
+  {
+   "baslangic": 2020,
+   "hedef_yil": 2021,
+   "gozlenen": 10967.0,
+   "karsi_olgusal": 11387.6631936115,
+   "fark": -420.6631936115009,
+   "fark_yuzde": -0.03694025599979933,
+   "ulusal_degisim": 0.28604537401216584,
+   "tur": "zaman plasebosu",
+   "p_mekan": 0.511,
+   "plasebo_p10": -0.07350233700354922,
+   "plasebo_p90": 0.040676108356496044,
+   "ko_sig_duzeltilmis": NaN,
+   "fark_yuzde_sig_duzeltilmis": NaN
+  },
+  {
+   "baslangic": 2020,
+   "hedef_yil": 2022,
+   "gozlenen": 12694.0,
+   "karsi_olgusal": 12218.138209824414,
+   "fark": 475.86179017558607,
+   "fark_yuzde": 0.038947160525075075,
+   "ulusal_degisim": 0.3528186713216604,
+   "tur": "zaman plasebosu",
+   "p_mekan": 0.664,
+   "plasebo_p10": -0.13708892896999172,
+   "plasebo_p90": 0.04985927625730349,
+   "ko_sig_duzeltilmis": NaN,
+   "fark_yuzde_sig_duzeltilmis": NaN
+  }
+ ],
+ "sigortali_log_ayrisma": {
+  "2023": 0.021077943328205097,
+  "2024": 0.09322249589220097,
+  "2025": 0.11738114680184336
+ },
+ "model": "rastgele orman",
+ "tasarim": "goreli"
+}
